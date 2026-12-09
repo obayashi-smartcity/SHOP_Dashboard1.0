@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>女性起業家応援イベント_アンケート分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:light-dark(#000000,#f4f4f4);
+  --sub:light-dark(#555555,#b4b4b4);
+  --bg:light-dark(#ffffff,#0c0c0c);
+  --panel:light-dark(#f2f2f2,#161616);
+  --rule:light-dark(#dddddd,#2c2c2c);
+  --box:light-dark(#ffffff,#141414);
+  --accent:light-dark(#9b2fd4,#c77bf5);
+  --accent-wash:light-dark(#f5eafc,#25132f);
+  --muted:light-dark(#b4bbbf,#5b666c);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:15.5px;line-height:1.8;word-break:auto-phrase;line-break:strict}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+@media (max-width:640px){.wrap{padding:0 20px}}
+h1,h2,h3{font-weight:900;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{margin:0;max-width:980px}
+.num{font-family:Outfit,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* トップの帯 */
+.top{background:light-dark(#f2f2f2,#000);border-bottom:4px solid var(--ink);padding:56px 0 44px}
+.top .lbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:14px}
+.top h1{font-size:clamp(30px,3.6vw,44px);line-height:1.35}
+.top .lead{margin-top:16px;color:var(--sub)}
+.stats{display:inline-flex;flex-wrap:wrap;margin-top:30px;border-top:2px solid var(--ink)}
+.stat{padding:12px 28px 4px 0;margin-right:28px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:0;margin-right:0}
+.stat .k{font-size:13px;font-weight:700}
+.stat .v{font-size:24px;line-height:1.3}
+.stat .v small{font-family:"Zen Kaku Gothic New";font-size:13px;font-weight:700;margin-left:2px}
+.stat .s{font-size:12.5px;color:var(--sub)}
+
+/* 強調ブロック */
+.hl{background:var(--box);border:2px solid var(--ink);border-top:8px solid var(--accent);padding:34px 40px 36px}
+@media (max-width:640px){.hl{padding:26px 22px}}
+.hl h2{font-size:clamp(22px,2.6vw,30px);display:flex;align-items:center;gap:14px}
+.hl h2::before{content:"";width:14px;height:14px;background:var(--accent);flex:none}
+.hl ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
+.hl li{display:grid;grid-template-columns:auto 1fr;gap:18px;border-left:6px solid var(--accent);padding:4px 0 4px 18px}
+.hl li .n{font-size:28px;color:var(--accent);line-height:1.2}
+.hl li b{display:block;font-size:17px;font-weight:900;line-height:1.6}
+.hl li p{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:4px}
+.hl li .ev{font-size:13px;margin-top:6px;color:var(--sub)}
+.hl li .ev span{font-weight:700;color:var(--ink);margin-right:6px}
+.blockpad{padding:64px 0}
+
+/* セクション */
+section{padding:96px 0}
+section.alt{background:var(--panel)}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sh::before{content:"";width:12px;height:12px;background:var(--accent)}
+.sh .num{color:var(--accent);font-size:20px}
+.sh .sl{font-size:18px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+section h2{font-size:clamp(27px,3vw,34px);line-height:1.4}
+.bar72{width:72px;height:6px;background:var(--ink);margin:20px 0 18px}
+.desc{color:var(--sub)}
+
+/* カード */
+.card{border-top:2px solid var(--ink);padding-top:16px;margin-top:40px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.card h3{font-size:20px;line-height:1.5}
+.card .cd{font-size:13px;color:var(--sub);margin-top:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.grid2>*{min-width:0}
+@media (max-width:900px){.grid2{grid-template-columns:1fr;gap:0}}
+
+/* 切り替えボタン */
+.sws{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.sws .lab{font-size:13px;font-weight:700;margin-right:6px}
+button{font-family:inherit;cursor:pointer;border-radius:0}
+button.sw{background:transparent;color:var(--ink);border:1.6px solid var(--ink);padding:6px 14px;font-size:14px;font-weight:700;line-height:1.4}
+button.sw[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button.sw:hover{border-color:var(--accent);color:var(--accent)}
+button.sw[aria-pressed="true"]:hover{background:var(--accent);color:#fff}
+button.tg{background:var(--ink);color:var(--bg);border:0;padding:6px 14px;font-size:13px;font-weight:700;white-space:nowrap}
+button.tg:hover{background:var(--accent);color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 表 */
+.tblw{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:700;color:var(--sub);text-align:right;padding:8px 10px;border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.5}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--ink)}
+tr.ref td{color:var(--sub)}
+tr.ref td:first-child::after{content:"参考";font-size:11px;border:1px solid var(--muted);padding:0 5px;margin-left:8px;font-weight:700}
+tr.all td{font-weight:700}
+td.c{position:relative}
+td .ct{font-size:11.5px;color:var(--sub);margin-left:4px}
+.mx td.pc{min-width:74px}
+tr.sel td{background:var(--accent-wash)}
+tbody.click tr{cursor:pointer}
+tbody.click tr:hover td:first-child{color:var(--accent)}
+tbody.click tr.sel td:first-child{color:var(--accent);font-weight:700}
+
+/* 比較の棒 */
+.cmp{margin-top:20px;display:grid;gap:4px}
+.cmp-row{display:grid;grid-template-columns:230px minmax(0,1fr) 190px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.cmp-row .nm{font-weight:700;font-size:14px;white-space:nowrap;text-align:right}
+.cmp-row .bars{position:relative}
+.cmp-row .b1{height:14px;background:var(--accent)}
+.cmp-row .b2{height:6px;background:var(--muted);margin-top:4px}
+.cmp-row .vals{font-size:13px;line-height:1.5}
+.cmp-row .vals .a{font-weight:700}
+.cmp-row .vals .z{color:var(--sub)}
+.cmp-row .sig{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;margin-left:6px;background:var(--accent);color:#fff}
+.cmp-row .nsig{display:inline-block;font-size:11px;padding:0 6px;margin-left:6px;border:1px solid var(--muted);color:var(--sub)}
+.cmp-row.ref .nm{color:var(--sub)}
+.axis{display:grid;grid-template-columns:230px minmax(0,1fr) 190px;gap:14px;font-size:11.5px;color:var(--sub)}
+.axis .t{display:flex;justify-content:space-between}
+@media (max-width:760px){.cmp-row,.axis{grid-template-columns:140px minmax(0,1fr);}.cmp-row .vals{grid-column:2}.axis>div:last-child{display:none}.cmp-row .nm{font-size:12.5px;white-space:normal}}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:18px;vertical-align:middle;margin-right:6px}
+
+/* 出店者の詳細 */
+.shopd{background:var(--box);border:2px solid var(--ink);padding:24px 26px;margin-top:18px}
+.shopd h4{margin:0;font-size:20px;font-weight:900}
+.shopd .meta{font-size:13px;color:var(--sub);margin-top:4px}
+.hb{display:grid;grid-template-columns:13.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:13.5px;margin-top:6px}
+.hb .l{white-space:nowrap;text-align:right}
+.hb .t{height:12px;background:var(--rule)}
+.hb .f{height:12px;background:var(--muted)}
+.hb.top1 .f{background:var(--accent)}
+.hb .v{font-family:Outfit;font-weight:800;text-align:right}
+.mini{font-size:13px;font-weight:700;margin-top:18px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.msgs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.msgs li{border-left:4px solid var(--rule);padding:4px 0 4px 12px;font-size:14px;line-height:1.7}
+.msgs li .w{display:block;font-size:12px;color:var(--sub)}
+.tag{display:inline-block;font-size:11px;border:1px dotted var(--sub);color:var(--sub);padding:0 5px;margin-left:6px}
+
+/* 確認できること */
+.note{margin-top:28px;border-left:6px solid var(--ink);background:var(--box);padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+section:not(.alt) .note{background:var(--panel)}
+.note .lb{background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:3px 8px;white-space:nowrap}
+.note p{font-size:14.5px;line-height:1.75}
+.note p+p{margin-top:6px}
+@media (max-width:640px){.hb{grid-template-columns:10.5em minmax(0,1fr) 2em;font-size:12px}.hb .l{white-space:normal;line-height:1.3}.shopd{padding:18px 16px}.note{grid-template-columns:1fr;gap:8px}}
+
+/* データソース */
+.srcm{position:relative;display:inline-block;font-size:11px;border:1px solid var(--sub);color:var(--sub);padding:1px 7px;cursor:help;white-space:nowrap;line-height:1.6}
+.srcm:hover,.srcm:focus{background:var(--accent);border-color:var(--accent);color:#fff;outline:none}
+.srctip{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(440px,80vw);background:#000;color:#fff;font-size:12.5px;line-height:1.65;padding:10px 12px;white-space:normal;text-align:left}
+.srcm:hover .srctip,.srcm:focus .srctip{display:block}
+
+
+/* 基本集計 */
+.bq{margin-top:22px}
+.bq .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bq .grp .lab{font-size:13px;font-weight:700;width:6.5em;white-space:nowrap}
+@media (max-width:640px){.bq .grp .lab{width:100%}}
+.bk{display:grid;grid-template-columns:260px minmax(0,1fr) 130px;gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.bk .l{text-align:right;white-space:nowrap;font-weight:700}
+.bk .t{height:16px;background:transparent}
+.bk .f{height:16px;background:var(--muted)}
+.bk.top1 .f{background:var(--accent)}
+.bk .v{font-size:13px;white-space:nowrap}
+.bk .v b{font-family:Outfit;font-weight:800;font-size:15px;margin-right:6px}
+.bk .v span{color:var(--sub)}
+.bsum{display:flex;flex-wrap:wrap;gap:0;margin-top:20px;border-top:2px solid var(--ink)}
+.bsum div{padding:10px 26px 4px 0;margin-right:26px;border-right:1px solid var(--rule)}
+.bsum div:last-child{border-right:0}
+.bsum .k{font-size:12.5px;font-weight:700}
+.bsum .v{font-family:Outfit;font-weight:800;font-size:22px;line-height:1.3}
+.bsum .s{font-size:12px;color:var(--sub)}
+.stk{display:grid;grid-template-columns:260px minmax(0,1fr) 130px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.stk .l{text-align:right;white-space:nowrap;font-weight:700}
+.stk .bar{display:flex;height:22px}
+.stk .bar span{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;overflow:hidden;white-space:nowrap}
+.stk .v{font-size:13px}
+.stk .v b{font-family:Outfit;font-weight:800;font-size:15px;margin-right:4px}
+@media (max-width:760px){.bk,.stk{grid-template-columns:120px minmax(0,1fr);}.bk .v,.stk .v{grid-column:2}.bk .l,.stk .l{white-space:normal;line-height:1.35;font-size:12.5px}}
+
+/* ヒートマップ・散布図 */
+table.hm{font-size:13.5px;min-width:980px;table-layout:auto}
+table.hm th{font-size:12px;vertical-align:bottom;text-align:center;white-space:normal;line-height:1.35;padding:6px 3px;min-width:52px;width:52px}
+table.hm th.gh{border-bottom:1px solid var(--rule);color:var(--ink);font-size:12.5px}
+table.hm th.gh.g2{border-left:2px solid var(--ink)}
+table.hm td{text-align:center;padding:0;height:36px;border-bottom:1px solid var(--bg)}
+table.hm td:first-child{text-align:left;padding:0 12px 0 4px;border-bottom:1px solid var(--rule)}
+table.hm td.cb{text-align:left;padding:0 8px;border-bottom:1px solid var(--rule);min-width:84px;white-space:nowrap}
+table.hm td.cb span{display:inline-block;height:14px;background:var(--muted);vertical-align:middle;margin-right:6px}
+table.hm tr.sel td.cb span{background:var(--accent)}
+table.hm td.cb b{font-family:Outfit;font-weight:800;font-size:14px;vertical-align:middle}
+table.hm td.g2{border-left:2px solid var(--ink)}
+table.hm td.z{color:var(--muted)}
+table.hm tr.sel td:first-child{color:var(--accent);font-weight:700;background:var(--accent-wash)}
+table.hm tbody tr{cursor:pointer}
+table.hm tbody tr:hover td:first-child{color:var(--accent)}
+table.hm th.key{color:var(--accent)}
+.dvsc{display:inline-block;width:150px;height:10px;background:linear-gradient(90deg,color-mix(in srgb, var(--muted) 88%, transparent),transparent 50%,var(--accent));border:1px solid var(--rule);vertical-align:middle;margin:0 6px}
+.hmsc{display:inline-block;width:110px;height:10px;background:linear-gradient(90deg,transparent,var(--accent));border:1px solid var(--rule);vertical-align:middle;margin:0 6px}
+#sc svg{display:block;width:100%;height:auto;overflow:visible}
+#sc .pt{cursor:pointer}
+#sc .pt:hover rect{stroke:var(--accent);stroke-width:2}
+
+/* 設計・データの概要（初期状態で閉じる） */
+.ov{padding:26px 0;border-bottom:1px solid var(--rule)}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ov-head h2{font-size:18px;font-weight:900;letter-spacing:0;display:flex;align-items:center;gap:10px}
+.ov-head h2::before{content:"";width:10px;height:10px;background:var(--accent)}
+.ov-head p{font-size:13px;color:var(--sub);margin-top:2px}
+.ov-body{display:none;margin-top:10px}
+.ov-body.open{display:block}
+.ov-body h3{font-size:18px;margin-top:30px;padding-top:14px;border-top:2px solid var(--ink)}
+.ov-body .cd{font-size:13px;color:var(--sub);margin-top:4px}
+.ovk{display:grid;grid-template-columns:8em minmax(0,980px);gap:6px 24px;margin-top:14px;font-size:14px;line-height:1.7}
+.ovk dt{font-weight:700}
+.ovk dd{margin:0;color:var(--sub)}
+table.ovt{font-size:13.5px}
+table.ovt td{white-space:normal;text-align:left;vertical-align:top;line-height:1.65}
+table.ovt th{text-align:left}
+table.ovt td:first-child{white-space:nowrap;font-weight:700}
+table.ovt td.fm{white-space:nowrap}
+table.ovt td.op{color:var(--sub);min-width:320px}
+table.ovt tr.unused td{color:var(--sub)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border:1px solid var(--ink);margin-right:4px;white-space:nowrap}
+.pill.u{border-color:var(--muted);color:var(--sub);font-weight:400}
+@media (max-width:640px){.ovk{grid-template-columns:1fr;gap:2px}.ovk dd{margin-bottom:8px}}
+@media print{.ov-body{display:block}}
+
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-top:2px solid var(--ink)}
+.kf>div{padding:14px 18px 14px 0;border-bottom:1px solid var(--rule)}
+.kf>div:not(:nth-child(4n)){border-right:1px solid var(--rule);margin-right:18px}
+.kf .k{font-size:13px;font-weight:700}
+.kf .v{font-family:Outfit;font-weight:800;font-size:24px;line-height:1.35}
+.kf .v small{font-family:"Zen Kaku Gothic New";font-size:13px;font-weight:700;margin-left:2px}
+.kf .s{font-size:12.5px;color:var(--sub)}
+@media (max-width:760px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.kf>div:not(:nth-child(4n)){border-right:0;margin-right:0}.kf>div:nth-child(odd){border-right:1px solid var(--rule);margin-right:14px}.selrow{flex:1 1 100%;min-width:0}.selrow select{flex:1;min-width:0;max-width:100%}}
+.selrow{display:flex;align-items:center;gap:12px;min-width:0}
+.selrow label{font-size:13px;font-weight:700}
+.selrow select{font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0;padding:7px 36px 7px 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;cursor:pointer}
+.selrow select:hover,.selrow select:focus{border-color:var(--accent);outline:none}
+.bqn{font-size:14px;color:var(--sub);margin-top:16px;line-height:1.75}
+hr.thick{border:0;height:12px;background:var(--ink);margin:0}
+.datanote{padding:22px 0 26px;border-bottom:1px solid var(--rule)}
+.dn-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dn-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:0}
+.dn-body{display:none;grid-template-columns:8em minmax(0,980px);gap:10px 24px;margin:18px 0 0;font-size:13px;line-height:1.75}
+.dn-body.open{display:grid}
+.dn-body dt{font-weight:700}
+.dn-body dd{margin:0;color:var(--sub)}
+@media (max-width:640px){.dn-body{grid-template-columns:1fr;gap:2px}.dn-body dd{margin-bottom:10px}}
+footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
+
+@media print{
+  button.tg,.srcm{display:none}
+  .dn-body{display:grid}
+  section{padding:40px 0;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="lbl">2026.12.5 女性起業家応援イベント／チャレンジショップ　来場者アンケート・メッセージカード分析</div>
+    <h1>「話して、試して、買う」体験が重なるほど、来場者はつながりと満足を得て、出店者にはメッセージが届く</h1>
+    <p class="lead">購入した来場者の推奨者は86％（購入していない来場者は17％）。単価の高い体験型サービスにも、利用件数の割に多くのメッセージが集まった。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<aside class="ov" aria-labelledby="ov-h">
+  <div class="wrap">
+    <div class="ov-head">
+      <div>
+        <h2 id="ov-h">アンケート設計・利用データの概要</h2>
+        <p>調査の概要、設問の構成、本レポートで使ったデータと突合の方法</p>
+      </div>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="ov-body">表示する ＋</button>
+    </div>
+    <div class="ov-body" id="ov-body">
+      <h3>調査の概要</h3>
+      <dl class="ovk">
+        <dt>イベント</dt><dd>Empowering WOMEN トークイベント・チャレンジショップ（2026年12月5日（土）14:00〜17:00、日本生命淀屋橋ビル 3F O-CAFE）</dd>
+        <dt>対象</dt><dd>イベントの来場者</dd>
+        <dt>方法</dt><dd>紙の回答票（表裏2ページで1回答、WEB回答の案内あり）。回答票に「メッセージカード」2枚をクリップで留めて配布し、来場者が出店者へのメッセージを書いて提出した。回答票とカードには同じ番号（No.）を振り、番号で突合する。</dd>
+        <dt>実施主体</dt><dd>「みんまちSHOP」事務局</dd>
+        <dt>設問のねらい</dt><dd>イベント自体の評価（Q1 おすすめ度）と属性とのクロス分析、「人とのつながりを感じた」人がどの出店者・体験・会話をきっかけにしたかの分析（大阪商工会議所へのフィードバック）、どの出店者に関心を持ち、どの体験を経て出店者・イベントへの愛着につながったかの分析（メッセージカード）。設計案は 1_Business_understanding / 261127_大商チャレンジショップ_来場者アンケート案+.pptx。</dd>
+      </dl>
+
+      <h3>アンケートの設問構成</h3>
+      <div class="cd">項目名・選択肢は回答データの「項目定義」シートに基づく。<span class="pill">単一</span>＝1つ選択、<span class="pill">複数</span>＝あてはまるものすべて。</div>
+      <div class="tblw"><table class="ovt">
+        <thead><tr><th>設問</th><th>形式</th><th>選択肢</th><th>本レポートでの扱い</th></tr></thead>
+        <tbody>
+          <tr><td>年代</td><td class="fm"><span class="pill">単一</span></td><td class="op">10代以下／20代／30代／40代／50代／60代／70代以上</td><td>01・02</td></tr>
+          <tr><td>性別</td><td class="fm"><span class="pill">単一</span></td><td class="op">女性／男性／その他／答えたくない</td><td>01</td></tr>
+          <tr><td>職業</td><td class="fm"><span class="pill">単一</span></td><td class="op">会社員・団体職員／公務員／経営者・役員／自営業・フリーランス／パート・アルバイト／学生／専業主婦（夫）／その他（複数を選んだ回答が7件あり、複数回答として集計）</td><td>01</td></tr>
+          <tr><td>エリアとの関係</td><td class="fm"><span class="pill">単一</span></td><td class="op">周辺で働いている／周辺に住んでいる／周辺に通学している／よく訪れる／今回が初めて</td><td>01・02</td></tr>
+          <tr><td>起業について</td><td class="fm"><span class="pill">単一</span></td><td class="op">すでに起業している／起業準備中／興味がある／特に考えていない</td><td>01・02</td></tr>
+          <tr><td>来場形態</td><td class="fm"><span class="pill">単一</span></td><td class="op">ひとり／友人・知人／家族／職場の方／その他</td><td>01・02・03</td></tr>
+          <tr class="unused"><td>メールアドレス（任意）</td><td class="fm">記入</td><td class="op">みんまちSHOP のアカウントとの突合用</td><td>回答データに含まれないため未使用</td></tr>
+          <tr><td>Q1 おすすめ度</td><td class="fm"><span class="pill">単一</span>0〜10点</td><td class="op">0（勧めたくない）〜10（ぜひ勧めたい）。推奨者 9〜10点、中立 7〜8点、批判者 0〜6点</td><td>01・02・03</td></tr>
+          <tr><td>Q2 会場でしたこと</td><td class="fm"><span class="pill">複数</span></td><td class="op">ブース・商品を見た／手に取った・試食・試用した／出店者と話した／「女性の健康」相談を利用した／商品を購入した／トークイベントを聴いた／特になし／その他</td><td>01・03（体験）</td></tr>
+          <tr><td>Q3 気持ちの変化</td><td class="fm"><span class="pill">複数</span></td><td class="op">新しい発見があった／人とのつながりを感じた／ポジティブな気持ちになった／勇気をもらった／満足した／何か始めたくなった</td><td>01・02・03（結果）</td></tr>
+          <tr><td>Q4 今後してみたいこと</td><td class="fm"><span class="pill">複数</span></td><td class="op">新しいことを学びたい／自分も何か始めてみたい／淀屋橋・御堂筋を歩いてみたい／お店を応援したい／同様のイベントに参加したい／特になし</td><td>01</td></tr>
+          <tr><td>Q5 チャレンジショップ利用</td><td class="fm"><span class="pill">単一</span></td><td class="op">利用した／利用しなかった／知らなかった</td><td>01・03</td></tr>
+          <tr><td>Q6 印象</td><td class="fm"><span class="pill">複数</span></td><td class="op">女性起業家の活躍／健康・ウェルビーイング／新しい挑戦／地域やまちへの貢献／多様な人の関わり／明るさ・開放感／活気・にぎわい／安心感／新しい空間の使い方／学び・発見／自分も何かできそう／特に印象はない／その他</td><td>01</td></tr>
+          <tr><td>Q7 4項目評価</td><td class="fm"><span class="pill">単一</span>5段階×4</td><td class="op">この場所に来たいと思った／居心地がよいと感じた／女性起業家に共感した／まちに関わりたいと思った（各1〜5点・わからない）。各項目に「影響要素」（Q6 の番号）の記入欄あり</td><td>01・02（影響要素は番号記入のため未集計）</td></tr>
+          <tr><td>Q8 これからしてみたいこと</td><td class="fm"><span class="pill">複数</span></td><td class="op">また来場したい／誰かを誘ってみたい／ふらっと立ち寄りたい／買い物で応援したい／SNSで発信したい／出店してみたい／運営を手伝ってみたい／自分の経験や知識で協力したい／特になし／その他</td><td>01・03</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>メッセージカードの構成</h3>
+      <div class="cd">1人2枚（Message 01・02）。カードの番号は「回答票の No.－1／2」。</div>
+      <div class="tblw"><table class="ovt">
+        <thead><tr><th>項目</th><th>形式</th><th>選択肢</th><th>本レポートでの扱い</th></tr></thead>
+        <tbody>
+          <tr><td>出店者名</td><td class="fm">記入</td><td class="op">記入どおり。記入名が不明確なものはサイトの掲載名に統一し、一部は記入内容から推定</td><td>04</td></tr>
+          <tr><td>① このブースで、興味を持ったこと</td><td class="fm"><span class="pill">複数</span></td><td class="op">商品・サービス／想い・背景／人柄・雰囲気／こだわり／自分と重なる／挑戦のきっかけ</td><td>04</td></tr>
+          <tr><td>② このブースで、できたこと</td><td class="fm"><span class="pill">複数</span></td><td class="op">ブース・商品を見た／手に取った・試食・試用した／出店者と話した／出店者に個別相談した／購入・参加をした／トークイベントを聴いた</td><td>04</td></tr>
+          <tr><td>出店者へのメッセージ</td><td class="fm">記入（必須）</td><td class="op">自由記述</td><td>04（原文を掲載）</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>利用データ</h3>
+      <div class="cd">保存場所は共有ドライブ「01_Data Analytics」/ 202612_EmpoweringWoman からの相対パス。</div>
+      <div class="tblw"><table class="ovt">
+        <thead><tr><th>データ</th><th>保存場所</th><th>件数</th><th>内容</th><th>本レポートでの扱い</th></tr></thead>
+        <tbody>
+          <tr><td>アンケート回答結果</td><td class="op">3_Data_preparation / 261205女性起業家応援イベント_アンケート回答結果_手書きスキャン.xlsx</td><td class="fm">45件</td><td class="op">紙の回答票（PDF 2ページで1回答）を読み取ったもの。シート：回答一覧・選択肢フラグ（1＝選択）・項目定義。訂正線・判読困難は「読取メモ」に記載</td><td><span class="pill">使用</span>01〜03</td></tr>
+          <tr><td>メッセージカード回答結果</td><td class="op">3_Data_preparation / 261205女性起業家応援イベント_メッセージカード回答結果.xlsx</td><td class="fm">44枚</td><td class="op">来場者26名・13の出店者・団体あて。シート：メッセージカード一覧（名寄せ根拠・読み取りメモ付き）・出店者別集計</td><td><span class="pill">使用</span>04</td></tr>
+          <tr><td>サービス利用件数一覧</td><td class="op">1_Business_understanding / 261209_女性起業家応援イベント_アンケート・メッセージカード分析結果.pptx（P1）</td><td class="fm">388件</td><td class="op">2026/12/5 終了時点の出店者別・サービス別の利用件数と決済金額（合計 308,688円）</td><td><span class="pill">使用</span>04（散布図）</td></tr>
+          <tr class="unused"><td>GA ユーザー別閲覧ログ</td><td class="op">3_Data_preparation / 261205_GAユーザー別閲覧ログ.xlsx</td><td class="fm">80行</td><td class="op">みんまちSHOP のページ閲覧ログ（23ユーザー・33ページ・130PV）</td><td><span class="pill u">未使用</span>メールアドレスがないためアンケートと突合できない</td></tr>
+          <tr class="unused"><td>客観写真</td><td class="op">3_Data_preparation / 客観写真</td><td class="fm">22枚＋PDF</td><td class="op">会場写真とブースレイアウト（261205_ブースレイアウト.pdf）</td><td><span class="pill u">未使用</span></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>突合の方法</h3>
+      <dl class="ovk">
+        <dt>キー</dt><dd>アンケートの「管理番号」と、メッセージカードの「来場者No」（カード番号の枝番の前）</dd>
+        <dt>結果</dt><dd>突合後の来場者は48名。両方に回答23名、アンケートのみ22名、カードのみ3名（000064・000088・000089）</dd>
+        <dt>使い方</dt><dd>04 の「記入者の属性」は、突合できたカードについてアンケートの年代・起業についてを表示している</dd>
+      </dl>
+    </div>
+  </div>
+</aside>
+
+<div class="blockpad"><div class="wrap">
+  <div class="hl">
+    <h2>まとめると</h2>
+    <ol id="summary"></ol>
+  </div>
+</div></div>
+
+<section class="alt" id="s0">
+  <div class="wrap">
+    <div class="sh"><span class="num">01</span><span class="sl">基本集計</span></div>
+    <h2>回答者は40〜50代の女性が中心、推奨者は半数</h2>
+    <div class="bar72"></div>
+    <p class="desc">アンケート45件の基本集計である。回答者属性と各設問の回答を、選択欄で切り替えて確認できる。</p>
+    <div class="card">
+      <div class="card-h">
+        <div class="selrow">
+          <label for="bqsel">設問</label>
+          <select id="bqsel"></select>
+        </div>
+        <span class="srcm" tabindex="0" data-src="basic">データソース<span class="srctip"></span></span>
+      </div>
+      <div class="cd" id="bqc" style="margin-top:10px"></div>
+      <div id="bqbody" style="margin-top:14px"></div>
+      <p class="bqn" id="bqnote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="sh"><span class="num">02</span><span class="sl">属性別の比較</span></div>
+    <h2>起業ステータスによって、得た価値の中身が異なる</h2>
+    <div class="bar72"></div>
+    <p class="desc">起業済み・関心層では「ポジティブな気持ち」、起業を考えていない層では「新しい発見」が中心である。切り口を切り替えると、エリアとの関係・来場形態・年代ごとの違いも確認できる。</p>
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <h3>属性別のおすすめ度と、得た価値（Q3）</h3>
+          <div class="cd">各列で「全体」の行と比べ、高い区分を紫、低い区分をグレーで塗った。色が濃いほど全体との差が大きい。得た価値は各区分の Q3 回答者に占める割合。</div>
+        </div>
+        <span class="srcm" tabindex="0" data-src="survey">データソース<span class="srctip"></span></span>
+      </div>
+      <div class="sws" role="group" aria-label="切り口" id="ax1"><span class="lab">切り口</span></div>
+      <div class="tblw"><table class="mx" id="mx"></table></div>
+      <div class="legend"><span>全体より低い<span class="dvsc"></span>全体より高い</span><span>n＝Q1 回答者数（得た価値は Q3 回答者数を分母）</span><span>5人未満の区分は色を付けない</span><span>NPS＝推奨者（9〜10点）比率－批判者（0〜6点）比率</span><span>「参考」＝10人未満の区分</span></div>
+    </div>
+    <div class="note"><span class="lb">読み方</span><div><p id="s1note"></p></div></div>
+  </div>
+</section>
+
+<section class="alt" id="s2">
+  <div class="wrap">
+    <div class="sh"><span class="num">03</span><span class="sl">体験と結果の関係</span></div>
+    <h2>出店者と話した人で、つながりの実感が高い</h2>
+    <div class="bar72"></div>
+    <p class="desc">会場での体験ごとに、該当した人と該当しなかった人で結果の割合を比べた。結果を切り替えると、推奨・勇気・再訪意向との関係も確認できる。差の大きい順に並べている。</p>
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <h3 id="s2title"></h3>
+          <div class="cd" id="s2cd"></div>
+        </div>
+        <span class="srcm" tabindex="0" data-src="survey2">データソース<span class="srctip"></span></span>
+      </div>
+      <div class="sws" role="group" aria-label="結果" id="ax2"><span class="lab">結果</span></div>
+      <div class="axis" style="margin-top:20px"><div></div><div class="t"><span>0%</span><span>50%</span><span>100%</span></div><div></div></div>
+      <div class="cmp" id="cmp"></div>
+      <div class="legend">
+        <span><i style="height:12px;background:var(--accent)"></i>該当した人</span>
+        <span><i style="height:6px;background:var(--muted)"></i>該当しなかった人</span>
+        <span>項目名がグレーの行＝比べる人数が10人未満（参考）</span><span><b class="sig" style="font-size:11px;padding:0 6px;background:var(--accent);color:#fff">有意</b>　Fisher の正確検定で p＜0.05</span>
+      </div>
+    </div>
+    <div class="note"><span class="lb">p値とは</span><div><p>p値は「実際には差がないのに、偶然だけでこの程度以上の差が出る確率」である。値が小さいほど、偶然では説明しにくい差であることを示す。本レポートでは 0.05（5％）未満を「有意」とした。</p></div></div>
+    <div class="note"><span class="lb">読み方</span><div><p id="s2note"></p></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="sh"><span class="num">04</span><span class="sl">メッセージカード</span></div>
+    <h2>メッセージカードは、会話と体験の質が重なったブースに集中</h2>
+    <div class="bar72"></div>
+    <p class="desc">カード44枚を出店者ごとに集計した。濃い紫のマスほど、そのブースのカードで多く選ばれた項目である。行または点を選ぶと、散布図とメッセージがその出店者に切り替わる。</p>
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <h3>出店者 × カードで選ばれた項目</h3>
+          <div class="cd" id="hmcd"></div>
+        </div>
+        <span class="srcm" tabindex="0" data-src="card">データソース<span class="srctip"></span></span>
+      </div>
+      <div class="sws" role="group" aria-label="表示" id="ax3"><span class="lab">表示</span></div>
+      <div class="tblw"><table class="hm" id="hm"></table></div>
+      <div class="legend" id="hmlg"></div>
+    </div>
+    <div class="grid2" style="align-items:start">
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h3>利用件数とカード枚数</h3>
+            <div class="cd">横軸＝サービスの利用件数、縦軸＝カード枚数。左上ほど、利用件数の割にカードが多い。</div>
+          </div>
+          <span class="srcm" tabindex="0" data-src="shop">データソース<span class="srctip"></span></span>
+        </div>
+        <div id="sc" style="margin-top:14px"></div>
+        <div class="legend"><span><i style="height:10px;width:10px;border-radius:0;background:var(--accent)"></i>選んだ出店者</span><span><i style="height:10px;width:10px;background:var(--muted)"></i>ほかの出店者</span><span>破線＝全体の比率（利用100件あたり <span id="scavg"></span>枚）</span></div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h3>選んだ出店者のメッセージ</h3>
+            <div class="cd">記入者の属性はアンケートと来場者 No で突合できたもの。</div>
+          </div>
+        </div>
+        <div class="shopd" id="shopd"></div>
+      </div>
+    </div>
+    <div class="note"><span class="lb">読み方</span><div><p id="s3note"></p></div></div>
+  </div>
+</section>
+
+<hr class="thick">
+<aside class="datanote" aria-labelledby="dn-h">
+  <div class="wrap">
+    <div class="dn-head">
+      <h2 id="dn-h">データと集計</h2>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="dn-body">表示する ＋</button>
+    </div>
+    <dl class="dn-body" id="dn-body">
+      <dt>元データ</dt><dd>202612_EmpoweringWoman / 3_Data_preparation / 261205女性起業家応援イベント_アンケート回答結果_手書きスキャン.xlsx（回答一覧）、261205女性起業家応援イベント_メッセージカード回答結果.xlsx（メッセージカード一覧）。利用件数・決済金額は 1_Business_understanding / 261209_女性起業家応援イベント_アンケート・メッセージカード分析結果.pptx の「サービス利用件数一覧（2026/12/5終了時点）」の出店者別小計。</dd>
+      <dt>対象と除外</dt><dd>アンケート45件、メッセージカード44枚（来場者26名・13出店者）。各設問の n は無回答を除く人数。アンケートの管理番号とカードの来場者 No で突合し、両方に回答した来場者は23名。社内関係者（2名）の回答は元データで判別できないため含めて集計している（PPTX では除外しても主要な傾向は同じと確認済み）。</dd>
+      <dt>定義</dt><dd>推奨者＝Q1 おすすめ度 9〜10点、批判者＝0〜6点、NPS＝推奨者比率－批判者比率（参考値）。体験＝Q2 の6項目（ブース・商品を見た、手に取った・試食・試用した、出店者と話した、「女性の健康」相談を利用した、商品を購入した、トークイベントを聴いた）の該当数。同伴者あり＝来場形態が「ひとり」以外。Q7 は「わからない」を除いた平均。No.34 の Q7「まちに関わりたい」は「5」と「わからない」の両方にチェックがあり、PPTX と同じく「5」を採用。</dd>
+      <dt>掲載のルール</dt><dd>メッセージは原文どおり掲載し、記入者の氏名は出さない。出店者名を記入内容から推定したカードには「推定」の札を付けている。日本政策金融公庫はサイトの出店者一覧に該当名がなく、利用件数・決済金額はない。</dd>
+      <dt>読み方の注意</dt><dd>回答数が小規模（アンケート45件・カード44枚）であり、属性・体験間の比較は傾向として扱う。03 の差は Fisher の正確検定（両側）で判定し、p＜0.05 のものだけ「有意」と表示する。p値は、差がないと仮定したときに観測された以上の差が偶然生じる確率である。それ以外は統計的に確認できない差である。体験と結果の関係は相関であり、因果を示すものではない。10人未満の区分は「参考」とする。</dd>
+      <dt>集計スクリプト</dt><dd>集計はすべてこの HTML 内のスクリプトで、埋め込んだ回答データから計算している（突合・整形は build_data.py）。</dd>
+    </dl>
+  </div>
+</aside>
+<footer><div class="wrap">2026年12月9日作成　202612_EmpoweringWoman　詳細データ（インタラクティブ版）</div></footer>
+
+<script>
+const DATA = {"resp": [{"id": 1, "age": "30代", "sex": "女性", "job": ["会社員・団体職員"], "area": "よく訪れる", "biz": "特に考えていない", "with": null, "q1": 10, "q2": ["ブース・商品を見た"], "q3": ["新しい発見があった", "ポジティブな気持ちになった"], "q4": ["新しいことを学びたい"], "q5": null, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "q8": []}, {"id": 3, "age": "40代", "sex": "男性", "job": ["会社員・団体職員", "自営業・フリーランス"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 3, "q2": ["ブース・商品を見た"], "q3": [], "q4": ["特になし"], "q5": "利用した", "q6": ["新しい挑戦", "多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 4, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "q8": ["また来場したい", "出店してみたい"]}, {"id": 5, "age": "50代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "よく訪れる", "biz": "すでに起業している", "with": "友人・知人", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "トークイベントを聴いた"], "q3": ["ポジティブな気持ちになった", "勇気をもらった"], "q4": ["新しいことを学びたい", "自分も何か始めてみたい", "淀屋橋・御堂筋を歩いてみたい", "お店を応援したい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["健康・ウェルビーイング", "多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": "わからない"}, "q8": ["また来場したい", "誰かを誘ってみたい", "ふらっと立ち寄りたい", "買い物で応援したい", "出店してみたい", "自分の経験や知識で協力したい"]}, {"id": 6, "age": "60代", "sex": "女性", "job": ["経営者・役員"], "area": "今回が初めて", "biz": "特に考えていない", "with": "ひとり", "q1": 10, "q2": ["ブース・商品を見た", "「女性の健康」相談を利用した", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった"], "q4": ["新しいことを学びたい"], "q5": "利用しなかった", "q6": ["女性起業家の活躍", "地域やまちへの貢献", "多様な人の関わり", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["また来場したい", "誰かを誘ってみたい"]}, {"id": 7, "age": "50代", "sex": "女性", "job": ["経営者・役員"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 7, "q2": ["トークイベントを聴いた"], "q3": ["ポジティブな気持ちになった"], "q4": ["新しいことを学びたい"], "q5": "利用した", "q6": ["女性起業家の活躍", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["また来場したい", "誰かを誘ってみたい"]}, {"id": 9, "age": "50代", "sex": "男性", "job": ["会社員・団体職員", "経営者・役員"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": null, "q2": [], "q3": [], "q4": [], "q5": null, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "q8": []}, {"id": 10, "age": "50代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "よく訪れる", "biz": "すでに起業している", "with": "友人・知人", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "ポジティブな気持ちになった", "勇気をもらった"], "q4": ["自分も何か始めてみたい"], "q5": null, "q6": ["活気・にぎわい", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 4}, "q8": ["また来場したい", "誰かを誘ってみたい"]}, {"id": 12, "age": "50代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "今回が初めて", "biz": "すでに起業している", "with": "友人・知人", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "「女性の健康」相談を利用した", "商品を購入した"], "q3": ["新しい発見があった", "人とのつながりを感じた"], "q4": ["新しいことを学びたい"], "q5": "利用した", "q6": ["明るさ・開放感", "活気・にぎわい", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 4}, "q8": ["また来場したい", "SNSで発信したい"]}, {"id": 16, "age": "60代", "sex": "女性", "job": ["パート・アルバイト"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 7, "q2": ["ブース・商品を見た", "出店者と話した", "商品を購入した", "トークイベントを聴いた"], "q3": ["人とのつながりを感じた", "ポジティブな気持ちになった"], "q4": ["自分も何か始めてみたい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["女性起業家の活躍", "健康・ウェルビーイング", "新しい挑戦", "多様な人の関わり", "新しい空間の使い方"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": "わからない", "まちに関わりたいと思った": 5}, "q8": ["また来場したい", "誰かを誘ってみたい", "出店してみたい"]}, {"id": 17, "age": "40代", "sex": null, "job": ["経営者・役員"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 3, "q2": ["特になし"], "q3": ["ポジティブな気持ちになった"], "q4": ["特になし"], "q5": "利用しなかった", "q6": ["女性起業家の活躍", "自分も何かできそう"], "q7": {"この場所に来たいと思った": 1, "居心地がよいと感じた": 1, "女性起業家に共感した": 1, "まちに関わりたいと思った": 1}, "q8": ["買い物で応援したい"]}, {"id": 18, "age": "60代", "sex": "男性", "job": ["経営者・役員"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 5, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "満足した", "何か始めたくなった"], "q4": ["新しいことを学びたい"], "q5": "知らなかった", "q6": ["女性起業家の活躍", "明るさ・開放感", "安心感"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 3, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "q8": ["また来場したい", "ふらっと立ち寄りたい"]}, {"id": 19, "age": "40代", "sex": "その他", "job": ["自営業・フリーランス", "パート・アルバイト", "その他"], "area": "今回が初めて", "biz": "興味がある", "with": "ひとり", "q1": 5, "q2": ["手に取った・試食・試用した", "出店者と話した"], "q3": ["新しい発見があった", "ポジティブな気持ちになった"], "q4": ["お店を応援したい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["特に印象はない"], "q7": {"この場所に来たいと思った": 3, "居心地がよいと感じた": 3, "女性起業家に共感した": 3, "まちに関わりたいと思った": 3}, "q8": []}, {"id": 20, "age": "50代", "sex": "女性", "job": ["その他"], "area": "よく訪れる", "biz": "興味がある", "with": "ひとり", "q1": 10, "q2": ["ブース・商品を見た", "出店者と話した", "「女性の健康」相談を利用した", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "勇気をもらった", "何か始めたくなった"], "q4": ["新しいことを学びたい", "自分も何か始めてみたい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["女性起業家の活躍", "健康・ウェルビーイング", "新しい挑戦", "地域やまちへの貢献", "多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感", "新しい空間の使い方", "学び・発見", "自分も何かできそう"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["誰かを誘ってみたい", "出店してみたい", "運営を手伝ってみたい", "自分の経験や知識で協力したい"]}, {"id": 23, "age": "40代", "sex": "女性", "job": ["会社員・団体職員"], "area": "周辺に住んでいる", "biz": "興味がある", "with": "家族", "q1": 5, "q2": ["トークイベントを聴いた"], "q3": [], "q4": ["自分も何か始めてみたい", "淀屋橋・御堂筋を歩いてみたい"], "q5": "利用した", "q6": ["多様な人の関わり"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 3, "女性起業家に共感した": 3, "まちに関わりたいと思った": 4}, "q8": ["また来場したい", "ふらっと立ち寄りたい", "出店してみたい", "運営を手伝ってみたい", "自分の経験や知識で協力したい"]}, {"id": 25, "age": "50代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "周辺に住んでいる", "biz": "すでに起業している", "with": "ひとり", "q1": 7, "q2": ["トークイベントを聴いた"], "q3": ["ポジティブな気持ちになった", "勇気をもらった"], "q4": ["自分も何か始めてみたい", "淀屋橋・御堂筋を歩いてみたい", "お店を応援したい"], "q5": null, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "q8": []}, {"id": 27, "age": "70代以上", "sex": "女性", "job": ["自営業・フリーランス"], "area": "今回が初めて", "biz": "すでに起業している", "with": "ひとり", "q1": 0, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した"], "q3": [], "q4": ["特になし"], "q5": "利用しなかった", "q6": ["特に印象はない"], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "q8": ["また来場したい", "ふらっと立ち寄りたい", "特になし"]}, {"id": 28, "age": "50代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "周辺に住んでいる", "biz": "起業準備中", "with": "友人・知人", "q1": 7, "q2": ["ブース・商品を見た", "出店者と話した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "ポジティブな気持ちになった"], "q4": ["自分も何か始めてみたい"], "q5": "利用した", "q6": ["新しい挑戦", "多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感", "新しい空間の使い方"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": "わからない"}, "q8": ["出店してみたい", "自分の経験や知識で協力したい"]}, {"id": 29, "age": "50代", "sex": "女性", "job": ["パート・アルバイト"], "area": "よく訪れる", "biz": "興味がある", "with": "友人・知人", "q1": 5, "q2": ["トークイベントを聴いた"], "q3": ["勇気をもらった"], "q4": ["新しいことを学びたい"], "q5": "利用しなかった", "q6": ["多様な人の関わり", "活気・にぎわい", "安心感", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 4}, "q8": ["出店してみたい"]}, {"id": 31, "age": "50代", "sex": "女性", "job": ["会社員・団体職員"], "area": "今回が初めて", "biz": "特に考えていない", "with": "家族", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "勇気をもらった", "満足した", "何か始めたくなった"], "q4": [], "q5": "利用しなかった", "q6": ["自分も何かできそう", "その他"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["また来場したい", "その他"]}, {"id": 32, "age": "30代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した", "トークイベントを聴いた", "その他"], "q3": ["新しい発見があった", "ポジティブな気持ちになった", "勇気をもらった", "何か始めたくなった"], "q4": ["自分も何か始めてみたい"], "q5": "利用しなかった", "q6": ["健康・ウェルビーイング", "地域やまちへの貢献", "多様な人の関わり", "明るさ・開放感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 4, "女性起業家に共感した": 4, "まちに関わりたいと思った": 5}, "q8": ["また来場したい", "誰かを誘ってみたい", "SNSで発信したい", "出店してみたい"]}, {"id": 34, "age": "50代", "sex": "女性", "job": ["会社員・団体職員", "その他"], "area": "周辺で働いている", "biz": "起業準備中", "with": "ひとり", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "勇気をもらった", "何か始めたくなった"], "q4": ["自分も何か始めてみたい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["健康・ウェルビーイング", "活気・にぎわい", "新しい空間の使い方", "学び・発見", "自分も何かできそう"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["誰かを誘ってみたい", "ふらっと立ち寄りたい", "出店してみたい", "自分の経験や知識で協力したい"]}, {"id": 35, "age": "60代", "sex": "女性", "job": ["会社員・団体職員", "その他"], "area": "よく訪れる", "biz": "特に考えていない", "with": "友人・知人", "q1": 10, "q2": ["手に取った・試食・試用した", "出店者と話した", "商品を購入した"], "q3": ["新しい発見があった", "ポジティブな気持ちになった"], "q4": ["新しいことを学びたい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 4, "まちに関わりたいと思った": 2}, "q8": ["また来場したい", "誰かを誘ってみたい", "買い物で応援したい"]}, {"id": 36, "age": "50代", "sex": "女性", "job": ["会社員・団体職員"], "area": "よく訪れる", "biz": "特に考えていない", "with": "友人・知人", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した"], "q3": ["人とのつながりを感じた"], "q4": ["新しいことを学びたい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["多様な人の関わり", "明るさ・開放感", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 4, "まちに関わりたいと思った": 2}, "q8": ["また来場したい", "誰かを誘ってみたい", "買い物で応援したい"]}, {"id": 38, "age": "40代", "sex": "女性", "job": ["パート・アルバイト"], "area": null, "biz": "起業準備中", "with": "ひとり", "q1": 10, "q2": ["ブース・商品を見た", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "ポジティブな気持ちになった"], "q4": ["新しいことを学びたい"], "q5": null, "q6": ["明るさ・開放感", "活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "q8": ["また来場したい"]}, {"id": 47, "age": "60代", "sex": "男性", "job": ["経営者・役員", "パート・アルバイト"], "area": "今回が初めて", "biz": "すでに起業している", "with": "ひとり", "q1": 5, "q2": ["トークイベントを聴いた"], "q3": ["ポジティブな気持ちになった", "勇気をもらった"], "q4": ["新しいことを学びたい"], "q5": "利用しなかった", "q6": ["地域やまちへの貢献"], "q7": {"この場所に来たいと思った": 3, "居心地がよいと感じた": 3, "女性起業家に共感した": 3, "まちに関わりたいと思った": 3}, "q8": ["また来場したい"]}, {"id": 54, "age": "50代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 6, "q2": ["トークイベントを聴いた"], "q3": ["新しい発見があった"], "q4": ["お店を応援したい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["多様な人の関わり", "活気・にぎわい"], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": 3, "女性起業家に共感した": 3, "まちに関わりたいと思った": 3}, "q8": ["また来場したい", "買い物で応援したい"]}, {"id": 55, "age": "40代", "sex": "女性", "job": ["公務員"], "area": "よく訪れる", "biz": "興味がある", "with": "ひとり", "q1": 8, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した"], "q3": ["新しい発見があった", "ポジティブな気持ちになった", "何か始めたくなった"], "q4": ["自分も何か始めてみたい"], "q5": "利用しなかった", "q6": ["活気・にぎわい"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 4, "女性起業家に共感した": 5, "まちに関わりたいと思った": 3}, "q8": ["また来場したい"]}, {"id": 56, "age": "50代", "sex": "女性", "job": ["会社員・団体職員"], "area": "周辺で働いている", "biz": "興味がある", "with": "その他", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した"], "q3": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "勇気をもらった", "何か始めたくなった"], "q4": ["新しいことを学びたい", "自分も何か始めてみたい", "お店を応援したい", "同様のイベントに参加したい"], "q5": "利用した", "q6": ["明るさ・開放感", "活気・にぎわい", "学び・発見", "自分も何かできそう"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 4}, "q8": ["また来場したい", "誰かを誘ってみたい", "ふらっと立ち寄りたい", "買い物で応援したい"]}, {"id": 62, "age": "60代", "sex": "女性", "job": ["会社員・団体職員"], "area": "今回が初めて", "biz": "起業準備中", "with": "ひとり", "q1": 10, "q2": ["ブース・商品を見た", "「女性の健康」相談を利用した"], "q3": ["ポジティブな気持ちになった", "勇気をもらった"], "q4": ["自分も何か始めてみたい"], "q5": "利用しなかった", "q6": ["健康・ウェルビーイング", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 2}, "q8": ["また来場したい", "買い物で応援したい", "出店してみたい", "自分の経験や知識で協力したい"]}, {"id": 63, "age": "50代", "sex": "女性", "job": ["経営者・役員"], "area": "今回が初めて", "biz": "すでに起業している", "with": "ひとり", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "「女性の健康」相談を利用した", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった"], "q4": ["新しいことを学びたい", "同様のイベントに参加したい"], "q5": "知らなかった", "q6": ["女性起業家の活躍", "健康・ウェルビーイング", "多様な人の関わり", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["誰かを誘ってみたい", "SNSで発信したい"]}, {"id": 65, "age": "30代", "sex": "男性", "job": ["会社員・団体職員"], "area": "周辺で働いている", "biz": "特に考えていない", "with": "職場の方", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "人とのつながりを感じた"], "q4": ["新しいことを学びたい", "同様のイベントに参加したい"], "q5": null, "q6": ["健康・ウェルビーイング", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 4, "女性起業家に共感した": 3, "まちに関わりたいと思った": 4}, "q8": ["ふらっと立ち寄りたい", "買い物で応援したい"]}, {"id": 66, "age": "40代", "sex": "男性", "job": ["会社員・団体職員"], "area": "周辺で働いている", "biz": "特に考えていない", "with": "職場の方", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "人とのつながりを感じた"], "q4": ["新しいことを学びたい", "お店を応援したい"], "q5": "利用した", "q6": ["女性起業家の活躍", "新しい挑戦", "明るさ・開放感", "活気・にぎわい", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "q8": ["誰かを誘ってみたい", "買い物で応援したい", "運営を手伝ってみたい"]}, {"id": 67, "age": "40代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "今回が初めて", "biz": "すでに起業している", "with": "ひとり", "q1": 5, "q2": ["ブース・商品を見た", "トークイベントを聴いた"], "q3": ["新しい発見があった", "ポジティブな気持ちになった", "勇気をもらった"], "q4": [], "q5": "利用しなかった", "q6": ["多様な人の関わり", "明るさ・開放感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["また来場したい"]}, {"id": 69, "age": "40代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 10, "q2": ["ブース・商品を見た", "出店者と話した", "商品を購入した", "トークイベントを聴いた", "その他"], "q3": ["勇気をもらった"], "q4": ["特になし"], "q5": "利用しなかった", "q6": ["多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感", "新しい空間の使い方", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["また来場したい", "自分の経験や知識で協力したい"]}, {"id": 70, "age": "40代", "sex": "男性", "job": ["会社員・団体職員"], "area": "周辺で働いている", "biz": "特に考えていない", "with": "ひとり", "q1": 9, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した"], "q3": ["勇気をもらった", "満足した"], "q4": ["同様のイベントに参加したい"], "q5": null, "q6": ["女性起業家の活躍", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 3, "まちに関わりたいと思った": 3}, "q8": ["誰かを誘ってみたい"]}, {"id": 71, "age": "40代", "sex": "女性", "job": ["経営者・役員", "自営業・フリーランス"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 5, "q2": ["ブース・商品を見た", "「女性の健康」相談を利用した"], "q3": ["人とのつながりを感じた", "ポジティブな気持ちになった"], "q4": ["自分も何か始めてみたい"], "q5": "利用した", "q6": ["活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 3, "居心地がよいと感じた": 3, "女性起業家に共感した": 4, "まちに関わりたいと思った": 2}, "q8": ["また来場したい", "SNSで発信したい", "自分の経験や知識で協力したい"]}, {"id": 73, "age": "50代", "sex": "女性", "job": ["会社員・団体職員"], "area": "よく訪れる", "biz": "興味がある", "with": "ひとり", "q1": 5, "q2": ["ブース・商品を見た", "トークイベントを聴いた"], "q3": ["新しい発見があった", "ポジティブな気持ちになった", "何か始めたくなった"], "q4": ["自分も何か始めてみたい", "同様のイベントに参加したい"], "q5": "利用しなかった", "q6": ["明るさ・開放感", "新しい空間の使い方", "その他"], "q7": {"この場所に来たいと思った": 3, "居心地がよいと感じた": 3, "女性起業家に共感した": "わからない", "まちに関わりたいと思った": "わからない"}, "q8": ["また来場したい", "買い物で応援したい"]}, {"id": 76, "age": "40代", "sex": "女性", "job": ["会社員・団体職員"], "area": "周辺で働いている", "biz": "起業準備中", "with": "ひとり", "q1": 7, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "トークイベントを聴いた"], "q3": ["新しい発見があった", "ポジティブな気持ちになった"], "q4": ["新しいことを学びたい", "自分も何か始めてみたい", "淀屋橋・御堂筋を歩いてみたい", "同様のイベントに参加したい"], "q5": "知らなかった", "q6": ["新しい挑戦", "多様な人の関わり", "活気・にぎわい", "学び・発見"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 4, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "q8": ["また来場したい", "ふらっと立ち寄りたい", "自分の経験や知識で協力したい"]}, {"id": 79, "age": "40代", "sex": "女性", "job": ["専業主婦（夫）"], "area": "今回が初めて", "biz": "興味がある", "with": "ひとり", "q1": 8, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した", "トークイベントを聴いた"], "q3": ["ポジティブな気持ちになった", "勇気をもらった"], "q4": ["自分も何か始めてみたい"], "q5": "利用した", "q6": ["活気・にぎわい"], "q7": {"この場所に来たいと思った": 2, "居心地がよいと感じた": 2, "女性起業家に共感した": 2, "まちに関わりたいと思った": 3}, "q8": ["誰かを誘ってみたい"]}, {"id": 80, "age": "40代", "sex": "女性", "job": ["経営者・役員"], "area": "よく訪れる", "biz": "すでに起業している", "with": "ひとり", "q1": 3, "q2": ["ブース・商品を見た", "出店者と話した", "商品を購入した"], "q3": ["新しい発見があった"], "q4": ["自分も何か始めてみたい"], "q5": "利用した", "q6": ["女性起業家の活躍", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 4, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "q8": ["また来場したい"]}, {"id": 81, "age": "60代", "sex": "女性", "job": ["パート・アルバイト"], "area": "よく訪れる", "biz": "興味がある", "with": "友人・知人", "q1": 5, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "トークイベントを聴いた"], "q3": ["ポジティブな気持ちになった", "勇気をもらった"], "q4": ["新しいことを学びたい", "自分も何か始めてみたい"], "q5": "利用した", "q6": ["健康・ウェルビーイング", "多様な人の関わり", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 1}, "q8": ["また来場したい", "誰かを誘ってみたい", "買い物で応援したい"]}, {"id": 82, "age": "50代", "sex": "女性", "job": [], "area": "よく訪れる", "biz": "起業準備中", "with": "ひとり", "q1": 7, "q2": ["ブース・商品を見た", "トークイベントを聴いた"], "q3": ["新しい発見があった", "ポジティブな気持ちになった"], "q4": [], "q5": null, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "q8": []}, {"id": 85, "age": "40代", "sex": "女性", "job": ["経営者・役員"], "area": "今回が初めて", "biz": null, "with": "ひとり", "q1": 10, "q2": ["トークイベントを聴いた"], "q3": ["ポジティブな気持ちになった", "何か始めたくなった"], "q4": ["同様のイベントに参加したい"], "q5": "利用した", "q6": ["新しい挑戦", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "q8": ["また来場したい"]}, {"id": 90, "age": "30代", "sex": "女性", "job": ["自営業・フリーランス"], "area": "よく訪れる", "biz": "すでに起業している", "with": "家族", "q1": 10, "q2": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "商品を購入した"], "q3": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "勇気をもらった"], "q4": ["新しいことを学びたい", "自分も何か始めてみたい", "淀屋橋・御堂筋を歩いてみたい"], "q5": null, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "q8": []}, {"id": 91, "age": "30代", "sex": "男性", "job": ["会社員・団体職員"], "area": "よく訪れる", "biz": "特に考えていない", "with": "家族", "q1": 10, "q2": ["ブース・商品を見た", "出店者と話した", "商品を購入した"], "q3": ["新しい発見があった", "人とのつながりを感じた"], "q4": ["新しいことを学びたい"], "q5": null, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "q8": []}], "cards": [{"cid": "000005-1", "vid": 5, "shop": "Fun Fun Kitchen", "interest": ["商品・サービス", "こだわり"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した"], "msg": "ドレッシングが美味しいと野菜がモリモリ食べられて身体に良いことしてる！と思えますよね♪", "guess": false}, {"cid": "000005-2", "vid": 5, "shop": "オーラルユニバース", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["ブース・商品を見た", "出店者と話した"], "msg": "説明が分かりやすかったです。先生のキャラがおもしろい♡", "guess": false}, {"cid": "000006-1", "vid": 6, "shop": "美姿勢コンシェルジュ", "interest": ["商品・サービス", "挑戦のきっかけ"], "did": ["ブース・商品を見た", "出店者と話した", "出店者に個別相談した", "購入・参加をした"], "msg": "これから頑張ります！", "guess": false}, {"cid": "000006-2", "vid": 6, "shop": "しなやかライフ研究所", "interest": ["商品・サービス"], "did": ["ブース・商品を見た", "出店者と話した", "トークイベントを聴いた"], "msg": "また相談に伺いたいです", "guess": false}, {"cid": "000010-1", "vid": 10, "shop": "株式会社ダリアジェンヌ", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "did": ["手に取った・試食・試用した", "出店者と話した", "購入・参加をした"], "msg": "チケット代以上のものをというお話の通り、商品の代金以上にパワーをたくさんいただきました!!　梓さんとてもステキです♡　自然体とポジティブ見習います！", "guess": false}, {"cid": "000010-2", "vid": 10, "shop": "Fun Fun Kitchen", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加をした"], "msg": "全種類試食させていただき、どんどんキャベツも入れていただき、ありがとうございました！今、にんじんがマイブームなので、あすから毎朝いただきます。", "guess": true}, {"cid": "000012-1", "vid": 12, "shop": "しなやかライフ研究所", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["出店者に個別相談した", "トークイベントを聴いた"], "msg": "またご相談させて下さい。まず本を読ませて頂きますね！そして青色10にチャレンジします☺", "guess": true}, {"cid": "000012-2", "vid": 12, "shop": "floraがっこう", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["ブース・商品を見た", "出店者と話した", "出店者に個別相談した"], "msg": "腸内環境をととのえられるようがんばります♡ありがとうございます！", "guess": false}, {"cid": "000016-1", "vid": 16, "shop": "合同会社bellecoloris", "interest": ["商品・サービス", "こだわり"], "did": ["手に取った・試食・試用した", "出店者と話した"], "msg": "貴重なお塩の説明をわかりやすくありがとうございました。Fun Fun Kitchenさんとのコラボすばらしいです。ドレッシング買いました！", "guess": false}, {"cid": "000016-2", "vid": 16, "shop": "Fun Fun Kitchen", "interest": ["商品・サービス", "こだわり"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "購入・参加をした"], "msg": "試食したドレッシング、とてもおいしかったです。おとなりのブースの貴重な塩を使われていて、コラボもステキです。", "guess": false}, {"cid": "000018-1", "vid": 18, "shop": "365+1", "interest": ["商品・サービス"], "did": ["ブース・商品を見た", "手に取った・試食・試用した"], "msg": "一度、中崎町のショップへお伺いします。", "guess": false}, {"cid": "000018-2", "vid": 18, "shop": "時々珈琲焙煎所", "interest": ["商品・サービス"], "did": ["ブース・商品を見た", "手に取った・試食・試用した"], "msg": "焙煎／豆やコーヒーメーカーについてアプローチしてみたいと思います。", "guess": false}, {"cid": "000019-1", "vid": 19, "shop": "Fun Fun Kitchen", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["手に取った・試食・試用した"], "msg": "おいしかった。優しい味。", "guess": false}, {"cid": "000019-2", "vid": 19, "shop": "日本政策金融公庫", "interest": ["人柄・雰囲気", "こだわり"], "did": ["出店者と話した"], "msg": "日本政策金融公庫のことをよく知ることができてよかった。", "guess": false}, {"cid": "000023-1", "vid": 23, "shop": "株式会社ダリアジェンヌ", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "did": ["手に取った・試食・試用した", "出店者と話した", "購入・参加をした", "トークイベントを聴いた"], "msg": "トークイベントがとても興味深く参考になりました。人柄がステキで実際にお話できて楽しかったです。ありがとうございました。", "guess": false}, {"cid": "000023-2", "vid": 23, "shop": "美姿勢コンシェルジュ", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["ブース・商品を見た", "手に取った・試食・試用した"], "msg": "実際に体験できてよかったです。ありがとうございました。", "guess": false}, {"cid": "000031-1", "vid": 31, "shop": "株式会社ダリアジェンヌ", "interest": ["人柄・雰囲気", "想い・背景"], "did": ["トークイベントを聴いた"], "msg": "あいうえおのおが良かったです。人生に活かしていきます。", "guess": false}, {"cid": "000031-2", "vid": 31, "shop": "美姿勢コンシェルジュ", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["出店者と話した", "購入・参加をした"], "msg": "こけたばっかりだったのでとても良かったです。", "guess": false}, {"cid": "000032-1", "vid": 32, "shop": "オーラルユニバース", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "did": ["ブース・商品を見た", "出店者と話した", "購入・参加をした"], "msg": "歯は本当に大切だと思います。月1回の歯ブラシ交換、ペコちゃん歯ブラシで健康に過ごしたいです！", "guess": false}, {"cid": "000035-1", "vid": 35, "shop": "オーラルユニバース", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["出店者と話した", "購入・参加をした"], "msg": "歯みがきの不安点がまちがっていなかった事、まちがっていた事が判りました。", "guess": false}, {"cid": "000035-2", "vid": 35, "shop": "Fun Fun Kitchen", "interest": ["商品・サービス", "こだわり"], "did": ["購入・参加をした"], "msg": "ドレッシングもドーナツも美味しかったです。", "guess": false}, {"cid": "000036-1", "vid": 36, "shop": "オーラルユニバース", "interest": ["商品・サービス"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加をした"], "msg": "歯みがき指導ありがとうございました", "guess": false}, {"cid": "000036-2", "vid": 36, "shop": "株式会社湖光商事", "interest": ["商品・サービス"], "did": ["出店者と話した", "購入・参加をした"], "msg": "先生お若くてお美しい…！", "guess": false}, {"cid": "000055-1", "vid": 55, "shop": "今日も今日とてフォカッチャ", "interest": ["想い・背景"], "did": ["ブース・商品を見た", "出店者と話した", "購入・参加をした"], "msg": "またお店行きます！家族にもお土産にします", "guess": false}, {"cid": "000055-2", "vid": 55, "shop": "Fun Fun Kitchen", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加をした"], "msg": "無添加の物を探していたので嬉しいです！", "guess": false}, {"cid": "000056-1", "vid": 56, "shop": "時々珈琲焙煎所", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加をした"], "msg": "珈琲を通して人への思いやりを感じます。飲むと頑張れるし、頑張っている友人にもプレゼントします。", "guess": false}, {"cid": "000056-2", "vid": 56, "shop": "オーラルユニバース", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加をした"], "msg": "歯ブラシ交換のタイミングを知れて良かった。また相談したいと思いました。", "guess": false}, {"cid": "000063-2", "vid": 63, "shop": "365+1", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["手に取った・試食・試用した", "出店者と話した", "購入・参加をした"], "msg": "これからもがんばって下さい。しつらえやパッケージもおしゃれです！", "guess": false}, {"cid": "000064-1", "vid": 64, "shop": "『フレバコ』アートワークショップ byカコ企画", "interest": ["商品・サービス", "想い・背景", "こだわり"], "did": ["購入・参加をした"], "msg": "テクスチャーアート楽しかったです！", "guess": false}, {"cid": "000065-1", "vid": 65, "shop": "今日も今日とてフォカッチャ", "interest": ["想い・背景", "挑戦のきっかけ"], "did": ["出店者と話した", "購入・参加をした"], "msg": "枝豆のフォカッチャがとてもおいしかったです。お店にもぜひ行ってみたいなと思いました！", "guess": false}, {"cid": "000065-2", "vid": 65, "shop": "株式会社ダリアジェンヌ", "interest": ["想い・背景", "こだわり"], "did": ["ブース・商品を見た", "出店者と話した", "トークイベントを聴いた"], "msg": "故郷のダリア産業を守りたいという想いに共感しました。", "guess": false}, {"cid": "000066-1", "vid": 66, "shop": "合同会社bellecoloris", "interest": ["想い・背景"], "did": ["出店者と話した", "購入・参加をした"], "msg": "素材・製法へのこだわりを感じました。", "guess": false}, {"cid": "000066-2", "vid": 66, "shop": "Fun Fun Kitchen", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["出店者と話した", "購入・参加をした"], "msg": "心のこもった手づくりドーナツがとても美味しかったです！", "guess": false}, {"cid": "000070-2", "vid": 70, "shop": "Fun Fun Kitchen", "interest": ["商品・サービス", "人柄・雰囲気", "こだわり"], "did": ["出店者と話した", "購入・参加をした"], "msg": "優しい味でいくつでも食べたくなりました。朝4時からの仕込みもお疲れ様でした！また食べたい！", "guess": true}, {"cid": "000071-1", "vid": 71, "shop": "オーラルユニバース", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "did": ["ブース・商品を見た", "出店者と話した"], "msg": "いい歯ブラシとそうではないものが、とても分かりやすかったです。", "guess": false}, {"cid": "000071-2", "vid": 71, "shop": "株式会社湖光商事", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "did": ["ブース・商品を見た", "購入・参加をした"], "msg": "ゆるんだ人からうまくいくことをあらためて実感", "guess": true}, {"cid": "000079-1", "vid": 79, "shop": "株式会社湖光商事", "interest": ["商品・サービス", "人柄・雰囲気", "挑戦のきっかけ"], "did": ["出店者と話した", "購入・参加をした"], "msg": "肩甲骨の痛みが短時間でなくなって感動しました!!　すごいです!!", "guess": false}, {"cid": "000079-2", "vid": 79, "shop": "株式会社ダリアジェンヌ", "interest": ["商品・サービス", "人柄・雰囲気", "挑戦のきっかけ"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加をした", "トークイベントを聴いた"], "msg": "コーヒーも美味しかったし、キラキラのオーラも素敵でした!!", "guess": false}, {"cid": "000081-1", "vid": 81, "shop": "株式会社ダリアジェンヌ", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "トークイベントを聴いた"], "msg": "商品開発の目のつけ所がすばらしい。パッケージがとてもおしゃれで素敵です。故郷への愛を感じました。", "guess": false}, {"cid": "000081-2", "vid": 81, "shop": "オーラルユニバース", "interest": ["商品・サービス", "人柄・雰囲気"], "did": ["ブース・商品を見た", "出店者と話した"], "msg": "オーラルケアの大切さは身にしみているので絶対必要な商品です。品質へのこだわりが伝わってきました。現金が使えれば購入したかったです。", "guess": false}, {"cid": "000085-2", "vid": 85, "shop": "Fun Fun Kitchen", "interest": [], "did": [], "msg": "ドレッシングが自然の味の料理人", "guess": true}, {"cid": "000088-1", "vid": 88, "shop": "オーラルユニバース", "interest": ["人柄・雰囲気", "想い・背景", "こだわり"], "did": ["手に取った・試食・試用した", "出店者と話した"], "msg": "応援してます!!", "guess": false}, {"cid": "000089-1", "vid": 89, "shop": "オーラルユニバース", "interest": ["人柄・雰囲気", "想い・背景", "こだわり"], "did": ["ブース・商品を見た", "出店者と話した", "出店者に個別相談した"], "msg": "がんばって下さい!!", "guess": false}, {"cid": "000090-1", "vid": 90, "shop": "『フレバコ』アートワークショップ byカコ企画", "interest": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "did": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "出店者に個別相談した", "購入・参加をした"], "msg": "子どもも一緒に参加できてとてもたのしかったです！フレバコも楽しみにしています！", "guess": false}], "sales": [["『フレバコ』アートワークショップ byカコ企画", 4, 17600], ["365+1", 47, 26280], ["floraがっこう", 4, 2100], ["Fun Fun Kitchen", 151, 73520], ["MHDL 建築デザイン造形研究室", 0, 0], ["オーラルユニバース", 19, 24640], ["しなやかライフ研究所", 10, 18775], ["株式会社ダリアジェンヌ", 20, 34560], ["株式会社湖光商事", 10, 10800], ["合同会社bellecoloris", 25, 15460], ["今日も今日とてフォカッチャ", 75, 30100], ["時々珈琲焙煎所", 13, 20413], ["尾花英里香", 3, 2100], ["美姿勢コンシェルジュ", 7, 32340]]};
+const R = DATA.resp, C = DATA.cards, SALES = DATA.sales;
+const EXP = ['ブース・商品を見た','手に取った・試食・試用した','出店者と話した','「女性の健康」相談を利用した','商品を購入した','トークイベントを聴いた'];
+const Q3 = [['ポジティブな気持ちになった','ポジティブ'],['新しい発見があった','新しい発見'],['勇気をもらった','勇気'],['人とのつながりを感じた','つながり'],['何か始めたくなった','始めたい']];
+const SRC = {
+  survey:'3_Data_preparation / 261205女性起業家応援イベント_アンケート回答結果_手書きスキャン.xlsx（回答一覧）<br>列：年代、エリアとの関係、起業について、来場形態、Q1_おすすめ度、Q3_気持ちの変化、Q7_まちに関わりたいと思った',
+  survey2:'3_Data_preparation / 261205女性起業家応援イベント_アンケート回答結果_手書きスキャン.xlsx（回答一覧）<br>列：Q2_会場でしたこと、来場形態、Q5_チャレンジショップ利用、Q1_おすすめ度、Q3_気持ちの変化、Q8_これからしてみたいこと',
+  shop:'3_Data_preparation / 261205女性起業家応援イベント_メッセージカード回答結果.xlsx（メッセージカード一覧）列：出店者名<br>（Data preparation 外）1_Business_understanding / 261209_女性起業家応援イベント_アンケート・メッセージカード分析結果.pptx　サービス利用件数一覧の出店者別小計',
+  card:'3_Data_preparation / 261205女性起業家応援イベント_メッセージカード回答結果.xlsx（メッセージカード一覧）列：①②の各項目、出店者へのメッセージ、名寄せ根拠<br>記入者の属性は 3_Data_preparation / 261205女性起業家応援イベント_アンケート回答結果_手書きスキャン.xlsx と来場者 No で突合'
+};
+document.querySelectorAll('.srcm').forEach(el => el.querySelector('.srctip').innerHTML = SRC[el.dataset.src]);
+
+const pct = (a,b) => b ? Math.round(100*a/b) : null;
+const fmt = n => n.toLocaleString('ja-JP');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nExp = r => EXP.filter(e => r.q2.includes(e)).length;
+
+// Fisher の正確検定（両側）
+const lf = (() => { const a=[0]; for(let i=1;i<=200;i++) a[i]=a[i-1]+Math.log(i); return a; })();
+function fisher(a,b,c,d){
+  const r1=a+b, r2=c+d, c1=a+c, n=r1+r2;
+  const p = x => Math.exp(lf[r1]+lf[r2]+lf[c1]+lf[n-c1]-lf[n]-lf[x]-lf[r1-x]-lf[c1-x]-lf[r2-c1+x]);
+  const p0 = p(a); let s = 0;
+  for(let x=Math.max(0,c1-r2); x<=Math.min(r1,c1); x++){ const px=p(x); if(px<=p0*(1+1e-7)) s+=px; }
+  return Math.min(1,s);
+}
+
+function switches(el, items, cur, onClick){
+  items.forEach(([k,label]) => {
+    const b = document.createElement('button');
+    b.className='sw'; b.type='button'; b.textContent=label; b.dataset.k=k;
+    b.setAttribute('aria-pressed', k===cur);
+    b.onclick = () => { el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); onClick(k); };
+    el.appendChild(b);
+  });
+}
+
+/* トップの件数・まとめ */
+(() => {
+  const ids = new Set(R.map(r=>r.id)); const vids = new Set(C.map(c=>c.vid));
+  const merged = new Set([...ids, ...vids]).size, both = [...vids].filter(v=>ids.has(v)).length;
+  const q1 = R.filter(r=>r.q1!=null).map(r=>r.q1);
+  const nps = pct(q1.filter(x=>x>=9).length - q1.filter(x=>x<=6).length, q1.length);
+  const tot = SALES.reduce((s,x)=>[s[0]+x[1], s[1]+x[2]],[0,0]);
+  const st = [
+    ['アンケート回答', R.length, '件', 'Q1 回答 '+q1.length+'名'],
+    ['メッセージカード', C.length, '枚', new Set(C.map(c=>c.shop)).size+'の出店者・団体'],
+    ['突合後の来場者', merged, '名', '両方に回答 '+both+'名'],
+    ['おすすめ度の平均', (q1.reduce((a,b)=>a+b,0)/q1.length).toFixed(1), '点', 'NPS（参考）'+(nps>0?'＋':'')+nps],
+    ['サービス利用', fmt(tot[0]), '件', '決済金額 '+fmt(tot[1])+'円'],
+  ];
+  document.getElementById('stats').innerHTML = st.map(s=>`<div class="stat"><div class="k">${s[0]}</div><div class="v num">${s[1]}<small>${s[2]}</small></div><div class="s">${s[3]}</div></div>`).join('');
+
+  const buy = R.filter(r=>r.q1!=null && r.q2.includes('商品を購入した')), nbuy = R.filter(r=>r.q1!=null && !r.q2.includes('商品を購入した'));
+  const b3 = R.filter(r=>r.q3.length), tk = b3.filter(r=>r.q2.includes('出店者と話した')), ntk = b3.filter(r=>!r.q2.includes('出店者と話した'));
+  const cn = x => x.filter(r=>r.q3.includes('人とのつながりを感じた')).length;
+  const talked = C.filter(c=>c.did.includes('出店者と話した')).length;
+  const sm = [
+    ['推奨者は半数。購入した人では推奨者が'+pct(buy.filter(r=>r.q1>=9).length,buy.length)+'％',
+     `Q1 回答${q1.length}名のうち推奨者（9〜10点）は${q1.filter(x=>x>=9).length}名、NPS は${nps>0?'＋':''}${nps}。商品を購入した人では推奨者が${pct(buy.filter(r=>r.q1>=9).length,buy.length)}％（${buy.filter(r=>r.q1>=9).length}/${buy.length}）、購入していない人では${pct(nbuy.filter(r=>r.q1>=9).length,nbuy.length)}％（${nbuy.filter(r=>r.q1>=9).length}/${nbuy.length}）であり、統計的に有意な差である（03）。`],
+    ['つながりの実感は、出店者との会話の有無で大きく異なる',
+     `出店者と話した人の${pct(cn(tk),tk.length)}％（${cn(tk)}/${tk.length}）が「人とのつながりを感じた」を選び、話していない人では${pct(cn(ntk),ntk.length)}％（${cn(ntk)}/${ntk.length}）にとどまる（統計的に有意）。トークの聴講では差が確認できない（03）。`],
+    ['メッセージカードは2つの出店者に集中し、7割強が会話を伴う',
+     `カード${C.length}枚のうち、Fun Fun Kitchen とオーラルユニバースが各${C.filter(c=>c.shop==='Fun Fun Kitchen').length}枚。${talked}枚（${pct(talked,C.length)}％）で「出店者と話した」が選ばれている（04）。`],
+  ];
+  document.getElementById('summary').innerHTML = sm.map((s,i)=>`<li><span class="n num">${i+1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('');
+})();
+
+
+/* 01 基本集計 */
+SRC.basic='3_Data_preparation / 261205女性起業家応援イベント_アンケート回答結果_手書きスキャン.xlsx（回答一覧）<br>列：年代、性別、職業、エリアとの関係、起業について、来場形態、Q1〜Q8';
+document.querySelector('.srcm[data-src="basic"] .srctip').innerHTML = SRC.basic;
+const BQ = {
+  age:{t:'年代', f:r=>r.age, order:['30代','40代','50代','60代','70代以上'], note:'50代（17名）と40代（15名）で全体の7割を占める。'},
+  sex:{t:'性別', f:r=>r.sex, note:'女性が35名で8割。男性8名・その他1名。'},
+  job:{t:'職業（複数回答）', f:r=>r.job, multi:true, note:'会社員・団体職員が16名で最多。自営業・フリーランス（14名）、経営者・役員（10名）を合わせると、事業を営む人が多い。複数を選んだ回答がある。'},
+  area:{t:'エリアとの関係', f:r=>r.area, note:'「よく訪れる」が24名。一方で「今回が初めて」も11名あり、新規来訪のきっかけにもなっている。'},
+  biz:{t:'起業について', f:r=>r.biz, order:['すでに起業している','起業準備中','興味がある','特に考えていない'], note:'すでに起業している20名、起業準備中6名、興味がある9名で、合計35名（約8割）が起業に関わりや関心を持つ。'},
+  with:{t:'来場形態', f:r=>r.with, note:'ひとりでの来場が29名で、全体の7割弱を占める。'},
+  q1:{t:'Q1 おすすめ度', special:'q1', note:'10点が21名で最多。推奨者（9〜10点）が半数を占める一方、批判者（0〜6点）も14名（32％）いる。どの層で低いかは 02・03 で確認できる。'},
+  q2:{t:'Q2 会場でしたこと（複数回答）', f:r=>r.q2, multi:true, note:'ブース・商品の見学（34名）、トークの聴講（28名）、出店者との会話（25名）が体験の中心である。'},
+  q3:{t:'Q3 気持ちの変化（複数回答）', f:r=>r.q3, multi:true, note:'「ポジティブな気持ち」（29名）と「新しい発見」（26名）が多い。「人とのつながり」は13名で、何がつながりを生むかは 03 で確認できる。'},
+  q4:{t:'Q4 今後してみたいこと（複数回答）', f:r=>r.q4, multi:true, note:'「新しいことを学びたい」（20名）、「自分も何か始めてみたい」（19名）と、自己変化の意向が上位に並ぶ。'},
+  q5:{t:'Q5 チャレンジショップ利用', f:r=>r.q5, order:['利用した','利用しなかった','知らなかった'], note:'回答35名のうち20名が利用した。「知らなかった」が3名おり、会場内での存在の伝え方に改善の余地がある。'},
+  q6:{t:'Q6 印象（複数回答）', f:r=>r.q6, multi:true, note:'「活気・にぎわい」（24名）が最も多い。「地域やまちへの貢献」は4名にとどまる。'},
+  q7:{t:'Q7 4項目評価', special:'q7', note:'「この場所に来たい」が平均4.46点で最も高く、「まちに関わりたい」は3.74点と相対的に低い。「まちに関わりたい」は2点以下が6名で、イベント体験をまちとの関わりにつなげる導線が今後の課題である。'},
+  q8:{t:'Q8 これからしてみたいこと（複数回答）', f:r=>r.q8, multi:true, note:'「また来場したい」が28名で最多。「出店してみたい」10名、「自分の経験や知識で協力したい」9名、「運営を手伝ってみたい」3名は、次回の出店者・協力者になり得る層である。'},
+};
+function bkRows(list, n){
+  const mx = Math.max(...list.map(x=>x[1]));
+  return list.map(([l,v])=>`<div class="bk${v===mx?' top1':''}"><span class="l">${esc(l)}</span><span class="t"><span class="f" style="display:block;width:${100*v/n}%"></span></span><span class="v"><b>${v}</b><span>${pct(v,n)}%</span></span></div>`).join('');
+}
+function renderBQ(k){
+  const q = BQ[k], el = document.getElementById('bqbody');
+  document.getElementById('bqnote').textContent = q.note;
+  if(q.special==='q1'){
+    const v = R.filter(r=>r.q1!=null).map(r=>r.q1), n=v.length;
+    document.getElementById('bqc').textContent = `n＝${n}（無回答を除く）`;
+    const list = Array.from({length:11},(_,i)=>[i+'点', v.filter(x=>x===i).length]).reverse();
+    el.innerHTML = bkRows(list,n);
+    return;
+  }
+  if(q.special==='q7'){
+    const items=['この場所に来たいと思った','居心地がよいと感じた','女性起業家に共感した','まちに関わりたいと思った'];
+    const seg=[[5,'5',`var(--accent)`,'#fff'],[4,'4',`color-mix(in srgb, var(--accent) 45%, transparent)`,'var(--ink)'],[3,'3',`var(--muted)`,'var(--ink)'],[2,'2',`color-mix(in srgb, var(--muted) 55%, transparent)`,'var(--ink)'],[1,'1',`var(--rule)`,'var(--ink)'],['わからない','わからない',`transparent`,'var(--sub)']];
+    document.getElementById('bqc').textContent = '5段階評価の分布（平均は「わからない」を除く）';
+    el.innerHTML = items.map(it=>{
+      const v=R.map(r=>r.q7[it]).filter(x=>x!=null), n=v.length, num=v.filter(x=>typeof x==='number');
+      const bars=seg.map(([key,lab,bg,fg])=>{const c=v.filter(x=>x===key).length; return c?`<span style="width:${100*c/n}%;background:${bg};color:${fg};${key==='わからない'?'border:1px dashed var(--muted);':''}" title="${lab}：${c}名">${c}</span>`:'';}).join('');
+      return `<div class="stk"><span class="l">${it}</span><span class="bar">${bars}</span><span class="v"><b>${(num.reduce((a,b)=>a+b,0)/num.length).toFixed(2)}</b>点（n＝${n}）</span></div>`;
+    }).join('') + `<div class="legend">${seg.map(([k,lab,bg])=>`<span><i style="height:12px;background:${bg};${k==='わからない'?'border:1px dashed var(--muted);':''}"></i>${lab==='わからない'?lab:lab+'点'}</span>`).join('')}<span>棒の中の数字は人数</span></div>`;
+    return;
+  }
+  const rs = R.filter(r=>q.multi ? q.f(r).length : q.f(r)!=null), n = rs.length;
+  const cnt = {}; rs.forEach(r=>[].concat(q.f(r)).forEach(x=>cnt[x]=(cnt[x]||0)+1));
+  let list = Object.entries(cnt);
+  list = q.order ? q.order.filter(o=>cnt[o]!=null).map(o=>[o,cnt[o]]) : list.sort((a,b)=>b[1]-a[1]);
+  document.getElementById('bqc').textContent = `n＝${n}（無回答を除く）${q.multi?'・複数回答':''}`;
+  el.innerHTML = bkRows(list, n);
+}
+(() => {
+  const sel = document.getElementById('bqsel');
+  const groups = [['回答者属性',['age','sex','job','area','biz','with']],['設問',['q1','q2','q3','q4','q5','q6','q7','q8']]];
+  sel.innerHTML = groups.map(([g,ks])=>`<optgroup label="${g}">${ks.map(k=>`<option value="${k}">${BQ[k].t}</option>`).join('')}</optgroup>`).join('');
+  sel.value = 'q1';
+  sel.onchange = () => renderBQ(sel.value);
+  renderBQ('q1');
+})();
+
+/* 02 属性別マトリクス */
+const AX1 = {
+  biz:{label:'起業について', order:['すでに起業している','起業準備中','興味がある','特に考えていない'], f:r=>r.biz},
+  area:{label:'エリアとの関係', order:['よく訪れる','今回が初めて','周辺で働いている','周辺に住んでいる'], f:r=>r.area},
+  with:{label:'来場形態', order:['ひとり','同伴者あり'], f:r=>r.with==null?null:(r.with==='ひとり'?'ひとり':'同伴者あり')},
+  age:{label:'年代', order:['30代','40代','50代','60代','70代以上'], f:r=>r.age},
+};
+function renderMx(k){
+  const ax = AX1[k];
+  const groups = [['全体', R]].concat(ax.order.map(g=>[g, R.filter(r=>ax.f(r)===g)]));
+  const head = `<thead><tr><th rowspan="2">${ax.label}</th><th rowspan="2">n</th><th rowspan="2">おすすめ度<br>平均</th><th rowspan="2">NPS</th><th class="grp" colspan="${Q3.length}">得た価値（Q3）</th><th rowspan="2">まちに<br>関わりたい<br>（平均）</th></tr><tr>${Q3.map(q=>`<th>${q[1]}</th>`).join('')}</tr></thead>`;
+  // 各区分の値を先に計算し、列ごとに「全体との差」で色を付ける
+  const rows = groups.map(([g, rs], i) => {
+    const q1 = rs.filter(r=>r.q1!=null).map(r=>r.q1);
+    const n3 = rs.filter(r=>r.q3.length);
+    const town = rs.map(r=>r.q7['まちに関わりたいと思った']).filter(v=>typeof v==='number');
+    const vals = [
+      q1.length ? q1.reduce((a,b)=>a+b,0)/q1.length : null,
+      q1.length ? pct(q1.filter(x=>x>=9).length-q1.filter(x=>x<=6).length, q1.length) : null,
+      ...Q3.map(([q]) => n3.length ? 100*n3.filter(r=>r.q3.includes(q)).length/n3.length : null),
+      town.length ? town.reduce((a,b)=>a+b,0)/town.length : null,
+    ];
+    const cnts = [null, null, ...Q3.map(([q]) => n3.filter(r=>r.q3.includes(q)).length), null];
+    return {g, n:q1.length, vals, cnts, all:i===0};
+  });
+  const base = rows[0].vals;
+  const scaled = rows.filter(r=>!r.all && r.n>=5);
+  const maxDev = base.map((b,j) => Math.max(1e-9, ...scaled.map(r=>r.vals[j]==null?0:Math.abs(r.vals[j]-b))));
+  const fmtV = (j,v) => v==null ? '—' : j===0 ? v.toFixed(1) : j===1 ? (Math.round(v)>0?'＋':'')+Math.round(v) : j===base.length-1 ? v.toFixed(2) : Math.round(v)+'%';
+  const body = rows.map(r => {
+    const cells = r.vals.map((v,j) => {
+      let st = '';
+      if(!r.all && r.n>=5 && v!=null){
+        const d = v - base[j], t = Math.min(1, Math.abs(d)/maxDev[j]);
+        if(Math.abs(d) > 1e-9){
+          const w = Math.round(12 + t*76);
+          st = d>0 ? `background:color-mix(in srgb, var(--accent) ${w}%, transparent);${w>55?'color:#fff;font-weight:700;':''}`
+                   : `background:color-mix(in srgb, var(--muted) ${w}%, transparent);`;
+        }
+      }
+      const ct = r.cnts[j]!=null ? `<span class="ct" style="${st.includes('#fff')?'color:#fff;opacity:.85':''}">${r.cnts[j]}</span>` : '';
+      return `<td class="pc" style="${st}">${fmtV(j,v)}${ct}</td>`;
+    }).join('');
+    const cls = r.all ? 'all' : (r.n<10 ? 'ref' : '');
+    return `<tr class="${cls}"><td>${r.g}</td><td>${r.n}</td>${cells}</tr>`;
+  }).join('');
+  document.getElementById('mx').innerHTML = head + '<tbody>'+body+'</tbody>';
+  const notes = {
+    biz:'おすすめ度は起業済み（6.6点）で相対的に低く、特に考えていない層（9.9点）で高い。得た価値では、起業済み（Q3 回答17名）・興味がある（8名）は「ポジティブ」が最も高く、特に考えていない層（9名）は「新しい発見」が中心である。興味がある層では「始めたい」が半数に上る一方、起業準備中（6名）では「つながり」が0件である。いずれも10人前後の区分の比較で、統計的に確認できる差ではない。特に考えていない層には社内関係者2名を含む。',
+    area:'「今回が初めて」の来場者（11名）も、おすすめ度・得た価値は「よく訪れる」層（23名）と大きくは変わらない。周辺で働く・住む層は人数が少なく参考扱いである。',
+    with:'同伴者ありの来場者では「つながり」とおすすめ度が相対的に高い（来場形態と体験の関係は 03 で検定）。',
+    age:'50代・40代が回答の中心であり、40代のおすすめ度（6.7点）は50代（8.4点）より相対的に低い。30代・60代以上は人数が少なく、参考として扱う。',
+  };
+  document.getElementById('s1note').textContent = notes[k];
+}
+switches(document.getElementById('ax1'), Object.entries(AX1).map(([k,v])=>[k,v.label]), 'biz', renderMx);
+renderMx('biz');
+
+/* 03 体験と結果 */
+const CONDS = [
+  ...EXP.map(e=>[e, r=>r.q2.includes(e)]),
+  ['体験が4種類以上', r=>nExp(r)>=4],
+  ['同伴者あり', r=>r.with!=null && r.with!=='ひとり'],
+  ['チャレンジショップを利用した', r=>r.q5==='利用した'],
+];
+const OUTS = {
+  conn:{label:'人とのつながりを感じた', base:r=>r.q3.length>0, f:r=>r.q3.includes('人とのつながりを感じた'), bn:'Q3 回答者'},
+  pro:{label:'推奨者（9〜10点）', base:r=>r.q1!=null, f:r=>r.q1>=9, bn:'Q1 回答者'},
+  brave:{label:'勇気をもらった', base:r=>r.q3.length>0, f:r=>r.q3.includes('勇気をもらった'), bn:'Q3 回答者'},
+  start:{label:'何か始めたくなった', base:r=>r.q3.length>0, f:r=>r.q3.includes('何か始めたくなった'), bn:'Q3 回答者'},
+  again:{label:'また来場したい', base:r=>r.q8.length>0, f:r=>r.q8.includes('また来場したい'), bn:'Q8 回答者'},
+};
+function renderCmp(k){
+  const o = OUTS[k], B = R.filter(o.base);
+  const tot = B.filter(o.f).length;
+  document.getElementById('s2title').textContent = `「${o.label}」の割合（体験の有無別）`;
+  document.getElementById('s2cd').textContent = `${o.bn} ${B.length}名のうち${tot}名（${pct(tot,B.length)}％）。各行の上の太い棒が該当した人、下の細い棒が該当しなかった人の割合。`;
+  const rows = CONDS.map(([name, c]) => {
+    const y = B.filter(c), z = B.filter(r=>!c(r));
+    const a = y.filter(o.f).length, b = z.filter(o.f).length;
+    const p = fisher(a, y.length-a, b, z.length-b);
+    return {name, a, ny:y.length, b, nz:z.length, py:pct(a,y.length), pz:pct(b,z.length), p, d:(a/(y.length||1))-(b/(z.length||1))};
+  }).sort((x,y)=>y.d-x.d);
+  document.getElementById('cmp').innerHTML = rows.map(r => `
+    <div class="cmp-row${r.ny<10||r.nz<10?' ref':''}">
+      <div class="nm">${r.name}</div>
+      <div class="bars"><div class="b1" style="width:${r.py??0}%"></div><div class="b2" style="width:${r.pz??0}%"></div></div>
+      <div class="vals"><span class="a">${r.py??'—'}%</span>（${r.a}/${r.ny}）<span class="z">｜${r.pz??'—'}%（${r.b}/${r.nz}）</span>${r.p<0.05?'<span class="sig">有意</span>':'<span class="nsig">p='+(r.p<0.1?r.p.toFixed(3):r.p.toFixed(2))+'</span>'}</div>
+    </div>`).join('');
+  const notes = {
+    conn:'出店者と話した・購入した・体験が4種類以上・同伴者ありの人で「つながり」の割合が高く、統計的に有意な差である。ブース・商品を見た人も有意だが、見ていない人は9名と少なく参考である。トークイベントの聴講者では、むしろ非聴講者より低い（有意差なし）。トークは「勇気」、ブースでの会話は「つながり」と、役割が分かれている可能性がある。',
+    pro:'購入した人・体験が4種類以上の人・出店者と話した人で、推奨者の割合が統計的に有意に高い。トークの聴講やチャレンジショップの利用では差が確認できない。購入は満足の結果である可能性もあり、因果の向きはこのデータでは判断できない。',
+    brave:'トークの聴講者・体験が4種類以上の人で「勇気」の割合が相対的に高いが、いずれも統計的に確認できる差ではない。',
+    start:'どの体験でも差は小さく、統計的に確認できる差はない。「始めたい」は体験よりも、起業への関心（02 の「興味がある」層）との関係が大きい可能性がある。',
+    again:'再訪意向は全体で7割を超え、体験の有無による差は確認できない。体験の少ない人でも再訪意向は高い。',
+  };
+  document.getElementById('s2note').textContent = notes[k];
+}
+switches(document.getElementById('ax2'), Object.entries(OUTS).map(([k,v])=>[k,v.label]), 'conn', renderCmp);
+renderCmp('conn');
+
+/* 04 出店者 */
+const INT = ['商品・サービス','人柄・雰囲気','想い・背景','こだわり','挑戦のきっかけ','自分と重なる'];
+const DID = ['出店者と話した','購入・参加をした','手に取った・試食・試用した','ブース・商品を見た','トークイベントを聴いた','出店者に個別相談した'];
+const KEYCOL = ['出店者と話した'];
+const shopNames = [...new Set([...SALES.map(s=>s[0]), ...C.map(c=>c.shop)])];
+const SHOPS = shopNames.map(n => {
+  const s = SALES.find(x=>x[0]===n), cs = C.filter(c=>c.shop===n);
+  return {name:n, cards:cs.length, use:s?s[1]:null, amt:s?s[2]:null, cs};
+});
+let hmMode = 'cnt', shopSel = 'オーラルユニバース';
+function cellBg(r){ return `color-mix(in srgb, var(--accent) ${Math.round(r*88)}%, transparent)`; }
+function renderHM(){
+  const rows = SHOPS.filter(s=>s.cards>0).sort((a,b)=>b.cards-a.cards || (b.use??0)-(a.use??0));
+  const maxC = Math.max(...rows.map(r=>r.cards));
+  const head = `<thead><tr><th rowspan="2" style="text-align:left">出店者</th><th rowspan="2" style="text-align:left;width:auto">カード<br>枚数</th><th class="gh" colspan="${INT.length}">① 興味を持ったこと</th><th class="gh g2" colspan="${DID.length}">② このブースでできたこと</th></tr><tr>${INT.map(x=>`<th>${x}</th>`).join('')}${DID.map((x,i)=>`<th class="${i===0?'g2 ':''}${KEYCOL.includes(x)?'key':''}" ${i===0?'style="border-left:2px solid var(--ink)"':''}>${x}</th>`).join('')}</tr></thead>`;
+  const tot = {name:'全体', cards:C.length, cs:C};
+  const line = (s, isTot) => {
+    const cell = (k, list, i, g2) => {
+      const c = s.cs.filter(x=>x[list].includes(k)).length, r = c/s.cards;
+      const val = hmMode==='cnt' ? c : Math.round(100*r)+'%';
+      const shade = hmMode==='cnt' ? (isTot ? c/C.length : c/maxC) : r;
+      const dark = shade > 0.55;
+      return `<td class="${g2?'g2 ':''}${c===0?'z':''}" style="background:${c?cellBg(shade):'transparent'};${dark?'color:#fff;font-weight:700':''}">${c===0?'0':val}</td>`;
+    };
+    return `<tr${isTot?' class="all" style="cursor:default"':` data-n="${esc(s.name)}" tabindex="0" class="${s.name===shopSel?'sel':''}"`}><td>${esc(s.name)}</td><td class="cb"><span style="width:${isTot?0:44*s.cards/maxC}px${isTot?';display:none':''}"></span><b>${s.cards}</b></td>${INT.map((k,i)=>cell(k,'interest',i,false)).join('')}${DID.map((k,i)=>cell(k,'did',i,i===0)).join('')}</tr>`;
+  };
+  document.getElementById('hm').innerHTML = head + '<tbody>' + rows.map(s=>line(s,false)).join('') + '</tbody><tfoot>' + line(tot,true) + '</tfoot>';
+  document.querySelectorAll('#hm tbody tr').forEach(tr => {
+    const go = () => { shopSel = tr.dataset.n; renderAll3(); };
+    tr.onclick = go; tr.onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
+  });
+  const zero = SHOPS.filter(s=>!s.cards).map(s=>s.name).join('、');
+  document.getElementById('hmcd').textContent = hmMode==='cnt'
+    ? `マスの数字は、その項目が選ばれたカードの枚数。色の濃さは全出店者の中での多さ（最大${maxC}枚）。カード0枚：${zero}。`
+    : `マスの数字は、その出店者のカードのうち項目が選ばれた割合。カードが1〜2枚の出店者は割合が極端になりやすい。カード0枚：${zero}。`;
+  document.getElementById('hmlg').innerHTML = `<span>少ない<span class="hmsc"></span>多い</span><span style="color:var(--accent);font-weight:700">紫の列見出し</span><span>＝カードの7割強で選ばれた「出店者と話した」</span><span>最下行＝カード${C.length}枚全体</span>`;
+}
+function renderSC(){
+  const pts = SHOPS.filter(s=>s.use!=null || s.cards);
+  const W=540, H=360, L=54, Rm=16, T=14, B=42;
+  const xMax = 160, yMax = 10;
+  const X = v => L + (W-L-Rm)*v/xMax, Y = v => H-B - (H-T-B)*v/yMax;
+  const tU = SHOPS.reduce((a,s)=>a+(s.use||0),0), tC = SHOPS.filter(s=>s.use!=null).reduce((a,s)=>a+s.cards,0);
+  const ratio = tC/tU;
+  document.getElementById('scavg').textContent = (100*ratio).toFixed(1);
+  let g = '';
+  for(let x=0;x<=xMax;x+=40) g += `<line x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${X(x)}" y="${H-B+18}" font-size="12" text-anchor="middle" fill="var(--sub)">${x}</text>`;
+  for(let y=0;y<=yMax;y+=2) g += `<line x1="${L}" x2="${W-Rm}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--rule)"/><text x="${L-8}" y="${Y(y)+4}" font-size="12" text-anchor="end" fill="var(--sub)">${y}</text>`;
+  g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(xMax)}" y2="${Y(Math.min(yMax,xMax*ratio))}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.2"/>`;
+  g += `<text x="${(L+W-Rm)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="var(--sub)">利用件数（件）</text><text x="14" y="${(T+H-B)/2}" font-size="12" fill="var(--sub)" transform="rotate(-90 14 ${(T+H-B)/2})" text-anchor="middle">カード枚数（枚）</text>`;
+  const labeled = new Set(['Fun Fun Kitchen','オーラルユニバース','株式会社ダリアジェンヌ','今日も今日とてフォカッチャ','365+1', shopSel]);
+  const others = pts.filter(s=>s.name!==shopSel), sel = pts.find(s=>s.name===shopSel);
+  const dot = (s, on) => {
+    const x = X(s.use??0), y = Y(s.cards), sz = on?13:10;
+    const left = x > X(100);
+    const lab = labeled.has(s.name) ? `<text x="${left?x-10:x+10}" y="${y-8}" text-anchor="${left?'end':'start'}" font-size="12.5" font-weight="${on?700:400}" fill="${on?'var(--accent)':'var(--sub)'}">${esc(s.name)}${s.use==null?'（利用件数なし）':''}</text>` : '';
+    return `<g class="pt" data-n="${esc(s.name)}" tabindex="0"><title>${esc(s.name)}：利用${s.use??'—'}件・カード${s.cards}枚</title><rect x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" fill="${on?'var(--accent)':'var(--muted)'}" stroke="var(--bg)" stroke-width="1"/>${lab}</g>`;
+  };
+  g += others.map(s=>dot(s,false)).join('') + (sel?dot(sel,true):'');
+  document.getElementById('sc').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="利用件数とカード枚数の散布図">${g}</svg>`;
+  document.querySelectorAll('#sc .pt').forEach(p => {
+    const go = () => { shopSel = p.dataset.n; renderAll3(); };
+    p.onclick = go; p.onkeydown = e => { if(e.key==='Enter'){ go(); } };
+  });
+}
+function renderShopDetail(){
+  const s = SHOPS.find(x=>x.name===shopSel), el = document.getElementById('shopd');
+  const meta = `カード ${s.cards}枚　利用件数 ${s.use==null?'—':fmt(s.use)+'件'}　決済金額 ${s.amt==null?'—':fmt(s.amt)+'円'}`;
+  if(!s.cards){ el.innerHTML = `<h4>${esc(s.name)}</h4><div class="meta">${meta}</div><p style="margin-top:14px;color:var(--sub);font-size:14px">この出店者あてのメッセージカードはない。</p>`; return; }
+  const cs = s.cs, writers = [...new Set(cs.map(c=>c.vid))];
+  const matched = writers.map(v=>R.find(r=>r.id===v)).filter(Boolean);
+  const cnt = f => { const m={}; matched.forEach(r=>{const k=f(r)||'無回答'; m[k]=(m[k]||0)+1;}); return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v}`).join('、'); };
+  const attr = matched.length ? `記入者${writers.length}名（突合できた${matched.length}名）　起業：${cnt(r=>r.biz)}　年代：${cnt(r=>r.age)}` : `記入者${writers.length}名（アンケートと突合できた人はいない）`;
+  const top = (list,key) => { const c=list.map(k=>[k, cs.filter(x=>x[key].includes(k)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3); return c.map(([k,v])=>`${k} ${v}`).join('、')||'—'; };
+  const msgs = cs.map(c => {
+    const r = R.find(x=>x.id===c.vid);
+    const who = r ? `${r.age||''}・${r.biz||'起業：無回答'}` : 'アンケート未回答';
+    return `<li>${c.msg?esc(c.msg):'<span style="color:var(--sub)">（メッセージの記入なし）</span>'}${c.guess?'<span class="tag">出店者名は推定</span>':''}<span class="w">${who}</span></li>`;
+  }).join('');
+  el.innerHTML = `<h4>${esc(s.name)}</h4><div class="meta">${meta}</div>
+    <div class="mini">選ばれた項目（上位）</div><p style="font-size:13.5px;margin-top:6px">① ${top(INT,'interest')}<br>② ${top(DID,'did')}</p>
+    <div class="mini">記入者の属性</div><p style="font-size:13.5px;color:var(--sub);margin-top:6px">${attr}</p>
+    <div class="mini">メッセージ（${cs.length}枚）</div><ul class="msgs">${msgs}</ul>`;
+}
+function renderAll3(){ renderHM(); renderSC(); renderShopDetail(); }
+switches(document.getElementById('ax3'), [['cnt','枚数'],['pct','出店者内の割合']], 'cnt', k=>{hmMode=k; renderHM();});
+renderAll3();
+document.getElementById('s3note').textContent = 'カードは Fun Fun Kitchen とオーラルユニバース（各9枚）に集中し、両者とも「出店者と話した」「商品・サービス」が濃い。オーラルユニバースは利用19件に対してカード9枚と、利用件数の割にカードが多く、9枚すべてで会話が選ばれ、人柄・想いへの関心も高い。今日も今日とてフォカッチャ（利用75件・カード2枚）や365+1（47件・2枚）は利用件数の割にカードが少なく、購入だけではカードにつながりにくい。「自分と重なる」は全カードで0件で、設問の分かりやすさを次回確認する必要がある。';
+
+/* 開閉 */
+document.querySelectorAll('button.tg').forEach(b => b.onclick = () => {
+  const t = document.getElementById(b.getAttribute('aria-controls'));
+  const open = t.classList.toggle('open');
+  b.setAttribute('aria-expanded', open); b.textContent = open ? '閉じる －' : '表示する ＋';
+});
+</script>
+</body>
+</html>
