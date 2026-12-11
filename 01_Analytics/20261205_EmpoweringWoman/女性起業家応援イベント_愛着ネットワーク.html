@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>女性起業家応援イベント_愛着ネットワーク</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:light-dark(#000000,#f4f4f4);
+  --sub:light-dark(#555555,#b4b4b4);
+  --bg:light-dark(#ffffff,#0c0c0c);
+  --panel:light-dark(#f2f2f2,#161616);
+  --rule:light-dark(#dddddd,#2c2c2c);
+  --box:light-dark(#ffffff,#141414);
+  --accent:light-dark(#9b2fd4,#c77bf5);
+  --accent-wash:light-dark(#f5eafc,#25132f);
+  --muted:light-dark(#b4bbbf,#5b666c);
+  /* 環境レイヤー：浅い層ほど淡く、深い層ほど濃い紫 */
+  --d1:light-dark(#dcb8f3,#6e4590);
+  --d2:light-dark(#b267e3,#a96fdb);
+  --d3:light-dark(#5e1388,#e2b8ff);
+  /* 4 層の色（映画祭の愛着ネットワークに合わせる） */
+  --lc:light-dark(#1e9e6a,#2bb37c);
+  --li:light-dark(#f08a24,#f39a3d);
+  --la:light-dark(#257de0,#4a95ea);
+  --lr:light-dark(#d93a49,#ef5b69);
+}
+*{box-sizing:border-box;border-radius:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;font-weight:400;font-size:16px;line-height:1.85;word-break:auto-phrase;line-break:strict}
+h1,h2,h3,h4{font-weight:900;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{max-width:980px}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.big{font-family:"Outfit","Zen Kaku Gothic New",sans-serif;font-weight:800}
+
+/* トップの帯 */
+.band{background:light-dark(#f2f2f2,#000000);border-bottom:4px solid var(--ink);padding:84px 0 52px}
+.band .label{font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.band .label::before{content:"";width:12px;height:12px;background:var(--accent);display:inline-block;flex:none}
+.band h1{font-size:44px;line-height:1.38;margin:22px 0 0;max-width:1040px}
+.band h1 .sub{display:block;font-size:22px;line-height:1.6;margin-top:16px;font-weight:700}
+.band .lede{font-size:16.5px;margin:26px 0 0}
+.band .lede b{background:linear-gradient(transparent 60%,var(--accent-wash) 60%)}
+.counts{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:36px;width:fit-content;max-width:100%}
+.counts .c{padding:14px 28px 4px 0;margin-right:28px;border-right:1px solid var(--rule)}
+.counts .c:last-child{border-right:0;margin-right:0}
+.counts .l{font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.counts .v{font-family:"Outfit",sans-serif;font-weight:800;font-size:26px;line-height:1.3}
+.counts .v small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;margin-left:3px}
+.counts .d{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.scope{font-size:13px;color:var(--sub);margin-top:18px;max-width:980px}
+
+hr.thick{height:12px;border:0;margin:0;background:var(--ink)}
+section{padding:96px 0}
+section.alt{background:var(--panel)}
+.chap{display:flex;align-items:center;gap:10px;font-family:"Outfit",sans-serif;font-weight:800;font-size:15px;color:var(--accent);letter-spacing:.04em}
+.chap::before{content:"";width:12px;height:12px;background:var(--accent)}
+.chap .ct{font-family:"Zen Kaku Gothic New",sans-serif;font-size:18px;font-weight:700;letter-spacing:.02em;margin-left:4px}
+section h2.sec{font-size:34px;line-height:1.42;margin-top:14px}
+section h2.sec::after{content:"";display:block;width:72px;height:6px;background:var(--ink);margin-top:22px}
+.sec-lede{font-size:16px;margin:26px 0 30px}
+.card{border-top:2px solid var(--ink);padding:20px 0 0;margin-top:40px}
+.card h3{font-size:20px;line-height:1.5;margin-bottom:6px}
+.cap{font-size:13px;color:var(--sub);margin:0 0 18px}
+.note{font-size:13px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+
+/* 強調ブロック */
+.em{background:var(--box);border:2px solid var(--ink);border-top:8px solid var(--accent);padding:40px 44px 36px}
+.em>h2{font-size:30px;display:flex;align-items:center;gap:14px}
+.em>h2::before{content:"";width:16px;height:16px;background:var(--accent);flex:none}
+.em .lead{font-size:16px;margin:16px 0 0}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;border-top:2px solid var(--ink)}
+.sum .s{padding:18px 22px 4px 0;margin-right:22px;border-right:1px solid var(--rule)}
+.sum .s:last-child{border-right:0;margin-right:0}
+.sum .k{font-size:12.5px;font-weight:700;color:var(--sub);display:block}
+.sum .big{font-size:34px;line-height:1.25}
+.sum .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;margin-left:2px}
+.sum .big.acc{color:var(--accent)}
+.sum h4{font-size:16px;margin:8px 0 6px;line-height:1.55}
+.sum p{font-size:13.5px;color:var(--sub);margin:0}
+
+/* 確認できること・読み方の箱 */
+.blk{display:grid;grid-template-columns:9em 1fr;gap:20px;padding:18px 24px;margin-top:32px;background:var(--panel);border-left:6px solid var(--ink)}
+section.alt .blk{background:var(--box)}
+.blk .tag{align-self:start;justify-self:start;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:3px 12px;white-space:nowrap}
+.blk p{margin:0;font-size:14.5px;line-height:1.8}
+.blk p+p{margin-top:6px}
+.blk+.blk{margin-top:12px}
+
+/* 表 */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+th{font-weight:700;color:var(--sub);font-size:13px;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:700;white-space:nowrap}
+tr.ref td{color:var(--sub)}
+.tblw{overflow-x:auto}
+
+/* ボタン */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;align-items:center}
+.seg-lab{font-size:13px;font-weight:700;margin-right:4px}
+button.tg,button.sw{font:inherit;font-weight:700;font-size:13.5px;background:var(--ink);color:var(--bg);border:0;padding:9px 18px;cursor:pointer;white-space:nowrap}
+button.sw{background:transparent;color:var(--ink);border:1.6px solid var(--ink);padding:7.4px 16.4px}
+button.sw[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button.tg:hover,button.sw:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);padding:6px 10px}
+.fold-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.fold-body{display:none;margin-top:20px}
+.fold-body.open{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--sub);margin-top:10px;align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:30px;height:0;border-top:6px solid var(--accent)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 12px;opacity:0;transition:opacity .08s;max-width:340px;z-index:9;line-height:1.55}
+
+/* 来場者のカード（投稿カードの代わり） */
+.npost{margin-top:28px;border-top:2px solid var(--ink);padding-top:20px}
+.npost .fold-head h3{margin:0;font-size:18px;line-height:1.5}
+.npost .fold-head h3 small{font-size:13px;font-weight:700;color:var(--sub);margin-left:12px;white-space:nowrap}
+.npost .fold-head p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+@media (max-width:1000px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.people{grid-template-columns:1fr}}
+.pc{background:var(--box);border:2px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pc.hit{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pc .who{font-size:12px;color:var(--sub);line-height:1.5}
+.pc .who b{color:var(--ink);font-family:"Outfit",sans-serif;font-weight:800;margin-right:6px}
+.pc .vote{font-size:12px;font-weight:700;line-height:1.6}
+.pc .vote span{display:inline-block;background:var(--accent);color:#fff;padding:0 6px;margin:0 4px 3px 0}
+.pc .msg{font-size:13px;line-height:1.65;border-left:3px solid var(--rule);padding-left:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.pc .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.pc .tags span{font-size:11px;line-height:1.5;font-weight:700;padding:1px 6px;border:1.5px solid var(--rule);color:var(--sub)}
+.pc .tags span.L1{border-color:var(--d1);color:var(--ink);background:color-mix(in srgb,var(--d1) 35%,transparent)}
+.pc .tags span.L2{border-color:var(--d2);color:var(--ink);background:color-mix(in srgb,var(--d2) 30%,transparent)}
+.pc .tags span.L3{border-color:var(--d3);color:var(--ink);background:color-mix(in srgb,var(--d3) 22%,transparent)}
+.npost .more{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;font-size:13px;color:var(--sub)}
+
+/* データソースの札 */
+.srcm{display:inline-block;vertical-align:middle;position:relative;top:-.12em;margin-left:10px;padding:3px 5px;border:1px solid var(--sub);color:var(--sub);background:transparent;
+ font:700 11px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:help;text-transform:none}
+.srcm:hover,.srcm:focus-visible,.srcm[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:#fff;outline:none}
+.srctip{position:fixed;z-index:60;display:none;width:max-content;max-width:min(460px,calc(100vw - 24px));background:var(--ink);color:var(--bg);
+ font:400 13px/1.6 "Zen Kaku Gothic New",sans-serif;padding:10px 12px;text-align:left;letter-spacing:0;pointer-events:none}
+.srctip b{display:block;font-weight:700}
+.srctip small{display:block;font-size:12px;opacity:.75;margin-bottom:6px}
+.srctip ul{margin:0;padding:0;list-style:none}
+.srctip li{padding:5px 0 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);margin-top:5px}
+.srctip li:first-child{border-top:0;margin-top:0;padding-top:0}
+.srctip code{display:block;font:700 12.5px/1.5 "Zen Kaku Gothic New",sans-serif;word-break:break-all}
+
+/* 調査設計・利用データの概要（冒頭、初期は閉じる） */
+.ov{padding:26px 0;border-bottom:1px solid var(--rule)}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ov-head h2{font-size:18px;font-weight:900;letter-spacing:0;display:flex;align-items:center;gap:10px}
+.ov-head h2::before{content:"";width:10px;height:10px;background:var(--accent)}
+.ov-head p{font-size:13px;color:var(--sub);margin:2px 0 0}
+.ov-body{display:none;margin-top:10px}
+.ov-body.open{display:block}
+.ov-body h3{font-size:18px;margin-top:28px;padding-top:14px;border-top:2px solid var(--ink)}
+.ov-body .note{margin:4px 0 0}
+.ov-body td.op{color:var(--sub);min-width:300px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border:1px solid var(--ink);margin-right:4px;white-space:nowrap}
+.pill.u{border-color:var(--muted);color:var(--sub);font-weight:400}
+
+/* データと集計 */
+.datanote{padding:22px 0 26px;border-bottom:1px solid var(--rule)}
+.dn-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dn-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:0}
+.dn-body{display:none;grid-template-columns:8em minmax(0,980px);gap:10px 24px;margin:18px 0 0;font-size:13px;line-height:1.75}
+.dn-body.open{display:grid}
+.dn-body dt{font-weight:700}
+.dn-body dd{margin:0;color:var(--sub)}
+footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
+
+@media (max-width:860px){.wrap{padding:0 20px}.band h1{font-size:29px}.band h1 .sub{font-size:18px}section h2.sec{font-size:26px}.grid2,.sum{grid-template-columns:1fr}.sum .s{border-right:0;border-bottom:1px solid var(--rule);margin-right:0}.blk{grid-template-columns:1fr;gap:8px}.em{padding:28px 22px}}
+@media (max-width:640px){.dn-body{grid-template-columns:1fr;gap:2px}.dn-body dd{margin-bottom:10px}.npost .fold-head{flex-direction:column;align-items:flex-start}}
+@media print{section.alt{background:none}.fold-body,.ov-body{display:block}.dn-body{display:grid}button.tg,.srcm,.srctip{display:none!important}}
+
+.ctl{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin:0 0 10px}
+.ctl .seg{margin:0}
+.ctl select{max-width:100%;min-width:0}
+.ctl .seg{max-width:100%}
+.fig-wrap{position:relative;margin:8px 0 0 calc(50% - min(50vw,720px));width:min(100vw,1440px)}
+#nw{display:block;width:100%;height:auto;margin:0 auto;user-select:none}
+#nw text{font-family:"Zen Kaku Gothic New",sans-serif}
+#nw .ring{fill:none;stroke:var(--rule);stroke-width:1}
+#nw .ringlab{font-size:17px;font-weight:700;fill:var(--sub);letter-spacing:.06em}
+#nw .envlab{font-size:15px;font-weight:900;letter-spacing:.06em}
+#nw .edge{fill:none;stroke-linecap:round;transition:opacity .12s}
+#nw .node{cursor:pointer}
+#nw .node .lab{font-size:15.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+section.alt #nw .node .lab{stroke:var(--panel)}
+#nw .node.none .lab{fill:var(--sub);font-weight:400}
+#nw .node .num{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;fill:#fff;pointer-events:none}
+#nw .node .num.out{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+#nw .dim{opacity:.08}
+#nw .node.dim{opacity:.16}
+#nw .edge.faint{opacity:.12}
+#cr{display:block;width:100%;height:auto}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:18px;align-items:start}
+@media (max-width:900px){.fx{grid-template-columns:1fr;gap:32px}}
+.fx-h{font-size:15px;margin:0 0 10px}
+.fx-lg{display:flex;gap:18px;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+.fx-lg i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+.fx-lg .k1{background:var(--accent)}.fx-lg .k2{background:var(--muted)}
+.fx-row{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;grid-template-rows:auto auto;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:center}
+.fx-k{grid-row:1/3}.fx-k b{display:block;font-size:17px}.fx-k small{font-size:11.5px;color:var(--sub);line-height:1.4;display:block}
+.fx-b{display:flex;align-items:center;gap:8px;grid-column:2}
+.fx-b small{font-size:12px;color:var(--sub);white-space:nowrap}
+.fx-b .b1,.fx-b .b2{height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;box-sizing:border-box;min-width:42px}
+.fx-b .b1{background:var(--accent)}.fx-b .b1 span{color:#fff;font-weight:800;font-family:"Outfit",sans-serif;font-size:14px}
+.fx-b .b2{background:var(--muted);height:16px}.fx-b .b2 span{color:var(--ink);font-family:"Outfit",sans-serif;font-size:12px}
+.fx-row>div:last-child{grid-column:3;grid-row:1/3;text-align:right}
+.fx-row .pv{display:block;font-size:11px;color:var(--sub);margin-top:4px}
+.fx-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.fx-col{text-align:center}
+.fx-pc{font-family:"Outfit",sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--accent);opacity:var(--o)}
+.fx-pc small{font-size:16px}
+.fx-n{font-size:12px;color:var(--sub);margin:4px 0 10px}
+.fx-dots{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:5px;max-width:110px;margin:0 auto;height:84px}
+.fx-col{display:flex;flex-direction:column}
+.fx-col .fx-dots{order:3}.fx-col .fx-pc{order:1}.fx-col .fx-n{order:2}.fx-col .fx-lab{order:4}
+.sig{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;background:var(--accent);color:#fff}
+.fx-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}
+.fx-dots i.on{background:var(--accent);border-color:var(--accent)}
+.fx-lab{font-size:14px;font-weight:700;margin-top:10px}
+#cr text{font-family:"Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+#cr .gh{font-size:14px;font-weight:900}
+#cr .gr{font-size:12.5px;fill:var(--accent);font-weight:700}
+#cr .cl{font-size:15px;font-weight:700}
+#cr .cc{font-size:13px;fill:var(--sub);font-family:"Outfit",sans-serif}
+#cr .tl{font-size:18px;font-weight:900}
+#cr .ts{font-size:12.5px;fill:var(--sub)}
+#cr .br{font-size:14px;font-weight:700;fill:var(--accent)}
+#cr .ce{fill:none;transition:opacity .15s}
+#cr .pe{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5}
+#cr .cn{cursor:pointer;outline:none;transition:opacity .15s}
+#cr .cn.dim{opacity:.25}
+#cr .cn.picked .cl{fill:var(--accent)}
+#cr .cn:focus-visible rect{stroke:var(--ink);stroke-width:3}
+#nw .selring{fill:none;stroke:none;pointer-events:none}
+#nw .node.picked .selring{stroke:var(--ink);stroke-width:4}
+#nw .node{cursor:pointer}
+.selbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 14px;margin:4px 0 8px;font-size:14px;border:1px solid var(--rule);color:var(--sub);position:sticky;top:0;z-index:5;background:var(--bg)}
+.selbar.on{border:2px solid var(--accent);color:var(--ink)}
+.selbar b{color:var(--accent)}
+.selbtn{display:flex;gap:8px}
+.selbtn[hidden]{display:none}
+.selbtn a.tg{text-decoration:none}
+#nw .center text{font-weight:900;font-size:18px;fill:var(--bg)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--sub);margin-top:14px;align-items:center}
+.lg .k{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.lg svg{flex:none}
+.how{margin-top:40px}
+.how .hw-head{border-top:2px solid var(--ink);padding-top:18px}
+.how .common{background:var(--box);border-left:6px solid var(--ink);padding:16px 20px;margin-top:4px}
+.how .common h4,.how .lay h4{margin:0 0 6px;font-size:15px}
+.how ul{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.75}
+.how .lay{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.how .lay .h{border-left:6px solid var(--c);padding-left:12px}
+.how .lay .h b{display:block;font-size:17px;font-weight:900;color:var(--c);line-height:1.4}
+.how .lay .h small{display:block;font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.6}
+.how dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 16px;margin:0;font-size:13.5px;line-height:1.75}
+.how dt{font-weight:700}
+.how dd{margin:0}
+.how .nodes{margin-top:10px;font-size:13px;line-height:1.9}
+.how .nd{white-space:nowrap;margin-right:12px}
+.how .nd i{font-style:normal;font-family:"Outfit",sans-serif;font-weight:800;margin-left:3px}
+.how .nd.z{color:var(--sub)}
+.how .nd.x{box-shadow:inset 0 -2px 0 var(--accent)}
+.how table{margin-top:10px}
+.how td{font-size:13px;line-height:1.7}
+.how td:first-child{white-space:normal;min-width:12em}
+@media (max-width:760px){.how .lay{grid-template-columns:1fr}.how dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+
+<header class="band">
+  <div class="wrap">
+    <div class="label"><span>Empowering WOMEN トークイベント・チャレンジショップ（2026.12.5）｜来場者 48 人の共起ネットワーク（愛着）</span></div>
+    <h1>試す・聴く・誰かと来るが重なるほど、会場・街への愛着に届く傾向
+      <span class="sub">3 つとも重なった 8 人は全員が到達し、どれもない 7 人では 1 人だった<span class="srcm" data-src="survey card" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></span></h1>
+    <div class="counts" id="counts"></div>
+    <div class="scope">4 層の考え方と想定は「261127_よりみちLounge・大商チャレンジショップ分析検討」の P11・P12・P18 に従う。</div>
+  </div>
+</header>
+
+<!-- 01 -->
+<section>
+  <div class="wrap">
+    <div class="chap">01<span class="ct">愛着に届いた要因</span></div>
+    <h2 class="sec">試す・聴く・誰かと来るが重なるほど、会場・街への愛着に届く<span class="srcm" data-src="survey card" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
+    <p class="sec-lede">会場・街（機能・空間）への意向が出た割合。アンケート回答者 45 人。</p>
+    <div class="fx">
+      <div>
+        <h3 class="fx-h">3 つの関わり方：した人と、しなかった人</h3>
+        <div class="fx-lg"><span><i class="k1"></i>した人</span><span><i class="k2"></i>しなかった人</span></div>
+        <div id="fxRows"></div>
+      </div>
+      <div>
+        <h3 class="fx-h">重なった数ごと（1 点＝1 人、紫＝到達）</h3>
+        <div class="fx-cols" id="fxDots"></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">p＜0.05 を「有意」とした（Fisher の正確検定）。いずれも相関で、どれが一番効いたかまでは切り分けられない。</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">02<span class="ct">コンテンツと愛着</span></div>
+    <h2 class="sec">どのコンテンツが愛着にたどり着いたか<span class="srcm" data-src="survey card design" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
+    <p class="sec-lede">左がコンテンツ（ジャンル別）、右が愛着の層。同じ人に出たものを線で結ぶ。</p>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="想定と結果の切り替え"><span class="seg-lab">表示</span>
+        <button class="sw" type="button" data-cr="plan" aria-pressed="false">想定（設計案）</button>
+        <button class="sw" type="button" data-cr="res" aria-pressed="true">結果（実際の回答）</button>
+      </div>
+    </div>
+    <p class="note" id="crNote" style="margin:0 0 6px"></p>
+    <div class="fig-wrap"><svg id="cr" viewBox="0 0 1000 900" role="img" aria-label="コンテンツから愛着の層へのネットワーク"></svg></div>
+    <p class="note" style="margin-top:8px">対象はアンケート回答者 45 人（カードのみの 3 人は愛着が分からないため除く）。ブースはカードで投票した人、プログラムは参加した人で、1 人が複数のコンテンツに入る。会場・街＝機能か空間の意向がある人。</p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">03<span class="ct">4 層の道筋</span></div>
+    <h2 class="sec">関心と行動を経た道筋<span class="srcm" data-src="survey card design" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
+    <p class="sec-lede">コンテンツ → 最初の関心 → 行動 → 愛着の 4 層で、同じ人に出たノードを線で結ぶ。</p>
+    <div id="d4">
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="想定と結果の切り替え"><span class="seg-lab">表示</span>
+        <button class="sw" type="button" data-st="plan" aria-pressed="false">想定（設計案）</button>
+        <button class="sw" type="button" data-st="res" aria-pressed="true">結果（実際の回答）</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <div class="seg"><span class="seg-lab">コンテンツの型</span><select id="tsel" aria-label="コンテンツの型で絞る"></select></div>
+      <div class="seg"><span class="seg-lab">線</span><select id="thr" aria-label="表示する線"><option value="8">主な線だけ（8 人以上）</option><option value="5">5 人以上の線</option><option value="3">3 人以上の線</option><option value="1">すべての線</option></select></div>
+      <div class="seg"><span class="seg-lab">愛着の層</span><select id="esel" aria-label="愛着の環境レイヤーで絞る"><option value="all">すべて</option><option value="活動">活動層</option><option value="機能">機能層</option><option value="空間">空間層</option><option value="none">愛着の意向なし</option></select></div>
+      <div class="seg"><span class="seg-lab">得た価値</span><select id="vsel" aria-label="得た価値で絞る"><option value="">すべて</option></select></div>
+    </div>
+    <p class="note" id="stNote" style="margin:0 0 6px"></p>
+    <div class="selbar" id="selbar" aria-live="polite"><span id="selTxt">ノードをクリックすると、そのノードが出た人の道筋だけに絞る</span><span class="selbtn" id="selBtns" hidden><a href="#sel" class="tg">来場者を見る ↓</a><button class="tg" type="button" id="selClr">解除</button></span></div>
+    <div class="fig-wrap"><svg id="nw" viewBox="-230 -20 1860 1440" role="img" aria-label="チャレンジショップを中心にした4層の共起ネットワーク"></svg></div>
+    <div class="lg">
+      <span class="k"><svg width="16" height="16"><rect x="2" y="2" width="12" height="12" fill="var(--lc)"/></svg>コンテンツ（投票先のブース）</span>
+      <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--li)"/></svg>最初の関心</span>
+      <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--la)"/></svg>行動</span>
+      <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--lr)"/></svg>愛着の関心・意向</span>
+      <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 2"/></svg>想定していたが出なかった（白抜き）</span>
+      <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="var(--muted)" stroke="var(--accent)" stroke-width="2.5"/></svg>想定していなかったが出た（紫の枠）</span>
+      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="2.9"/></svg>5 人</span>
+      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="4.8"/></svg>10 人</span>
+      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="8.6"/></svg>20 人</span>
+    </div>
+    <p class="note" style="margin-top:10px">数字＝そのノードが出た人数。線の色は出発側の層、太さは人数。初期は 8 人以上の線だけを表示する。愛着の外側の色帯は環境レイヤー（淡い紫＝活動、紫＝機能、濃い紫＝空間）。</p>
+    <div class="npost" id="sel" aria-live="polite" data-empty="ノードをクリックすると、そのノードが出た人の一覧をここに表示する。"></div>
+    <div class="how">
+      <div class="fold-head hw-head">
+        <div><h3 style="font-size:18px;margin:0">4 層のノードの特定の仕方と、設計案（P11）との対応<span class="srcm" data-src="survey card design" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h3><p class="note" style="margin:4px 0 0">どの設問から各層のノードを取ったか。設計案の想定ノードと実際の選択肢の対応</p></div>
+        <button class="tg" type="button" aria-expanded="false" aria-controls="howto">表示する ＋</button>
+      </div>
+      <div class="fold-body" id="howto">
+        <div class="common">
+          <h4>4 層に共通の読み方</h4>
+          <ul>
+            <li>4 層の定義、ノードと線の条件は「261127_よりみちLounge・大商チャレンジショップ分析検討」の P11（想定）・P18（前提条件）に従う。素材は回答票（アンケート本体）とメッセージカード</li>
+            <li>選択肢で選ばれた項目を、そのまま対応するノードにする（P18）。メッセージの自由記述は推論で補わず、ノードには使っていない</li>
+            <li>同じ人のアンケートとカード 2 枚は管理番号で 1 データにまとめ、同じ人に出た 2 つのノードを共起 1 件と数える（P18）。カードごとの組み合わせではなく、人ごとの組み合わせである</li>
+            <li>ノードを付けたのは分析者（Claude）の一次案で、愛着のコード化は人による確認前</li>
+          </ul>
+        </div>
+        <div class="lay" style="--c:var(--lc)">
+          <div class="h"><b>コンテンツ</b><small>投票先のブース<br>カード：出店者名</small></div>
+          <div><dl>
+            <dt>定義</dt><dd>来場者が実際にふれた出店コンテンツ。投票券（カード）を投函したブースを、ふれたコンテンツとして扱う（P18）</dd>
+            <dt>今回の読み方</dt><dd>カードの出店者名（サイトの掲載名に統一。記入内容から推定した 5 枚を含む）。設計案は 14 者 20 コンテンツ（サービス単位）だが、カードはブース単位のため出店者でまとめた。日本政策金融公庫は案内マップにあるブースで、設計案の 14 者にない</dd>
+          </dl><div class="nodes" id="how-C"></div></div>
+        </div>
+        <div class="lay" style="--c:var(--li)">
+          <div class="h"><b>最初の関心</b><small>ブースで興味を持ったこと<br>カード①</small></div>
+          <div><dl>
+            <dt>定義</dt><dd>コンテンツにふれたときに生まれる関心</dd>
+            <dt>今回の読み方</dt><dd>カード①「このブースで、興味を持ったこと」の 6 つの選択肢。設計案では WEB の関心タグ（味わえる・手に入る・世界観にふれる・選べる・ひと息つける・体験できる・自分を知れる・学べる・作り手と話せる）を想定していたが、回答票では「何に関心を持ったか」を聞く形に変わった。WEB 閲覧ログはアンケートと突合できないため使っていない</dd>
+          </dl><div class="nodes" id="how-I"></div></div>
+        </div>
+        <div class="lay" style="--c:var(--la)">
+          <div class="h"><b>行動</b><small>ブース・会場でしたこと<br>カード②＋アンケート Q2</small></div>
+          <div><dl>
+            <dt>定義</dt><dd>関心を満たすために起こした行動</dd>
+            <dt>今回の読み方</dt><dd>カード②「このブースで、できたこと」と Q2「会場でしたこと」の和集合。「購入・参加をした」と「商品を購入した」は「購入・参加した」にまとめた。設計案の行動〈得た価値〉（ほっとできた・前向きになった など）は、Q3「気持ちの変化」として図の上の「得た価値で絞る」で使う</dd>
+          </dl><div class="nodes" id="how-A"></div>
+          <table><thead><tr><th>設計案の得た価値（P11）</th><th>実際の Q3 の選択肢</th></tr></thead><tbody>
+            <tr><td>新しい発見があった</td><td>新しい発見があった</td></tr>
+            <tr><td>人とのつながりを感じた</td><td>人とのつながりを感じた</td></tr>
+            <tr><td>前向きな気持ちになった</td><td>ポジティブな気持ちになった</td></tr>
+            <tr><td>自分も何か始めたくなった</td><td>何か始めたくなった</td></tr>
+            <tr><td>ほっとできた／誰かを応援したくなった／視野が広がった</td><td>該当なし（Q3 には代わりに「勇気をもらった」「満足した」がある）</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="lay" style="--c:var(--lr)">
+          <div class="h"><b>愛着の関心・意向</b><small>催し・会場・街への意向<br>Q4・Q7（5 点）・Q8</small></div>
+          <div><dl>
+            <dt>定義</dt><dd>体験のあとに生まれる、環境資産（催し・会場・街）への関心・意向。環境 4 レイヤー（活動・機能・空間・自然・風土）で事前にコード化する（P15）</dd>
+            <dt>今回の読み方</dt><dd>対象が自分自身の意向（Q4「新しいことを学びたい」「自分も何か始めてみたい」）と、人への共感（Q7「女性起業家に共感した」）は含めない。Q7 は 5 点（とてもそう思う）のときだけノードにした。自然・風土に当たる選択肢はなかった</dd>
+          </dl><div class="nodes" id="how-R"></div>
+          <table><thead><tr><th>設計案の愛着（P11）</th><th>実際のノード</th></tr></thead><tbody>
+            <tr><td>イベントのない日も来たい〔機能〕</td><td>この場所に来たい（Q7・5 点）〔機能〕</td></tr>
+            <tr><td>ひと息つける場所がほしい〔機能〕</td><td>ふらっと立ち寄りたい（Q8）〔機能〕</td></tr>
+            <tr><td>会場に魅力を感じた・会場に親しみを感じた〔空間〕</td><td>居心地がよい（Q7・5 点）〔空間〕</td></tr>
+            <tr><td>街で挑戦する人を応援したい〔活動〕</td><td>買い物で応援したい（Q8）・お店を応援したい（Q4）〔活動〕</td></tr>
+            <tr><td>この街で何か始めてみたい〔活動〕</td><td>出店してみたい（Q8）・まちに関わりたい（Q7・5 点）〔活動〕</td></tr>
+            <tr><td>この街の店に行ってみたい〔機能〕／学び・相談の場がほしい〔機能〕</td><td>該当なし</td></tr>
+            <tr><td>（想定になかった）</td><td>また来場したい・同様のイベントに参加したい・誰かを誘ってみたい・SNSで発信したい・運営を手伝ってみたい・自分の経験や知識で協力したい〔活動〕、淀屋橋・御堂筋を歩いてみたい〔空間〕</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<hr class="thick">
+<aside class="datanote" aria-labelledby="dn-h">
+  <div class="wrap">
+    <div class="dn-head">
+      <h2 id="dn-h">データと集計</h2>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="dn-body">表示する ＋</button>
+    </div>
+    <dl class="dn-body" id="dn-body">
+      <dt>集計のルール</dt><dd>4 層の定義・ノードと線の条件は「261127_よりみちLounge・大商チャレンジショップ分析検討」の P11・P12・P18、環境 4 レイヤーは P15 に従う</dd>
+      <dt>元データ</dt><dd>202612_EmpoweringWoman / 3_Data_preparation の 261205女性起業家応援イベント_アンケート回答結果_手書きスキャン.xlsx（回答一覧）、261205女性起業家応援イベント_メッセージカード回答結果.xlsx（メッセージカード一覧）</dd>
+      <dt>対象と除外</dt><dd>来場者 48 人（アンケートとカードの両方 23 人、アンケートのみ 22 人、カードのみ 3 人）。カードのみの 3 人は愛着が分からないため、コンテンツ・関心・行動だけを結ぶ。社内関係者 2 人は元データで判別できないため含めている</dd>
+      <dt>線</dt><dd>同じ人に出た隣り合う層のノードどうしを、コンテンツ → 最初の関心 → 行動 → 愛着の順に結ぶ。間の層が出ない人は、出ている前の層から結ぶ。線の太さは人数に比例（初期は 8 人以上の線だけを表示）</dd>
+      <dt>読み方の注意</dt><dd>回答は 48 人と少なく、図は傾向をつかむためのもの。共起であり因果は示さない。人ごとの組み合わせのため、カード 2 枚を別々のブースに書いた人では、ブースと関心の組み合わせが混ざる</dd>
+      <dt>掲載のルール</dt><dd>メッセージはカードの原文のまま載せ、氏名は出さない。来場者は管理番号で示す。社内確認用</dd>
+      <dt>集計スクリプト</dt><dd>Claude の作業環境の build_data.py（アンケート・カードの読み込み）と build_net.py（1 人単位の統合と 4 層・愛着のコード化）。Drive・リポジトリには未保存。図はデータから HTML の中で計算している</dd>
+    </dl>
+  </div>
+</aside>
+<footer><div class="wrap">作成：2026-12-10｜202612_EmpoweringWoman｜女性起業家応援イベント 愛着ネットワーク（社内確認用）</div></footer>
+
+<script>
+const D={"people": [{"id": 1, "sv": true, "age": "30代", "sex": "女性", "biz": "特に考えていない", "area": "よく訪れる", "with": null, "q1": 10, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "C": [], "I": [], "A": ["ブース・商品を見た"], "R": [], "V": ["新しい発見があった", "ポジティブな気持ちになった"], "cards": [], "self": ["新しいことを学びたい"], "L": []}, {"id": 3, "sv": true, "age": "40代", "sex": "男性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 3, "q6": ["新しい挑戦", "多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 4, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "C": [], "I": [], "A": ["ブース・商品を見た"], "R": ["また来場したい", "出店してみたい"], "V": [], "cards": [], "self": [], "L": ["活動"]}, {"id": 5, "sv": true, "age": "50代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "友人・知人", "q1": 10, "q6": ["健康・ウェルビーイング", "多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": "わからない"}, "C": ["Fun Fun Kitchen", "オーラルユニバース"], "I": ["商品・サービス", "こだわり", "人柄・雰囲気"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "トークイベントを聴いた"], "R": ["淀屋橋・御堂筋を歩いてみたい", "お店を応援したい", "同様のイベントに参加したい", "また来場したい", "誰かを誘ってみたい", "ふらっと立ち寄りたい", "買い物で応援したい", "出店してみたい", "自分の経験や知識で協力したい", "この場所に来たい", "居心地がよい"], "V": ["ポジティブな気持ちになった", "勇気をもらった"], "cards": [{"shop": "Fun Fun Kitchen", "msg": "ドレッシングが美味しいと野菜がモリモリ食べられて身体に良いことしてる！と思えますよね♪", "guess": false, "I": ["商品・サービス", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した"]}, {"shop": "オーラルユニバース", "msg": "説明が分かりやすかったです。先生のキャラがおもしろい♡", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "出店者と話した"]}], "self": ["新しいことを学びたい", "自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 6, "sv": true, "age": "60代", "sex": "女性", "biz": "特に考えていない", "area": "今回が初めて", "with": "ひとり", "q1": 10, "q6": ["女性起業家の活躍", "地域やまちへの貢献", "多様な人の関わり", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": ["美姿勢コンシェルジュ", "しなやかライフ研究所"], "I": ["商品・サービス", "挑戦のきっかけ"], "A": ["ブース・商品を見た", "「女性の健康」相談を利用した", "購入・参加した", "トークイベントを聴いた", "出店者と話した", "出店者に個別相談した"], "R": ["また来場したい", "誰かを誘ってみたい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["新しい発見があった"], "cards": [{"shop": "美姿勢コンシェルジュ", "msg": "これから頑張ります！", "guess": false, "I": ["商品・サービス", "挑戦のきっかけ"], "A": ["ブース・商品を見た", "出店者と話した", "出店者に個別相談した", "購入・参加した"]}, {"shop": "しなやかライフ研究所", "msg": "また相談に伺いたいです", "guess": false, "I": ["商品・サービス"], "A": ["ブース・商品を見た", "出店者と話した", "トークイベントを聴いた"]}], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 7, "sv": true, "age": "50代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 7, "q6": ["女性起業家の活躍", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": [], "I": [], "A": ["トークイベントを聴いた"], "R": ["また来場したい", "誰かを誘ってみたい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["ポジティブな気持ちになった"], "cards": [], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 9, "sv": true, "age": "50代", "sex": "男性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": null, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "C": [], "I": [], "A": [], "R": [], "V": [], "cards": [], "self": [], "L": []}, {"id": 10, "sv": true, "age": "50代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "友人・知人", "q1": 10, "q6": ["活気・にぎわい", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 4}, "C": ["株式会社ダリアジェンヌ", "Fun Fun Kitchen"], "I": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"], "R": ["また来場したい", "誰かを誘ってみたい", "この場所に来たい", "居心地がよい"], "V": ["新しい発見があった", "ポジティブな気持ちになった", "勇気をもらった"], "cards": [{"shop": "株式会社ダリアジェンヌ", "msg": "チケット代以上のものをというお話の通り、商品の代金以上にパワーをたくさんいただきました!!　梓さんとてもステキです♡　自然体とポジティブ見習います！", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "A": ["手に取った・試食・試用した", "出店者と話した", "購入・参加した"]}, {"shop": "Fun Fun Kitchen", "msg": "全種類試食させていただき、どんどんキャベツも入れていただき、ありがとうございました！今、にんじんがマイブームなので、あすから毎朝いただきます。", "guess": true, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"]}], "self": ["自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 12, "sv": true, "age": "50代", "sex": "女性", "biz": "すでに起業している", "area": "今回が初めて", "with": "友人・知人", "q1": 10, "q6": ["明るさ・開放感", "活気・にぎわい", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 4}, "C": ["しなやかライフ研究所", "floraがっこう"], "I": ["商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "「女性の健康」相談を利用した", "購入・参加した", "出店者に個別相談した", "トークイベントを聴いた"], "R": ["また来場したい", "SNSで発信したい", "この場所に来たい", "居心地がよい"], "V": ["新しい発見があった", "人とのつながりを感じた"], "cards": [{"shop": "しなやかライフ研究所", "msg": "またご相談させて下さい。まず本を読ませて頂きますね！そして青色10にチャレンジします☺", "guess": true, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["出店者に個別相談した", "トークイベントを聴いた"]}, {"shop": "floraがっこう", "msg": "腸内環境をととのえられるようがんばります♡ありがとうございます！", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "出店者と話した", "出店者に個別相談した"]}], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 16, "sv": true, "age": "60代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 7, "q6": ["女性起業家の活躍", "健康・ウェルビーイング", "新しい挑戦", "多様な人の関わり", "新しい空間の使い方"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": "わからない", "まちに関わりたいと思った": 5}, "C": ["合同会社bellecoloris", "Fun Fun Kitchen"], "I": ["商品・サービス", "こだわり"], "A": ["ブース・商品を見た", "出店者と話した", "購入・参加した", "トークイベントを聴いた", "手に取った・試食・試用した"], "R": ["同様のイベントに参加したい", "また来場したい", "誰かを誘ってみたい", "出店してみたい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["人とのつながりを感じた", "ポジティブな気持ちになった"], "cards": [{"shop": "合同会社bellecoloris", "msg": "貴重なお塩の説明をわかりやすくありがとうございました。Fun Fun Kitchenさんとのコラボすばらしいです。ドレッシング買いました！", "guess": false, "I": ["商品・サービス", "こだわり"], "A": ["手に取った・試食・試用した", "出店者と話した"]}, {"shop": "Fun Fun Kitchen", "msg": "試食したドレッシング、とてもおいしかったです。おとなりのブースの貴重な塩を使われていて、コラボもステキです。", "guess": false, "I": ["商品・サービス", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "購入・参加した"]}], "self": ["自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 17, "sv": true, "age": "40代", "sex": null, "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 3, "q6": ["女性起業家の活躍", "自分も何かできそう"], "q7": {"この場所に来たいと思った": 1, "居心地がよいと感じた": 1, "女性起業家に共感した": 1, "まちに関わりたいと思った": 1}, "C": [], "I": [], "A": [], "R": ["買い物で応援したい"], "V": ["ポジティブな気持ちになった"], "cards": [], "self": [], "L": ["活動"]}, {"id": 18, "sv": true, "age": "60代", "sex": "男性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 5, "q6": ["女性起業家の活躍", "明るさ・開放感", "安心感"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 3, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "C": ["365+1", "時々珈琲焙煎所"], "I": ["商品・サービス"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "トークイベントを聴いた"], "R": ["また来場したい", "ふらっと立ち寄りたい"], "V": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "満足した", "何か始めたくなった"], "cards": [{"shop": "365+1", "msg": "一度、中崎町のショップへお伺いします。", "guess": false, "I": ["商品・サービス"], "A": ["ブース・商品を見た", "手に取った・試食・試用した"]}, {"shop": "時々珈琲焙煎所", "msg": "焙煎／豆やコーヒーメーカーについてアプローチしてみたいと思います。", "guess": false, "I": ["商品・サービス"], "A": ["ブース・商品を見た", "手に取った・試食・試用した"]}], "self": ["新しいことを学びたい"], "L": ["活動", "機能"]}, {"id": 19, "sv": true, "age": "40代", "sex": "その他", "biz": "興味がある", "area": "今回が初めて", "with": "ひとり", "q1": 5, "q6": ["特に印象はない"], "q7": {"この場所に来たいと思った": 3, "居心地がよいと感じた": 3, "女性起業家に共感した": 3, "まちに関わりたいと思った": 3}, "C": ["Fun Fun Kitchen", "日本政策金融公庫"], "I": ["商品・サービス", "人柄・雰囲気", "こだわり"], "A": ["手に取った・試食・試用した", "出店者と話した"], "R": ["お店を応援したい", "同様のイベントに参加したい"], "V": ["新しい発見があった", "ポジティブな気持ちになった"], "cards": [{"shop": "Fun Fun Kitchen", "msg": "おいしかった。優しい味。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["手に取った・試食・試用した"]}, {"shop": "日本政策金融公庫", "msg": "日本政策金融公庫のことをよく知ることができてよかった。", "guess": false, "I": ["人柄・雰囲気", "こだわり"], "A": ["出店者と話した"]}], "self": [], "L": ["活動"]}, {"id": 20, "sv": true, "age": "50代", "sex": "女性", "biz": "興味がある", "area": "よく訪れる", "with": "ひとり", "q1": 10, "q6": ["女性起業家の活躍", "健康・ウェルビーイング", "新しい挑戦", "地域やまちへの貢献", "多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感", "新しい空間の使い方", "学び・発見", "自分も何かできそう"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": [], "I": [], "A": ["ブース・商品を見た", "出店者と話した", "「女性の健康」相談を利用した", "購入・参加した", "トークイベントを聴いた"], "R": ["同様のイベントに参加したい", "誰かを誘ってみたい", "出店してみたい", "運営を手伝ってみたい", "自分の経験や知識で協力したい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "勇気をもらった", "何か始めたくなった"], "cards": [], "self": ["新しいことを学びたい", "自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 23, "sv": true, "age": "40代", "sex": "女性", "biz": "興味がある", "area": "周辺に住んでいる", "with": "家族", "q1": 5, "q6": ["多様な人の関わり"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 3, "女性起業家に共感した": 3, "まちに関わりたいと思った": 4}, "C": ["株式会社ダリアジェンヌ", "美姿勢コンシェルジュ"], "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["トークイベントを聴いた", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "ブース・商品を見た"], "R": ["淀屋橋・御堂筋を歩いてみたい", "また来場したい", "ふらっと立ち寄りたい", "出店してみたい", "運営を手伝ってみたい", "自分の経験や知識で協力したい", "この場所に来たい"], "V": [], "cards": [{"shop": "株式会社ダリアジェンヌ", "msg": "トークイベントがとても興味深く参考になりました。人柄がステキで実際にお話できて楽しかったです。ありがとうございました。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"]}, {"shop": "美姿勢コンシェルジュ", "msg": "実際に体験できてよかったです。ありがとうございました。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "手に取った・試食・試用した"]}], "self": ["自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 25, "sv": true, "age": "50代", "sex": "女性", "biz": "すでに起業している", "area": "周辺に住んでいる", "with": "ひとり", "q1": 7, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "C": [], "I": [], "A": ["トークイベントを聴いた"], "R": ["淀屋橋・御堂筋を歩いてみたい", "お店を応援したい"], "V": ["ポジティブな気持ちになった", "勇気をもらった"], "cards": [], "self": ["自分も何か始めてみたい"], "L": ["活動", "空間"]}, {"id": 27, "sv": true, "age": "70代以上", "sex": "女性", "biz": "すでに起業している", "area": "今回が初めて", "with": "ひとり", "q1": 0, "q6": ["特に印象はない"], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "C": [], "I": [], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した"], "R": ["また来場したい", "ふらっと立ち寄りたい"], "V": [], "cards": [], "self": [], "L": ["活動", "機能"]}, {"id": 28, "sv": true, "age": "50代", "sex": "女性", "biz": "起業準備中", "area": "周辺に住んでいる", "with": "友人・知人", "q1": 7, "q6": ["新しい挑戦", "多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感", "新しい空間の使い方"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": "わからない"}, "C": [], "I": [], "A": ["ブース・商品を見た", "出店者と話した", "トークイベントを聴いた"], "R": ["出店してみたい", "自分の経験や知識で協力したい", "この場所に来たい", "居心地がよい"], "V": ["新しい発見があった", "ポジティブな気持ちになった"], "cards": [], "self": ["自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 29, "sv": true, "age": "50代", "sex": "女性", "biz": "興味がある", "area": "よく訪れる", "with": "友人・知人", "q1": 5, "q6": ["多様な人の関わり", "活気・にぎわい", "安心感", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 4}, "C": [], "I": [], "A": ["トークイベントを聴いた"], "R": ["出店してみたい", "この場所に来たい", "居心地がよい"], "V": ["勇気をもらった"], "cards": [], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 31, "sv": true, "age": "50代", "sex": "女性", "biz": "特に考えていない", "area": "今回が初めて", "with": "家族", "q1": 10, "q6": ["自分も何かできそう", "その他"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": ["株式会社ダリアジェンヌ", "美姿勢コンシェルジュ"], "I": ["人柄・雰囲気", "想い・背景", "商品・サービス"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"], "R": ["また来場したい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "勇気をもらった", "満足した", "何か始めたくなった"], "cards": [{"shop": "株式会社ダリアジェンヌ", "msg": "あいうえおのおが良かったです。人生に活かしていきます。", "guess": false, "I": ["人柄・雰囲気", "想い・背景"], "A": ["トークイベントを聴いた"]}, {"shop": "美姿勢コンシェルジュ", "msg": "こけたばっかりだったのでとても良かったです。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["出店者と話した", "購入・参加した"]}], "self": [], "L": ["活動", "機能", "空間"]}, {"id": 32, "sv": true, "age": "30代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 10, "q6": ["健康・ウェルビーイング", "地域やまちへの貢献", "多様な人の関わり", "明るさ・開放感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 4, "女性起業家に共感した": 4, "まちに関わりたいと思った": 5}, "C": ["オーラルユニバース"], "I": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"], "R": ["また来場したい", "誰かを誘ってみたい", "SNSで発信したい", "出店してみたい", "この場所に来たい", "まちに関わりたい"], "V": ["新しい発見があった", "ポジティブな気持ちになった", "勇気をもらった", "何か始めたくなった"], "cards": [{"shop": "オーラルユニバース", "msg": "歯は本当に大切だと思います。月1回の歯ブラシ交換、ペコちゃん歯ブラシで健康に過ごしたいです！", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "A": ["ブース・商品を見た", "出店者と話した", "購入・参加した"]}], "self": ["自分も何か始めてみたい"], "L": ["活動", "機能"]}, {"id": 34, "sv": true, "age": "50代", "sex": "女性", "biz": "起業準備中", "area": "周辺で働いている", "with": "ひとり", "q1": 10, "q6": ["健康・ウェルビーイング", "活気・にぎわい", "新しい空間の使い方", "学び・発見", "自分も何かできそう"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": [], "I": [], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"], "R": ["同様のイベントに参加したい", "誰かを誘ってみたい", "ふらっと立ち寄りたい", "出店してみたい", "自分の経験や知識で協力したい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["新しい発見があった", "勇気をもらった", "何か始めたくなった"], "cards": [], "self": ["自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 35, "sv": true, "age": "60代", "sex": "女性", "biz": "特に考えていない", "area": "よく訪れる", "with": "友人・知人", "q1": 10, "q6": ["活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 4, "まちに関わりたいと思った": 2}, "C": ["オーラルユニバース", "Fun Fun Kitchen"], "I": ["商品・サービス", "人柄・雰囲気", "こだわり"], "A": ["手に取った・試食・試用した", "出店者と話した", "購入・参加した"], "R": ["同様のイベントに参加したい", "また来場したい", "誰かを誘ってみたい", "買い物で応援したい", "この場所に来たい", "居心地がよい"], "V": ["新しい発見があった", "ポジティブな気持ちになった"], "cards": [{"shop": "オーラルユニバース", "msg": "歯みがきの不安点がまちがっていなかった事、まちがっていた事が判りました。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["出店者と話した", "購入・参加した"]}, {"shop": "Fun Fun Kitchen", "msg": "ドレッシングもドーナツも美味しかったです。", "guess": false, "I": ["商品・サービス", "こだわり"], "A": ["購入・参加した"]}], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 36, "sv": true, "age": "50代", "sex": "女性", "biz": "特に考えていない", "area": "よく訪れる", "with": "友人・知人", "q1": 10, "q6": ["多様な人の関わり", "明るさ・開放感", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 4, "まちに関わりたいと思った": 2}, "C": ["オーラルユニバース", "株式会社湖光商事"], "I": ["商品・サービス"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"], "R": ["同様のイベントに参加したい", "また来場したい", "誰かを誘ってみたい", "買い物で応援したい", "この場所に来たい", "居心地がよい"], "V": ["人とのつながりを感じた"], "cards": [{"shop": "オーラルユニバース", "msg": "歯みがき指導ありがとうございました", "guess": false, "I": ["商品・サービス"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"]}, {"shop": "株式会社湖光商事", "msg": "先生お若くてお美しい…！", "guess": false, "I": ["商品・サービス"], "A": ["出店者と話した", "購入・参加した"]}], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 38, "sv": true, "age": "40代", "sex": "女性", "biz": "起業準備中", "area": null, "with": "ひとり", "q1": 10, "q6": ["明るさ・開放感", "活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "C": [], "I": [], "A": ["ブース・商品を見た", "購入・参加した", "トークイベントを聴いた"], "R": ["また来場したい", "この場所に来たい", "居心地がよい"], "V": ["新しい発見があった", "ポジティブな気持ちになった"], "cards": [], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 47, "sv": true, "age": "60代", "sex": "男性", "biz": "すでに起業している", "area": "今回が初めて", "with": "ひとり", "q1": 5, "q6": ["地域やまちへの貢献"], "q7": {"この場所に来たいと思った": 3, "居心地がよいと感じた": 3, "女性起業家に共感した": 3, "まちに関わりたいと思った": 3}, "C": [], "I": [], "A": ["トークイベントを聴いた"], "R": ["また来場したい"], "V": ["ポジティブな気持ちになった", "勇気をもらった"], "cards": [], "self": ["新しいことを学びたい"], "L": ["活動"]}, {"id": 54, "sv": true, "age": "50代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 6, "q6": ["多様な人の関わり", "活気・にぎわい"], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": 3, "女性起業家に共感した": 3, "まちに関わりたいと思った": 3}, "C": [], "I": [], "A": ["トークイベントを聴いた"], "R": ["お店を応援したい", "同様のイベントに参加したい", "また来場したい", "買い物で応援したい"], "V": ["新しい発見があった"], "cards": [], "self": [], "L": ["活動"]}, {"id": 55, "sv": true, "age": "40代", "sex": "女性", "biz": "興味がある", "area": "よく訪れる", "with": "ひとり", "q1": 8, "q6": ["活気・にぎわい"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 4, "女性起業家に共感した": 5, "まちに関わりたいと思った": 3}, "C": ["今日も今日とてフォカッチャ", "Fun Fun Kitchen"], "I": ["想い・背景", "商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"], "R": ["また来場したい"], "V": ["新しい発見があった", "ポジティブな気持ちになった", "何か始めたくなった"], "cards": [{"shop": "今日も今日とてフォカッチャ", "msg": "またお店行きます！家族にもお土産にします", "guess": false, "I": ["想い・背景"], "A": ["ブース・商品を見た", "出店者と話した", "購入・参加した"]}, {"shop": "Fun Fun Kitchen", "msg": "無添加の物を探していたので嬉しいです！", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"]}], "self": ["自分も何か始めてみたい"], "L": ["活動"]}, {"id": 56, "sv": true, "age": "50代", "sex": "女性", "biz": "興味がある", "area": "周辺で働いている", "with": "その他", "q1": 10, "q6": ["明るさ・開放感", "活気・にぎわい", "学び・発見", "自分も何かできそう"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 4}, "C": ["時々珈琲焙煎所", "オーラルユニバース"], "I": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"], "R": ["お店を応援したい", "同様のイベントに参加したい", "また来場したい", "誰かを誘ってみたい", "ふらっと立ち寄りたい", "買い物で応援したい", "この場所に来たい", "居心地がよい"], "V": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "勇気をもらった", "何か始めたくなった"], "cards": [{"shop": "時々珈琲焙煎所", "msg": "珈琲を通して人への思いやりを感じます。飲むと頑張れるし、頑張っている友人にもプレゼントします。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"]}, {"shop": "オーラルユニバース", "msg": "歯ブラシ交換のタイミングを知れて良かった。また相談したいと思いました。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"]}], "self": ["新しいことを学びたい", "自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 62, "sv": true, "age": "60代", "sex": "女性", "biz": "起業準備中", "area": "今回が初めて", "with": "ひとり", "q1": 10, "q6": ["健康・ウェルビーイング", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 2}, "C": [], "I": [], "A": ["ブース・商品を見た", "「女性の健康」相談を利用した"], "R": ["また来場したい", "買い物で応援したい", "出店してみたい", "自分の経験や知識で協力したい", "この場所に来たい", "居心地がよい"], "V": ["ポジティブな気持ちになった", "勇気をもらった"], "cards": [], "self": ["自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 63, "sv": true, "age": "50代", "sex": "女性", "biz": "すでに起業している", "area": "今回が初めて", "with": "ひとり", "q1": 10, "q6": ["女性起業家の活躍", "健康・ウェルビーイング", "多様な人の関わり", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": ["365+1"], "I": ["商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "「女性の健康」相談を利用した", "購入・参加した", "トークイベントを聴いた"], "R": ["同様のイベントに参加したい", "誰かを誘ってみたい", "SNSで発信したい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった"], "cards": [{"shop": "365+1", "msg": "これからもがんばって下さい。しつらえやパッケージもおしゃれです！", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["手に取った・試食・試用した", "出店者と話した", "購入・参加した"]}], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 64, "sv": false, "age": null, "sex": null, "biz": null, "area": null, "with": null, "q1": null, "q6": [], "q7": {}, "C": ["『フレバコ』アートワークショップ byカコ企画"], "I": ["商品・サービス", "想い・背景", "こだわり"], "A": ["購入・参加した"], "R": [], "V": [], "cards": [{"shop": "『フレバコ』アートワークショップ byカコ企画", "msg": "テクスチャーアート楽しかったです！", "guess": false, "I": ["商品・サービス", "想い・背景", "こだわり"], "A": ["購入・参加した"]}], "self": [], "L": []}, {"id": 65, "sv": true, "age": "30代", "sex": "男性", "biz": "特に考えていない", "area": "周辺で働いている", "with": "職場の方", "q1": 10, "q6": ["健康・ウェルビーイング", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 4, "女性起業家に共感した": 3, "まちに関わりたいと思った": 4}, "C": ["今日も今日とてフォカッチャ", "株式会社ダリアジェンヌ"], "I": ["想い・背景", "挑戦のきっかけ", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"], "R": ["同様のイベントに参加したい", "ふらっと立ち寄りたい", "買い物で応援したい", "この場所に来たい"], "V": ["新しい発見があった", "人とのつながりを感じた"], "cards": [{"shop": "今日も今日とてフォカッチャ", "msg": "枝豆のフォカッチャがとてもおいしかったです。お店にもぜひ行ってみたいなと思いました！", "guess": false, "I": ["想い・背景", "挑戦のきっかけ"], "A": ["出店者と話した", "購入・参加した"]}, {"shop": "株式会社ダリアジェンヌ", "msg": "故郷のダリア産業を守りたいという想いに共感しました。", "guess": false, "I": ["想い・背景", "こだわり"], "A": ["ブース・商品を見た", "出店者と話した", "トークイベントを聴いた"]}], "self": ["新しいことを学びたい"], "L": ["活動", "機能"]}, {"id": 66, "sv": true, "age": "40代", "sex": "男性", "biz": "特に考えていない", "area": "周辺で働いている", "with": "職場の方", "q1": 10, "q6": ["女性起業家の活躍", "新しい挑戦", "明るさ・開放感", "活気・にぎわい", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "C": ["合同会社bellecoloris", "Fun Fun Kitchen"], "I": ["想い・背景", "商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"], "R": ["お店を応援したい", "誰かを誘ってみたい", "買い物で応援したい", "運営を手伝ってみたい", "この場所に来たい", "居心地がよい"], "V": ["新しい発見があった", "人とのつながりを感じた"], "cards": [{"shop": "合同会社bellecoloris", "msg": "素材・製法へのこだわりを感じました。", "guess": false, "I": ["想い・背景"], "A": ["出店者と話した", "購入・参加した"]}, {"shop": "Fun Fun Kitchen", "msg": "心のこもった手づくりドーナツがとても美味しかったです！", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["出店者と話した", "購入・参加した"]}], "self": ["新しいことを学びたい"], "L": ["活動", "機能", "空間"]}, {"id": 67, "sv": true, "age": "40代", "sex": "女性", "biz": "すでに起業している", "area": "今回が初めて", "with": "ひとり", "q1": 5, "q6": ["多様な人の関わり", "明るさ・開放感"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": [], "I": [], "A": ["ブース・商品を見た", "トークイベントを聴いた"], "R": ["また来場したい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["新しい発見があった", "ポジティブな気持ちになった", "勇気をもらった"], "cards": [], "self": [], "L": ["活動", "機能", "空間"]}, {"id": 69, "sv": true, "age": "40代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 10, "q6": ["多様な人の関わり", "明るさ・開放感", "活気・にぎわい", "安心感", "新しい空間の使い方", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": [], "I": [], "A": ["ブース・商品を見た", "出店者と話した", "購入・参加した", "トークイベントを聴いた"], "R": ["また来場したい", "自分の経験や知識で協力したい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["勇気をもらった"], "cards": [], "self": [], "L": ["活動", "機能", "空間"]}, {"id": 70, "sv": true, "age": "40代", "sex": "男性", "biz": "特に考えていない", "area": "周辺で働いている", "with": "ひとり", "q1": 9, "q6": ["女性起業家の活躍", "学び・発見"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 3, "まちに関わりたいと思った": 3}, "C": ["Fun Fun Kitchen"], "I": ["商品・サービス", "人柄・雰囲気", "こだわり"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した"], "R": ["同様のイベントに参加したい", "誰かを誘ってみたい", "この場所に来たい", "居心地がよい"], "V": ["勇気をもらった", "満足した"], "cards": [{"shop": "Fun Fun Kitchen", "msg": "優しい味でいくつでも食べたくなりました。朝4時からの仕込みもお疲れ様でした！また食べたい！", "guess": true, "I": ["商品・サービス", "人柄・雰囲気", "こだわり"], "A": ["出店者と話した", "購入・参加した"]}], "self": [], "L": ["活動", "機能", "空間"]}, {"id": 71, "sv": true, "age": "40代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 5, "q6": ["活気・にぎわい", "安心感"], "q7": {"この場所に来たいと思った": 3, "居心地がよいと感じた": 3, "女性起業家に共感した": 4, "まちに関わりたいと思った": 2}, "C": ["オーラルユニバース", "株式会社湖光商事"], "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["ブース・商品を見た", "「女性の健康」相談を利用した", "出店者と話した", "購入・参加した"], "R": ["また来場したい", "SNSで発信したい", "自分の経験や知識で協力したい"], "V": ["人とのつながりを感じた", "ポジティブな気持ちになった"], "cards": [{"shop": "オーラルユニバース", "msg": "いい歯ブラシとそうではないものが、とても分かりやすかったです。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["ブース・商品を見た", "出店者と話した"]}, {"shop": "株式会社湖光商事", "msg": "ゆるんだ人からうまくいくことをあらためて実感", "guess": true, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["ブース・商品を見た", "購入・参加した"]}], "self": ["自分も何か始めてみたい"], "L": ["活動"]}, {"id": 73, "sv": true, "age": "50代", "sex": "女性", "biz": "興味がある", "area": "よく訪れる", "with": "ひとり", "q1": 5, "q6": ["明るさ・開放感", "新しい空間の使い方", "その他"], "q7": {"この場所に来たいと思った": 3, "居心地がよいと感じた": 3, "女性起業家に共感した": "わからない", "まちに関わりたいと思った": "わからない"}, "C": [], "I": [], "A": ["ブース・商品を見た", "トークイベントを聴いた"], "R": ["同様のイベントに参加したい", "また来場したい", "買い物で応援したい"], "V": ["新しい発見があった", "ポジティブな気持ちになった", "何か始めたくなった"], "cards": [], "self": ["自分も何か始めてみたい"], "L": ["活動"]}, {"id": 76, "sv": true, "age": "40代", "sex": "女性", "biz": "起業準備中", "area": "周辺で働いている", "with": "ひとり", "q1": 7, "q6": ["新しい挑戦", "多様な人の関わり", "活気・にぎわい", "学び・発見"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 4, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "C": [], "I": [], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "トークイベントを聴いた"], "R": ["淀屋橋・御堂筋を歩いてみたい", "同様のイベントに参加したい", "また来場したい", "ふらっと立ち寄りたい", "自分の経験や知識で協力したい"], "V": ["新しい発見があった", "ポジティブな気持ちになった"], "cards": [], "self": ["新しいことを学びたい", "自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 79, "sv": true, "age": "40代", "sex": "女性", "biz": "興味がある", "area": "今回が初めて", "with": "ひとり", "q1": 8, "q6": ["活気・にぎわい"], "q7": {"この場所に来たいと思った": 2, "居心地がよいと感じた": 2, "女性起業家に共感した": 2, "まちに関わりたいと思った": 3}, "C": ["株式会社湖光商事", "株式会社ダリアジェンヌ"], "I": ["商品・サービス", "人柄・雰囲気", "挑戦のきっかけ"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"], "R": ["誰かを誘ってみたい"], "V": ["ポジティブな気持ちになった", "勇気をもらった"], "cards": [{"shop": "株式会社湖光商事", "msg": "肩甲骨の痛みが短時間でなくなって感動しました!!　すごいです!!", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "挑戦のきっかけ"], "A": ["出店者と話した", "購入・参加した"]}, {"shop": "株式会社ダリアジェンヌ", "msg": "コーヒーも美味しかったし、キラキラのオーラも素敵でした!!", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "挑戦のきっかけ"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "トークイベントを聴いた"]}], "self": ["自分も何か始めてみたい"], "L": ["活動"]}, {"id": 80, "sv": true, "age": "40代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "ひとり", "q1": 3, "q6": ["女性起業家の活躍", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 4, "居心地がよいと感じた": 4, "女性起業家に共感した": 4, "まちに関わりたいと思った": 4}, "C": [], "I": [], "A": ["ブース・商品を見た", "出店者と話した", "購入・参加した"], "R": ["また来場したい"], "V": ["新しい発見があった"], "cards": [], "self": ["自分も何か始めてみたい"], "L": ["活動"]}, {"id": 81, "sv": true, "age": "60代", "sex": "女性", "biz": "興味がある", "area": "よく訪れる", "with": "友人・知人", "q1": 5, "q6": ["健康・ウェルビーイング", "多様な人の関わり", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 1}, "C": ["株式会社ダリアジェンヌ", "オーラルユニバース"], "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "トークイベントを聴いた", "出店者と話した"], "R": ["また来場したい", "誰かを誘ってみたい", "買い物で応援したい", "この場所に来たい", "居心地がよい"], "V": ["ポジティブな気持ちになった", "勇気をもらった"], "cards": [{"shop": "株式会社ダリアジェンヌ", "msg": "商品開発の目のつけ所がすばらしい。パッケージがとてもおしゃれで素敵です。故郷への愛を感じました。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "トークイベントを聴いた"]}, {"shop": "オーラルユニバース", "msg": "オーラルケアの大切さは身にしみているので絶対必要な商品です。品質へのこだわりが伝わってきました。現金が使えれば購入したかったです。", "guess": false, "I": ["商品・サービス", "人柄・雰囲気"], "A": ["ブース・商品を見た", "出店者と話した"]}], "self": ["新しいことを学びたい", "自分も何か始めてみたい"], "L": ["活動", "機能", "空間"]}, {"id": 82, "sv": true, "age": "50代", "sex": "女性", "biz": "起業準備中", "area": "よく訪れる", "with": "ひとり", "q1": 7, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "C": [], "I": [], "A": ["ブース・商品を見た", "トークイベントを聴いた"], "R": [], "V": ["新しい発見があった", "ポジティブな気持ちになった"], "cards": [], "self": [], "L": []}, {"id": 85, "sv": true, "age": "40代", "sex": "女性", "biz": null, "area": "今回が初めて", "with": "ひとり", "q1": 10, "q6": ["新しい挑戦", "活気・にぎわい"], "q7": {"この場所に来たいと思った": 5, "居心地がよいと感じた": 5, "女性起業家に共感した": 5, "まちに関わりたいと思った": 5}, "C": ["Fun Fun Kitchen"], "I": [], "A": ["トークイベントを聴いた"], "R": ["同様のイベントに参加したい", "また来場したい", "この場所に来たい", "居心地がよい", "まちに関わりたい"], "V": ["ポジティブな気持ちになった", "何か始めたくなった"], "cards": [{"shop": "Fun Fun Kitchen", "msg": "ドレッシングが自然の味の料理人", "guess": true, "I": [], "A": []}], "self": [], "L": ["活動", "機能", "空間"]}, {"id": 88, "sv": false, "age": null, "sex": null, "biz": null, "area": null, "with": null, "q1": null, "q6": [], "q7": {}, "C": ["オーラルユニバース"], "I": ["人柄・雰囲気", "想い・背景", "こだわり"], "A": ["手に取った・試食・試用した", "出店者と話した"], "R": [], "V": [], "cards": [{"shop": "オーラルユニバース", "msg": "応援してます!!", "guess": false, "I": ["人柄・雰囲気", "想い・背景", "こだわり"], "A": ["手に取った・試食・試用した", "出店者と話した"]}], "self": [], "L": []}, {"id": 89, "sv": false, "age": null, "sex": null, "biz": null, "area": null, "with": null, "q1": null, "q6": [], "q7": {}, "C": ["オーラルユニバース"], "I": ["人柄・雰囲気", "想い・背景", "こだわり"], "A": ["ブース・商品を見た", "出店者と話した", "出店者に個別相談した"], "R": [], "V": [], "cards": [{"shop": "オーラルユニバース", "msg": "がんばって下さい!!", "guess": false, "I": ["人柄・雰囲気", "想い・背景", "こだわり"], "A": ["ブース・商品を見た", "出店者と話した", "出店者に個別相談した"]}], "self": [], "L": []}, {"id": 90, "sv": true, "age": "30代", "sex": "女性", "biz": "すでに起業している", "area": "よく訪れる", "with": "家族", "q1": 10, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "C": ["『フレバコ』アートワークショップ byカコ企画"], "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "購入・参加した", "出店者に個別相談した"], "R": ["淀屋橋・御堂筋を歩いてみたい"], "V": ["新しい発見があった", "人とのつながりを感じた", "ポジティブな気持ちになった", "勇気をもらった"], "cards": [{"shop": "『フレバコ』アートワークショップ byカコ企画", "msg": "子どもも一緒に参加できてとてもたのしかったです！フレバコも楽しみにしています！", "guess": false, "I": ["商品・サービス", "人柄・雰囲気", "想い・背景"], "A": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "出店者に個別相談した", "購入・参加した"]}], "self": ["新しいことを学びたい", "自分も何か始めてみたい"], "L": ["空間"]}, {"id": 91, "sv": true, "age": "30代", "sex": "男性", "biz": "特に考えていない", "area": "よく訪れる", "with": "家族", "q1": 10, "q6": [], "q7": {"この場所に来たいと思った": null, "居心地がよいと感じた": null, "女性起業家に共感した": null, "まちに関わりたいと思った": null}, "C": [], "I": [], "A": ["ブース・商品を見た", "出店者と話した", "購入・参加した"], "R": [], "V": ["新しい発見があった", "人とのつながりを感じた"], "cards": [], "self": ["新しいことを学びたい"], "L": []}], "R_DEF": [["また来場したい", "Q8", "活動", "再来訪"], ["同様のイベントに参加したい", "Q4", "活動", "再来訪"], ["誰かを誘ってみたい", "Q8", "活動", "推奨"], ["SNSで発信したい", "Q8", "活動", "推奨"], ["買い物で応援したい", "Q8", "活動", "関与"], ["お店を応援したい", "Q4", "活動", "関与"], ["出店してみたい", "Q8", "活動", "関与"], ["運営を手伝ってみたい", "Q8", "活動", "関与"], ["自分の経験や知識で協力したい", "Q8", "活動", "関与"], ["まちに関わりたい", "Q7", "活動", "関与"], ["ふらっと立ち寄りたい", "Q8", "機能", "再来訪"], ["この場所に来たい", "Q7", "機能", "再来訪"], ["居心地がよい", "Q7", "空間", "意味付け"], ["淀屋橋・御堂筋を歩いてみたい", "Q4", "空間", "回遊"]], "ASSUMED_C": ["合同会社bellecoloris", "Fun Fun Kitchen", "365+1", "今日も今日とてフォカッチャ", "時々珈琲焙煎所", "株式会社湖光商事", "美姿勢コンシェルジュ", "floraがっこう", "尾花英里香", "しなやかライフ研究所", "オーラルユニバース", "株式会社ダリアジェンヌ", "『フレバコ』アートワークショップ byカコ企画", "MHDL 建築デザイン造形研究室"], "I_OPT": ["商品・サービス", "人柄・雰囲気", "想い・背景", "こだわり", "挑戦のきっかけ", "自分と重なる"], "A_OPT": ["ブース・商品を見た", "手に取った・試食・試用した", "出店者と話した", "出店者に個別相談した", "購入・参加した", "トークイベントを聴いた", "「女性の健康」相談を利用した"], "V_OPT": ["ポジティブな気持ちになった", "新しい発見があった", "勇気をもらった", "人とのつながりを感じた", "何か始めたくなった", "満足した"], "sales": [["『フレバコ』アートワークショップ byカコ企画", 4, 17600], ["365+1", 47, 26280], ["floraがっこう", 4, 2100], ["Fun Fun Kitchen", 151, 73520], ["MHDL 建築デザイン造形研究室", 0, 0], ["オーラルユニバース", 19, 24640], ["しなやかライフ研究所", 10, 18775], ["株式会社ダリアジェンヌ", 20, 34560], ["株式会社湖光商事", 10, 10800], ["合同会社bellecoloris", 25, 15460], ["今日も今日とてフォカッチャ", 75, 30100], ["時々珈琲焙煎所", 13, 20413], ["尾花英里香", 3, 2100], ["美姿勢コンシェルジュ", 7, 32340]]};
+const SHORT={"合同会社bellecoloris": "bellecoloris", "今日も今日とてフォカッチャ": "今日も今日とてフォカッチャ", "株式会社湖光商事": "湖光商事 spring forest", "株式会社ダリアジェンヌ": "ダリアジェンヌ", "『フレバコ』アートワークショップ byカコ企画": "フレバコ（カコ企画）", "MHDL 建築デザイン造形研究室": "MHDL 建築デザイン", "尾花英里香": "尾花英里香 minoréa"};
+const RL={};D.R_DEF.forEach(([n,q,l])=>RL[n]=l);
+const ALLP=D.people;
+</script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const tip=document.getElementById('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-350)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+const LAYER_CLS={'活動':'L1','機能':'L2','空間':'L3'};
+const LAYER_COL={'活動':'var(--d1)','機能':'var(--d2)','空間':'var(--d3)','none':'var(--muted)'};
+const LAYER_NAME={'活動':'活動層','機能':'機能層','空間':'空間層','none':'愛着の意向なし'};
+
+/* Fisher の正確検定（両側） */
+const LF=(()=>{const a=[0];for(let i=1;i<=200;i++)a[i]=a[i-1]+Math.log(i);return a})();
+function fisher(a,b,c,d){
+  const r1=a+b,r2=c+d,c1=a+c,n=r1+r2;
+  const p=x=>Math.exp(LF[r1]+LF[r2]+LF[c1]+LF[n-c1]-LF[n]-LF[x]-LF[r1-x]-LF[c1-x]-LF[r2-c1+x]);
+  const p0=p(a);let s=0;
+  for(let x=Math.max(0,c1-r2);x<=Math.min(r1,c1);x++){const px=p(x);if(px<=p0*(1+1e-7))s+=px}
+  return Math.min(1,s);
+}
+const fmtP=p=>p<0.1?p.toFixed(3):p.toFixed(2);
+
+/* 来場者カード */
+function personCard(p,hit){
+  const who=p.sv?`<b>No.${String(p.id).padStart(6,'0')}</b>${esc(p.age||'年代：無回答')}・${esc(p.biz||'起業：無回答')}・${esc(p.with||'来場形態：無回答')}`
+                :`<b>No.${String(p.id).padStart(6,'0')}</b>アンケート未回答（カードのみ）`;
+  const vote=p.cards.length?`<div class="vote">${p.cards.map(c=>`<span>${esc(SHORT[c.shop]||c.shop)}</span>`).join('')}</div>`:'<div class="vote" style="color:var(--sub);font-weight:400">メッセージカードなし</div>';
+  const msgs=p.cards.filter(c=>c.msg).map(c=>`<div class="msg">${esc(c.msg)}</div>`).join('');
+  const tags=p.sv?(p.R.length?p.R.map(r=>`<span class="${LAYER_CLS[RL[r]]}">${esc(r)}</span>`).join(''):'<span>愛着の意向なし</span>'):'<span>愛着は未回答</span>';
+  return `<article class="pc${hit?' hit':''}"><div class="who">${who}</div>${vote}${msgs}<div class="tags">${tags}</div></article>`;
+}
+function peopleBox(el,o){
+  if(!o){el.innerHTML=`<p class="note" style="margin:0">${el.dataset.empty||''}</p>`;return}
+  const hit=o.hit||(p=>p.R.length>0);
+  const all=[...o.people.filter(hit),...o.people.filter(p=>!hit(p))];
+  const shown=all.slice(0,o.n);
+  el.innerHTML=`<div class="fold-head"><div><h3>${o.title}<small>${all.length} 人中、${esc(o.fl||'愛着の意向が出た人')} ${all.filter(hit).length} 人</small></h3>
+    <p>来場者1人を1枚にまとめた（管理番号順。${esc(o.fl||'愛着の意向が出た人')}を先に表示）。メッセージはカードの原文で、氏名は出さない。タグは愛着の関心・意向（色は環境レイヤー）</p></div>
+    <button class="tg" type="button" data-clr>選択を解除</button></div>
+    <div class="people">${shown.map(p=>personCard(p,hit(p))).join('')}</div>
+    <div class="more"><span>${shown.length} / ${all.length} 人を表示</span>${shown.length<all.length?'<button class="tg" type="button" data-more>さらに表示（+12 人）</button>':''}</div>`;
+  el.querySelector('[data-clr]').onclick=o.clear;
+  const m=el.querySelector('[data-more]'); if(m) m.onclick=o.more;
+}
+
+/* 開閉 */
+document.querySelectorAll('button.tg[aria-controls]').forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.getAttribute('aria-controls')); const o=!t.classList.contains('open');
+  t.classList.toggle('open',o); b.setAttribute('aria-expanded',o); b.textContent=o?'閉じる －':'表示する ＋';
+}));
+
+/* データソースの札 */
+(function(){
+ const F={
+  survey:['3_Data_preparation / 261205女性起業家応援イベント_アンケート回答結果_手書きスキャン.xlsx','シート「回答一覧」。Q2 会場でしたこと（行動）、Q3 気持ちの変化（得た価値）、Q4・Q7・Q8（愛着の関心・意向）、属性'],
+  card:['3_Data_preparation / 261205女性起業家応援イベント_メッセージカード回答結果.xlsx','シート「メッセージカード一覧」。出店者名（コンテンツ）、①興味を持ったこと（最初の関心）、②できたこと（行動）、出店者へのメッセージ。来場者No で管理番号に突合'],
+  photo:['3_Data_preparation / 客観写真','滞留スペース.JPEG、トークイベントスペース.JPEG、261205_ブースレイアウト.pdf（案内マップ）'],
+  sales:['（Data preparation 外）1_Business_understanding / 261209_女性起業家応援イベント_アンケート・メッセージカード分析結果.pptx','P1 サービス利用件数一覧（2026/12/5 終了時点）の出店者別小計'],
+  design:['（Data preparation 外）1_Business_understanding / 261127_よりみちLounge・大商チャレンジショップ分析検討.pptx','P10 キュレーションの施策案、P11 想定の 4 層、P12 想定ネットワーク、P15 環境 4 レイヤー、P18 ノードと線の条件']
+ };
+ const tipEl=document.createElement('div');tipEl.className='srctip';tipEl.id='srctip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
+ let cur=null;
+ function show(el){const ks=(el.dataset.src||'').split(' ');cur=el;
+  tipEl.innerHTML=`<b>データソース</b><small>共有ドライブ 01_Data Analytics / 202612_EmpoweringWoman /</small><ul>${ks.map(k=>`<li><code>${esc(F[k][0])}</code>${esc(F[k][1])}</li>`).join('')}</ul>`;
+  tipEl.style.display='block';const r=el.getBoundingClientRect(),w=tipEl.offsetWidth,h=tipEl.offsetHeight;
+  tipEl.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+  tipEl.style.top=(r.bottom+8+h>innerHeight&&r.top-8-h>0?r.top-8-h:r.bottom+8)+'px';
+  el.setAttribute('aria-expanded','true')}
+ function hide(){if(cur)cur.setAttribute('aria-expanded','false');cur=null;tipEl.style.display='none'}
+ document.querySelectorAll('.srcm').forEach(el=>{
+  el.setAttribute('aria-expanded','false');
+  el.addEventListener('mouseenter',()=>show(el));el.addEventListener('mouseleave',hide);
+  el.addEventListener('focus',()=>show(el));el.addEventListener('blur',hide);
+  el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cur===el?hide():show(el)});
+  el.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ });
+ addEventListener('scroll',hide,{passive:true});
+})();
+
+</script>
+<script>
+const LAYERS=['C','I','A','R'], LN={C:'コンテンツ',I:'最初の関心',A:'行動',R:'愛着の関心・意向'};
+const LC={C:'var(--lc)',I:'var(--li)',A:'var(--la)',R:'var(--lr)'};
+const RAD={C:215,I:360,A:500,R:640}, CX=700, CY=700, TAU=Math.PI*2, GAP=0.42;
+const R_ASSUMED=new Set(['この場所に来たい','ふらっと立ち寄りたい','居心地がよい','買い物で応援したい','お店を応援したい','出店してみたい','まちに関わりたい']);
+const C_ORDER=['Fun Fun Kitchen','オーラルユニバース','今日も今日とてフォカッチャ','365+1','株式会社ダリアジェンヌ','時々珈琲焙煎所','合同会社bellecoloris',
+  '『フレバコ』アートワークショップ byカコ企画','MHDL 建築デザイン造形研究室','株式会社湖光商事','美姿勢コンシェルジュ','しなやかライフ研究所','尾花英里香','floraがっこう','日本政策金融公庫'];
+const svg=document.getElementById('nw'), NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const wid=w=>Math.min(10,1+w*0.38);
+const key=(L,id)=>L+'|'+id;
+const P=ALLP;
+const vals=(p,L)=>p[L];
+let nodes=[],byId={},edges=[];
+function build(){
+  const defs=[
+    ...C_ORDER.map(id=>({layer:'C',id,status:id==='日本政策金融公庫'?'unexp':'assumed'})),
+    ...D.I_OPT.map(id=>({layer:'I',id,status:'opt'})),
+    ...D.A_OPT.map(id=>({layer:'A',id,status:'opt'})),
+    ...D.R_DEF.map(([id])=>({layer:'R',id,status:R_ASSUMED.has(id)?'assumed':'unexp',env:RL[id]})),
+    ...[['この街の店に行ってみたい','機能'],['学び・相談の場がほしい','機能']].map(([id,env])=>({layer:'R',id,status:'assumed',env,noopt:true})),
+  ];
+  nodes=defs.map(n=>{const ps=P.filter(p=>p[n.layer].includes(n.id));return {...n,n:ps.length,k:ps.filter(p=>p.L.includes('機能')||p.L.includes('空間')).length}});
+  nodes.forEach(n=>{n.st=n.status==='unexp'?'new':(n.n?'ok':'miss')});
+  byId={}; nodes.forEach(n=>byId[key(n.layer,n.id)]=n);
+  edges=[]; const ek={};
+  P.forEach(p=>{
+    const seq=[['O',['ev']]].concat(LAYERS.filter(L=>p[L].length).map(L=>[L,p[L]]));
+    for(let i=0;i<seq.length-1;i++){const [la,aa]=seq[i],[lb,bb]=seq[i+1];
+      aa.forEach(a=>bb.forEach(b=>{const k=la+'|'+a+'>'+lb+'|'+b; if(!ek[k]){ek[k]={s:la+'|'+a,t:lb+'|'+b,ls:la,lt:lb,people:[]};edges.push(ek[k])} ek[k].people.push(p.id)}))}
+  });
+  byId['O|ev']={x:CX,y:CY,r:0,layer:'O',id:'ev'};
+  // コンテンツ：人数に比例した幅で全周に並べる
+  const cs=nodes.filter(n=>n.layer==='C'); const wsum=cs.reduce((a,n)=>a+n.n+3,0); let a=-Math.PI/2+GAP/2;
+  cs.forEach(n=>{const w=(TAU-GAP)*(n.n+3)/wsum; n.ang=a+w/2; a+=w});
+  const dist=(a,b)=>{let d=Math.abs(a-b)%TAU;return d>Math.PI?TAU-d:d};
+  const bary=n=>{let sx=0,sy=0,w=0;edges.forEach(e=>{if(e.t===key(n.layer,n.id)){const s=byId[e.s];if(s&&s.ang!=null){sx+=Math.cos(s.ang)*e.people.length;sy+=Math.sin(s.ang)*e.people.length;w+=e.people.length}}});return w?Math.atan2(sy,sx):null};
+  ['I','A'].forEach(L=>{
+    const ring=nodes.filter(n=>n.layer===L), N=ring.length, slots=[...Array(N)].map((_,i)=>-Math.PI/2+GAP/2+(TAU-GAP)*(i+.5)/N), used=new Array(N).fill(false);
+    ring.forEach(n=>{n.b=bary(n)});
+    ring.filter(n=>n.b!=null).sort((x,y)=>y.n-x.n).forEach(n=>{let best=-1,bd=9;slots.forEach((s,i)=>{if(!used[i]){const d=dist(s,n.b);if(d<bd){bd=d;best=i}}});used[best]=true;n.ang=slots[best]});
+    ring.filter(n=>n.b==null).forEach(n=>{const i=used.indexOf(false);used[i]=true;n.ang=slots[i]});
+  });
+  // 愛着：環境レイヤーごとにまとめ、各まとまりの中は人数の多い順
+  const R=nodes.filter(n=>n.layer==='R'), ENV=['活動','機能','空間'];
+  const N=R.length; let i=0; window.ENVSPAN={};
+  ENV.forEach(E=>{const g=R.filter(n=>n.env===E).sort((x,y)=>y.n-x.n); const a0=-Math.PI/2+GAP/2+(TAU-GAP)*i/N;
+    g.forEach(n=>{n.ang=-Math.PI/2+GAP/2+(TAU-GAP)*(i+.5)/N;i++}); ENVSPAN[E]=[a0,-Math.PI/2+GAP/2+(TAU-GAP)*i/N]});
+  nodes.forEach(n=>{n.r=RAD[n.layer];n.x=CX+n.r*Math.cos(n.ang);n.y=CY+n.r*Math.sin(n.ang);n.size=n.n?7+Math.sqrt(n.n)*5:10});
+  draw();
+}
+function split(s){
+  const BRK={'自分の経験や知識で協力したい':['自分の経験や知識で','協力したい'],'同様のイベントに参加したい':['同様のイベントに','参加したい'],'淀屋橋・御堂筋を歩いてみたい':['淀屋橋・御堂筋を','歩いてみたい'],
+    '手に取った・試食・試用した':['手に取った・','試食・試用した'],'「女性の健康」相談を利用した':['「女性の健康」','相談を利用した'],'トークイベントを聴いた':['トークイベントを','聴いた'],
+    '出店者に個別相談した':['出店者に','個別相談した'],'ブース・商品を見た':['ブース・','商品を見た'],'運営を手伝ってみたい':['運営を','手伝ってみたい'],'今日も今日とてフォカッチャ':['今日も今日とて','フォカッチャ'],
+    '湖光商事 spring forest':['湖光商事','spring forest'],'フレバコ（カコ企画）':['フレバコ','（カコ企画）'],'MHDL 建築デザイン':['MHDL','建築デザイン'],'尾花英里香 minoréa':['尾花英里香','minoréa'],
+    'しなやかライフ研究所':['しなやかライフ','研究所'],'美姿勢コンシェルジュ':['美姿勢','コンシェルジュ'],'日本政策金融公庫':['日本政策','金融公庫'],'買い物で応援したい':['買い物で','応援したい'],'ふらっと立ち寄りたい':['ふらっと','立ち寄りたい'],'誰かを誘ってみたい':['誰かを','誘ってみたい']};
+  return BRK[s]||[s];
+}
+function draw(){
+  svg.innerHTML='';
+  LAYERS.forEach(L=>el('circle',{class:'ring',cx:CX,cy:CY,r:RAD[L]}));
+  // 環境レイヤーの色帯とラベル
+  const arc=(r,a0,a1)=>`M${CX+r*Math.cos(a0)},${CY+r*Math.sin(a0)} A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${CX+r*Math.cos(a1)},${CY+r*Math.sin(a1)}`;
+  Object.entries(ENVSPAN).forEach(([E,[a0,a1]])=>{
+    el('path',{d:arc(RAD.R+48,a0+.02,a1-.02),fill:'none',stroke:LAYER_COL[E],'stroke-width':10});
+    const am=(a0+a1)/2, rr=RAD.R+82; const t=el('text',{class:'envlab',x:CX+rr*Math.cos(am),y:CY+rr*Math.sin(am)+5,'text-anchor':Math.abs(Math.cos(am))<.3?'middle':(Math.cos(am)>0?'start':'end'),fill:'var(--ink)'});
+    t.textContent=LAYER_NAME[E];
+  });
+  const gE=el('g',{}), gN=el('g',{});
+  const pathD=(a,b)=>{const rm=(a.r+b.r)/2;
+    if(a.layer==='O') return `M${CX},${CY} Q${CX+rm*Math.cos(b.ang)},${CY+rm*Math.sin(b.ang)} ${b.x},${b.y}`;
+    return `M${a.x},${a.y} C${CX+rm*Math.cos(a.ang)},${CY+rm*Math.sin(a.ang)} ${CX+rm*Math.cos(b.ang)},${CY+rm*Math.sin(b.ang)} ${b.x},${b.y}`};
+  edges.forEach(e=>{const a=byId[e.s],b=byId[e.t];
+    e.el=el('path',{class:'edge',d:pathD(a,b),stroke:e.ls==='O'?'var(--muted)':LC[e.ls],'stroke-width':wid(e.people.length),'stroke-opacity':.42},gE);
+    e.el.addEventListener('mousemove',ev=>showTip(ev,`${esc(a.layer==='O'?'イベント':(SHORT[a.id]||a.id))} → ${esc(SHORT[b.id]||b.id)}<br><b>${e.people.length} 人</b>`));
+    e.el.addEventListener('mouseleave',hideTip)});
+  const gc=el('g',{class:'center'},gN);
+  el('rect',{x:CX-80,y:CY-40,width:160,height:80,fill:'var(--ink)'},gc);
+  const t1=el('text',{x:CX,y:CY-5,'text-anchor':'middle'},gc); t1.textContent='チャレンジ';
+  const t2=el('text',{x:CX,y:CY+20,'text-anchor':'middle'},gc); t2.textContent='ショップ 12/5';
+  nodes.forEach(n=>{
+    const g=el('g',{class:'node'+(n.n?'':' none')},gN); n.g=g;
+    const fill=n.n?LC[n.layer]:'var(--bg)', stroke=n.st==='new'?'var(--accent)':(n.n?'none':'var(--muted)'), sw=n.st==='new'?3:2, da=n.st==='miss'?'4 3':'';
+    if(n.layer==='C') el('rect',{x:n.x-n.size,y:n.y-n.size,width:n.size*2,height:n.size*2,fill,stroke,'stroke-width':sw,'stroke-dasharray':da},g);
+    else el('circle',{cx:n.x,cy:n.y,r:n.size,fill,stroke,'stroke-width':sw,'stroke-dasharray':da},g);
+    if(n.n){const t=el('text',{class:'num'+(n.size<12?' out':''),x:n.x,y:n.size<12?n.y-n.size-3:n.y+4.5,'text-anchor':'middle'},g);t.textContent=n.n;n.numEl=t}
+    n.ring=el(n.layer==='C'?'rect':'circle',n.layer==='C'?{class:'selring',x:n.x-n.size-6,y:n.y-n.size-6,width:n.size*2+12,height:n.size*2+12}:{class:'selring',cx:n.x,cy:n.y,r:n.size+6},g);
+    const cos=Math.cos(n.ang),sin=Math.sin(n.ang), off=n.size+8, lx=n.x+cos*off, ly=n.y+sin*off;
+    const anchor=Math.abs(cos)<.28?'middle':(cos>0?'start':'end');
+    const lines=split(SHORT[n.id]||n.id), lh=18;
+    let y0=ly+4-(lines.length-1)*lh/2; if(Math.abs(cos)<.28){y0=sin>0?ly+12:ly-4-(lines.length-1)*lh}
+    const t=el('text',{class:'lab',x:lx,y:y0,'text-anchor':anchor},g);
+    lines.forEach((s,i)=>{const ts=el('tspan',{x:lx,dy:i?lh:0},t);ts.textContent=s});
+    g.addEventListener('mousemove',ev=>{
+      const stn={ok:'想定どおり出た',miss:n.noopt?'想定していたが出なかった（対応する選択肢がなかった）':'想定していたが出なかった',new:'想定していなかったが出た'}[n.st]; const st=(n.layer==='R'?`〔${n.env}〕`:'')+'・'+stn;
+      showTip(ev,`${LN[n.layer]}${st}<br><b>${esc(n.id)}</b><br>${n.n?`<b>${n.n} 人</b>（うち会場・街に届いた ${n.k} 人）<br><span style="opacity:.75">${key(n.layer,n.id)===selK?'クリックで解除':'クリックで、この人たちの道筋に絞る'}</span>`:'0 人'}`)});
+    g.addEventListener('mouseleave',hideTip);
+    g.addEventListener('click',ev=>{ev.stopPropagation();const k=key(n.layer,n.id);select(n.n&&k!==selK?k:null)});
+  });
+  LAYERS.forEach(L=>{const t=el('text',{class:'ringlab',x:CX,y:CY-RAD[L]+5,'text-anchor':'middle'});t.textContent=LN[L]});
+}
+
+let stf='res', elf='all', vf='', selK=null, selN=12, thr=8;
+const SHT={};(()=>{const mu=D.sales.reduce((a,s)=>a+s[1],0)/D.sales.length, cn=n=>P.reduce((a,p)=>a+p.cards.filter(c=>c.shop===n).length,0), mc=D.sales.reduce((a,s)=>a+cn(s[0]),0)/D.sales.length;
+  D.sales.forEach(([n,u])=>{const c=cn(n);SHT[n]=u>=mu?(c>=mc?'both':'pull'):(c>=mc?'att':'small')})})();
+const TYN={both:'両立',att:'愛着型',pull:'集客型'};
+let tf='';
+const tMatch=p=>!tf||(tf==='talk'?p.A.includes('トークイベントを聴いた'):p.C.some(c=>SHT[c]===tf));
+const matchF=p=>tMatch(p)&&(elf==='all'||(elf==='none'?(p.sv&&!p.R.length):p.L.includes(elf)))&&(!vf||p.V.includes(vf));
+const ST_NOTE={
+  plan:'設計案（P11）で想定していたノードを表示し、結果は薄くしている。白抜きは想定していたが出なかったノード（出店者 2 者、関心「自分と重なる」、愛着の「この街の店に行ってみたい」「学び・相談の場がほしい」）。',
+  res:'実際の回答に出たノードと線を表示し、想定は薄くしている。紫の枠は想定していなかったが出たノード。'};
+function render(){
+  const [sL,...sr]=selK?selK.split('|'):[null], sId=sr.join('|');
+  const ps=P.filter(matchF).filter(p=>!selK||p[sL].includes(sId)), ids=new Set(ps.map(p=>p.id));
+  const filt=!(elf==='all'&&!vf&&!selK&&!tf), active=new Set();
+  const plan=stf==='plan';
+  const fth=thr===1||ids.size<=3?1:Math.max(2,Math.ceil(ids.size*.3));
+  const sc=filt?Math.min(2,Math.max(1,30/Math.max(ids.size,1))):1;
+  edges.forEach(e=>{
+    const n=e.people.filter(id=>ids.has(id)).length;
+    const a=byId[e.s], b=byId[e.t], offT=tf&&tf!=='talk'&&[a,b].some(x=>x&&x.layer==='C'&&SHT[x.id]!==tf);
+    const show=!offT&&(filt?n>=fth:e.people.length>=thr);
+    e.el.style.display=show?'':'none';
+    e.el.setAttribute('stroke-width',wid((filt?n:e.people.length)*sc));
+    e.el.classList.toggle('faint',plan);
+    if(show){active.add(e.s);active.add(e.t)}
+  });
+  nodes.forEach(n=>{const k=key(n.layer,n.id), sel=k===selK;
+    const c=filt?ps.filter(p=>p[n.layer].includes(n.id)).length:n.n;
+    if(n.numEl) n.numEl.textContent=c||'';
+    n.g.classList.toggle('picked',sel);
+    const on=sel||(plan?n.st!=='new':(n.st!=='miss'&&(active.has(k)||(tf&&n.layer==='C'&&SHT[n.id]===tf))));
+    n.g.classList.toggle('dim',!on)});
+  document.getElementById('stNote').textContent=ST_NOTE[stf];
+  const parts=[];
+  if(tf) parts.push(tf==='talk'?'トークを聴いた人':`${TYN[tf]}のブースに投票した人`);
+  if(elf!=='all') parts.push(elf==='none'?'愛着の意向なし':`愛着が${LAYER_NAME[elf]}に出た人`);
+  if(vf) parts.push(`得た価値「${vf}」`);
+  if(selK) parts.push(`${LN[sL]}「${SHORT[sId]||sId}」が出た人`);
+  document.getElementById('selbar').classList.toggle('on',filt);
+  document.getElementById('selTxt').innerHTML=filt
+    ?`<b>${parts.map(esc).join(' × ')}　${ids.size} 人</b>の道筋を表示中。数字はこの ${ids.size} 人のうちの人数、線は ${fth} 人以上が通るもの`
+    :'ノードをクリックすると、そのノードが出た人の道筋だけに絞る';
+  document.getElementById('selBtns').hidden=!selK;
+}
+function select(k){
+  if(k!==selK) selN=12; selK=k; render();
+  const box=document.getElementById('sel');
+  if(!k){peopleBox(box,null);return}
+  const [L,...rest]=k.split('|'), id=rest.join('|');
+  const ps=P.filter(p=>p[L].includes(id)).filter(matchF);
+  const sc=(elf==='all'&&!vf)?'':`（${elf==='all'?'':LAYER_NAME[elf]}${elf!=='all'&&vf?'・':''}${vf?'得た価値「'+vf+'」':''}で絞り込み）`;
+  peopleBox(box,{title:`${LN[L]}「${esc(SHORT[id]||id)}」の来場者${sc}`,people:ps,n:selN,hit:p=>p.L.includes('機能')||p.L.includes('空間'),fl:'会場・街に届いた人',
+    clear:()=>select(null),more:()=>{selN+=12;select(selK)}});
+}
+document.getElementById('selClr').onclick=()=>select(null);
+document.getElementById('nw').addEventListener('click',()=>{if(selK)select(null)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selK)select(null)});
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{stf=b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.getElementById('thr').onchange=e=>{thr=+e.target.value;render()};
+document.getElementById('esel').onchange=e=>{elf=e.target.value;select(selK)};
+(()=>{const ts=document.getElementById('tsel');
+  const opts=[['','すべて']].concat(['both','att','pull'].map(t=>[t,`${TYN[t]}（${Object.keys(SHT).filter(n=>SHT[n]===t).map(n=>SHORT[n]||n).join('・')}）`]),[['talk','トークを聴いた人']]);
+  opts.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=`${l}　${P.filter(p=>{const k=tf;tf=v;const r=tMatch(p);tf=k;return r}).length} 人`;ts.appendChild(o)});
+  ts.onchange=e=>{tf=e.target.value;select(selK)};})();
+const vs=document.getElementById('vsel'); D.V_OPT.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=`${v}（${P.filter(p=>p.V.includes(v)).length} 人）`;vs.appendChild(o)});
+vs.onchange=()=>{vf=vs.value;select(selK)};
+
+function renderHow(){
+  ['C','I','A','R'].forEach(L=>{
+    const items=nodes.filter(n=>n.layer===L).slice().sort((a,b)=>b.n-a.n);
+    document.getElementById('how-'+L).innerHTML=items.map(n=>`<span class="nd${n.n?'':' z'}${n.st==='new'?' x':''}">${esc(SHORT[n.id]||n.id)}${L==='R'?`〔${n.env}〕`:''}<i>${n.n}</i></span>`).join(' ');
+  });
+}
+function renderCounts(){
+  const S=P.filter(p=>p.sv), r=S.filter(p=>p.R.length).length, dp=S.filter(p=>p.L.includes('機能')||p.L.includes('空間')).length;
+  const c=(l,v,u,d,st)=>`<div class="c"><div class="l">${l}</div><div class="v"${st||''}>${v}<small>${u}</small></div><div class="d">${d}</div></div>`;
+  document.getElementById('counts').innerHTML=
+    c('来場者',P.length,'人',`アンケート ${S.length} 人・カードのみ ${P.length-S.length} 人`)+
+    c('愛着の関心・意向が出た',r,`/ ${S.length} 人`,`${pct(r,S.length)}%（アンケート回答者のうち）`,' style="color:var(--accent)"')+
+    c('うち会場・街（機能・空間）',dp,`/ ${S.length} 人`,`${pct(dp,S.length)}%`)+
+    c('カードを書いた',P.filter(p=>p.cards.length).length,'人',`カード ${P.reduce((a,p)=>a+p.cards.length,0)} 枚`);
+}
+build(); renderCounts(); renderHow(); select(null);
+/* 01 コンテンツ → 愛着 */
+(()=>{
+  const svg=document.getElementById('cr'), NS='http://www.w3.org/2000/svg';
+  const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  const S=P.filter(p=>p.sv);
+  const PLAN={'合同会社bellecoloris':['活動','機能'],'Fun Fun Kitchen':['活動','機能'],'365+1':['機能'],'今日も今日とてフォカッチャ':['機能','空間'],'時々珈琲焙煎所':['機能','空間'],'株式会社湖光商事':['機能','空間'],'美姿勢コンシェルジュ':['機能'],'floraがっこう':['機能'],'尾花英里香':['活動','空間'],'しなやかライフ研究所':['活動','機能'],'オーラルユニバース':['機能'],'株式会社ダリアジェンヌ':['活動','機能'],'『フレバコ』アートワークショップ byカコ企画':['機能','空間'],'MHDL 建築デザイン造形研究室':['活動','空間']};
+  const GEN=[['食','Fun Fun Kitchen','365+1','今日も今日とてフォカッチャ','時々珈琲焙煎所','合同会社bellecoloris'],
+    ['美容・健康','オーラルユニバース','株式会社ダリアジェンヌ','株式会社湖光商事','美姿勢コンシェルジュ','floraがっこう'],
+    ['学び・相談','しなやかライフ研究所','日本政策金融公庫','尾花英里香'],
+    ['アート・ものづくり','『フレバコ』アートワークショップ byカコ企画','MHDL 建築デザイン造形研究室']];
+  const booths=GEN.flatMap(([g,...ids])=>ids.map(id=>({id,g:'ブース：'+g,ps:S.filter(p=>p.C.includes(id))})).sort((a,b)=>b.ps.length-a.ps.length));
+  const rows=[
+    {id:'トークイベント',g:'プログラム',ps:S.filter(p=>p.A.includes('トークイベントを聴いた'))},
+    {id:'「女性の健康」相談',g:'プログラム',ps:S.filter(p=>p.A.includes('「女性の健康」相談を利用した'))},
+    ...booths,
+    {id:'投票もトークもなし',g:'どちらもなし',ps:S.filter(p=>!p.C.length&&!p.A.includes('トークイベントを聴いた'))}];
+  const TG=[['活動','また来場したい・誘いたい 等'],['機能','この場所に来たい・ふらっと立ち寄りたい'],['空間','居心地がよい・淀屋橋を歩きたい'],['none','愛着の意向なし']];
+  const has=(p,t)=>t==='none'?!p.R.length:p.L.includes(t);
+  const X0=330,X1=720,TOP=50,RH=40;
+  let y=TOP,prev='';
+  const deepP=p=>p.L.includes('機能')||p.L.includes('空間');
+  rows.forEach(r=>{if(r.g!==prev){y+=prev?26:0;
+      const ids=new Set(rows.filter(x=>x.g===r.g).flatMap(x=>x.ps.map(p=>p.id))), ps=S.filter(p=>ids.has(p.id)), k=ps.filter(deepP).length;
+      const t=el('text',{x:20,y:y,class:'gh'});t.textContent=r.g;
+      const t2=el('text',{x:20,y:y+19,class:'gr'});t2.textContent=ps.length?`会場・街に到達 ${k}/${ps.length} 人（${Math.round(k/ps.length*100)}%）`:'';
+      y+=44;prev=r.g}r.y=y;y+=RH});
+  const H=y+10; svg.setAttribute('viewBox',`0 0 1130 ${H}`);
+  const ty=[.16,.40,.60,.86].map(f=>TOP+f*(H-TOP-40));
+  const tn=TG.map(([t,sub],i)=>({t,sub,y:ty[i],n:S.filter(p=>has(p,t)).length}));
+  tn.forEach(n=>n.r=8+Math.sqrt(n.n)*2.6);
+  const wid=n=>Math.min(24,1.2+n*.75);
+  const gE=el('g',{}),gP=el('g',{}),gN=el('g',{});
+  // 会場・街の括り
+  const b0=tn[1].y-tn[1].r-14,b1=tn[2].y+tn[2].r+14;
+  el('path',{d:`M${X1+250},${b0} h10 V${b1} h-10`,fill:'none',stroke:'var(--accent)','stroke-width':2});
+  const bt=el('text',{x:X1+268,y:(b0+b1)/2+5,class:'br'});bt.textContent='会場・街';
+  const E=[];
+  rows.forEach(r=>{
+    r.s=r.ps.length?4+Math.sqrt(r.ps.length)*2.6:7; r.plan=PLAN[r.id]||null;
+    tn.forEach(n=>{
+      const k=r.ps.filter(p=>has(p,n.t)).length, pl=!!(r.plan&&r.plan.includes(n.t));
+      const d=`M${X0+r.s},${r.y} C${(X0+X1)/2},${r.y} ${(X0+X1)/2},${n.y} ${X1-n.r},${n.y}`;
+      const e={r,n,k,pl};
+      if(k){e.el=el('path',{d,class:'ce',stroke:LAYER_COL[n.t],'stroke-width':wid(k)},gE);
+        e.el.addEventListener('mousemove',ev=>showTip(ev,`${esc(SHORT[r.id]||r.id)} → ${n.t==='none'?'愛着の意向なし':n.t}<br><b>${k} / ${r.ps.length} 人</b>${n.t!=='none'&&r.plan?`<br>設計案の想定：${pl?'あり':'なし'}`:''}`));
+        e.el.addEventListener('mouseleave',hideTip)}
+      if(pl) e.pel=el('path',{d,class:'pe'},gP);
+      E.push(e);
+    });
+  });
+  rows.forEach(r=>{
+    const g=el('g',{class:'cn',tabindex:0,role:'button','aria-label':`${r.id} ${r.ps.length} 人`},gN); r.g=g;
+    const zero=!r.ps.length, unexp=!r.plan;
+    el('rect',{x:X0-r.s,y:r.y-r.s,width:r.s*2,height:r.s*2,fill:zero?'var(--bg)':(r.g==='どちらもなし'?'var(--muted)':'var(--lc)'),stroke:zero?'var(--muted)':'none','stroke-dasharray':zero?'4 3':''},g);
+    const t=el('text',{x:X0-r.s-10,y:r.y+5,'text-anchor':'end',class:'cl'},g);
+    t.textContent=SHORT[r.id]||r.id;
+    const c=el('text',{x:X0-r.s-10,y:r.y+5,'text-anchor':'end',class:'cc'},g);
+    c.textContent=`${r.ps.length} 人`; c.setAttribute('dy',0);
+    t.setAttribute('x',X0-r.s-62);
+    const dp=r.ps.filter(p=>p.L.includes('機能')||p.L.includes('空間')).length;
+    const tip=()=>`<b>${esc(r.id)}</b>（${r.ps.length} 人）<br>${r.ps.length?TG.slice(0,3).map(([t])=>`${t} ${r.ps.filter(p=>has(p,t)).length}`).join('・')+`<br>会場・街に届いた ${dp} / ${r.ps.length} 人`:'アンケート回答者の投票なし'}${r.plan?`<br>設計案の想定：${r.plan.join('・')}`:(r.g==='どちらもなし'?'':'<br>設計案の想定なし')}`;
+    g.addEventListener('mousemove',ev=>showTip(ev,tip())); g.addEventListener('mouseleave',hideTip);
+    g.addEventListener('click',ev=>{ev.stopPropagation();pick=pick===r?null:r;paint()});
+    g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick=pick===r?null:r;paint()}});
+  });
+  tn.forEach(n=>{
+    const g=el('g',{},gN);
+    el('circle',{cx:X1,cy:n.y,r:n.r,fill:LAYER_COL[n.t]},g);
+    const a=el('text',{x:X1+n.r+12,y:n.y-3,class:'tl'},g); a.textContent=n.t==='none'?'意向なし':n.t;
+    const b=el('text',{x:X1+n.r+12,y:n.y+17,class:'ts'},g); b.textContent=`${n.n} 人｜${n.sub}`;
+    if(n.t==='none') b.textContent=`${n.n} 人`;
+  });
+  let pick=null, mode='res';
+  function paint(){
+    const plan=mode==='plan';
+    E.forEach(e=>{
+      const mine=!pick||e.r===pick;
+      if(e.el){e.el.style.opacity=plan?.08:(mine?.6:.06)}
+      if(e.pel){e.pel.style.display=plan?'':'none';e.pel.style.opacity=mine?1:.12}
+    });
+    rows.forEach(r=>r.g.classList.toggle('dim',(pick&&r!==pick)||(plan&&!r.plan)||(!plan&&!r.ps.length)));
+    rows.forEach(r=>r.g.classList.toggle('picked',r===pick));
+    document.getElementById('crNote').textContent=plan
+      ?'設計案（P11）で想定した「コンテンツ → 愛着の層」を点線で表示し、結果は薄くしている。トークなど設計案になかったものは薄くしている。'
+      :'実際の回答。線の太さは人数、色は愛着の層。コンテンツをクリックすると、その線だけを残す。';
+  }
+  svg.addEventListener('click',()=>{if(pick){pick=null;paint()}});
+  document.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{mode=b.dataset.cr;document.querySelectorAll('[data-cr]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
+  paint();
+})();
+
+/* 01 愛着に届いた要因 */
+(()=>{
+  const S=P.filter(p=>p.sv), deepP=p=>p.L.includes('機能')||p.L.includes('空間');
+  const F=[['試す','手に取った・試食・試用した',p=>p.A.includes('手に取った・試食・試用した')],
+           ['聴く','トークを聴いた',p=>p.A.includes('トークイベントを聴いた')],
+           ['誰かと来る','職場の方・友人・家族と来場',p=>['職場の方','友人・知人','家族'].includes(p.with)]];
+  document.getElementById('fxRows').innerHTML=F.map(([k,d,f])=>{
+    const y=S.filter(f), z=S.filter(p=>!f(p)), ay=y.filter(deepP).length, az=z.filter(deepP).length, pv=fisher(ay,y.length-ay,az,z.length-az);
+    return `<div class="fx-row"><div class="fx-k"><b>${k}</b><small>${d}</small></div>
+      <div class="fx-b"><div class="b1" style="width:${pct(ay,y.length)}%"><span>${pct(ay,y.length)}%</span></div><small>${ay}/${y.length} 人</small></div>
+      <div class="fx-b z"><div class="b2" style="width:${pct(az,z.length)}%"><span>${pct(az,z.length)}%</span></div><small>${az}/${z.length} 人</small></div>
+      <div>${pv<0.05?'<span class="sig">有意</span>':''}<small class="pv">p=${fmtP(pv)}</small></div></div>`}).join('');
+  const G=[0,1,2,3].map(c=>({c,ps:S.filter(p=>F.filter(([,,f])=>f(p)).length===c)}));
+  document.getElementById('fxDots').innerHTML=G.map(g=>{
+    const k=g.ps.filter(deepP).length, ord=[...g.ps.filter(deepP),...g.ps.filter(p=>!deepP(p))];
+    return `<div class="fx-col" style="--o:${.35+g.c*.22}"><div class="fx-pc">${pct(k,g.ps.length)}<small>%</small></div><div class="fx-n">${k} / ${g.ps.length} 人</div>
+      <div class="fx-dots">${ord.map(p=>`<i class="${deepP(p)?'on':''}"></i>`).join('')}</div>
+      <div class="fx-lab">${g.c===0?'どれもなし':g.c===3?'3 つとも':g.c+' つ'}</div></div>`}).join('');
+})();
+
+</script>
+</body>
+</html>
