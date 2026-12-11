@@ -187,13 +187,14 @@ footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
 .ctl .seg{max-width:100%}
 .fig-wrap{position:relative;margin:8px 0 0 calc(50% - min(50vw,720px));width:min(100vw,1440px)}
 #nw{display:block;width:100%;height:auto;margin:0 auto;user-select:none}
+:root{--lc:light-dark(#3b3d99,#9ca2f4);--li:light-dark(#6a58d6,#ab9ff7);--la:light-dark(#a24ed3,#cd8ff3);--lr:light-dark(#cf3d8f,#f185c6)}
 #nw text{font-family:"Zen Kaku Gothic New",sans-serif}
-#nw .ring{fill:none;stroke:var(--rule);stroke-width:1}
-#nw .ringlab{font-size:17px;font-weight:700;fill:var(--sub);letter-spacing:.06em}
+#nw .ring{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:1 6;stroke-linecap:round}
+#nw .ringlab{font-size:14px;font-weight:700;fill:var(--sub);letter-spacing:.18em}
 #nw .envlab{font-size:15px;font-weight:900;letter-spacing:.06em}
 #nw .edge{fill:none;stroke-linecap:round;transition:opacity .12s}
 #nw .node{cursor:pointer}
-#nw .node .lab{font-size:15.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+#nw .node .lab{font-size:14.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 section.alt #nw .node .lab{stroke:var(--panel)}
 #nw .node.none .lab{fill:var(--sub);font-weight:400}
 #nw .node .num{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;fill:#fff;pointer-events:none}
@@ -230,14 +231,17 @@ section.alt #nw .node .lab{stroke:var(--panel)}
 .fx-dots i.on{background:var(--accent);border-color:var(--accent)}
 .fx-lab{font-size:14px;font-weight:700;margin-top:10px}
 #cr text{font-family:"Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
-#cr .gh{font-size:14px;font-weight:900}
+#cr .gh{font-size:12.5px;font-weight:900;letter-spacing:.12em;fill:var(--sub)}
 #cr .gr{font-size:12.5px;fill:var(--accent);font-weight:700}
-#cr .cl{font-size:15px;font-weight:700}
+#cr .cl{font-size:14.5px;font-weight:700}
 #cr .cc{font-size:13px;fill:var(--sub);font-family:"Outfit",sans-serif}
-#cr .tl{font-size:18px;font-weight:900}
+#cr .tl{font-size:19px;font-weight:900;letter-spacing:.06em}
 #cr .ts{font-size:12.5px;fill:var(--sub)}
 #cr .br{font-size:14px;font-weight:700;fill:var(--accent)}
-#cr .ce{fill:none;transition:opacity .15s}
+#cr .ce{fill:none;stroke-linecap:round;transition:opacity .15s}
+#cr .tn{font-family:"Outfit",sans-serif;font-weight:800;font-size:17px;fill:#fff}
+#cr .tn.t-活動{fill:light-dark(#3a1458,#fff)}
+#cr .tn.t-空間{fill:light-dark(#fff,#2a0f40)}
 #cr .pe{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5}
 #cr .cn{cursor:pointer;outline:none;transition:opacity .15s}
 #cr .cn.dim{opacity:.25}
@@ -252,7 +256,7 @@ section.alt #nw .node .lab{stroke:var(--panel)}
 .selbtn{display:flex;gap:8px}
 .selbtn[hidden]{display:none}
 .selbtn a.tg{text-decoration:none}
-#nw .center text{font-weight:900;font-size:18px;fill:var(--bg)}
+#nw .center text{font-weight:900;font-size:17px;fill:var(--bg);letter-spacing:.04em}
 .lg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--sub);margin-top:14px;align-items:center}
 .lg .k{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .lg svg{flex:none}
@@ -354,15 +358,15 @@ section.alt #nw .node .lab{stroke:var(--panel)}
     <div class="selbar" id="selbar" aria-live="polite"><span id="selTxt">ノードをクリックすると、そのノードが出た人の道筋だけに絞る</span><span class="selbtn" id="selBtns" hidden><a href="#sel" class="tg">来場者を見る ↓</a><button class="tg" type="button" id="selClr">解除</button></span></div>
     <div class="fig-wrap"><svg id="nw" viewBox="-230 -20 1860 1440" role="img" aria-label="チャレンジショップを中心にした4層の共起ネットワーク"></svg></div>
     <div class="lg">
-      <span class="k"><svg width="16" height="16"><rect x="2" y="2" width="12" height="12" fill="var(--lc)"/></svg>コンテンツ（投票先のブース）</span>
+      <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--lc)"/></svg>コンテンツ（投票先のブース）</span>
       <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--li)"/></svg>最初の関心</span>
       <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--la)"/></svg>行動</span>
       <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--lr)"/></svg>愛着の関心・意向</span>
       <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 2"/></svg>想定していたが出なかった（白抜き）</span>
-      <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="var(--muted)" stroke="var(--accent)" stroke-width="2.5"/></svg>想定していなかったが出た（紫の枠）</span>
-      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="2.9"/></svg>5 人</span>
-      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="4.8"/></svg>10 人</span>
-      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="8.6"/></svg>20 人</span>
+      <span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="var(--muted)" stroke="var(--ink)" stroke-width="2.5"/></svg>想定していなかったが出た（黒い枠）</span>
+      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="2.3"/></svg>5 人</span>
+      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="3.8"/></svg>10 人</span>
+      <span class="k"><svg width="40" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--muted)" stroke-width="6.8"/></svg>20 人</span>
     </div>
     <p class="note" style="margin-top:10px">数字＝そのノードが出た人数。線の色は出発側の層、太さは人数。初期は 8 人以上の線だけを表示する。愛着の外側の色帯は環境レイヤー（淡い紫＝活動、紫＝機能、濃い紫＝空間）。</p>
     <div class="npost" id="sel" aria-live="polite" data-empty="ノードをクリックすると、そのノードが出た人の一覧をここに表示する。"></div>
@@ -545,7 +549,7 @@ const C_ORDER=['Fun Fun Kitchen','オーラルユニバース','今日も今日�
   '『フレバコ』アートワークショップ byカコ企画','MHDL 建築デザイン造形研究室','株式会社湖光商事','美姿勢コンシェルジュ','しなやかライフ研究所','尾花英里香','floraがっこう','日本政策金融公庫'];
 const svg=document.getElementById('nw'), NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
-const wid=w=>Math.min(10,1+w*0.38);
+const wid=w=>Math.min(8,.8+w*.3);
 const key=(L,id)=>L+'|'+id;
 const P=ALLP;
 const vals=(p,L)=>p[L];
@@ -610,20 +614,19 @@ function draw(){
     if(a.layer==='O') return `M${CX},${CY} Q${CX+rm*Math.cos(b.ang)},${CY+rm*Math.sin(b.ang)} ${b.x},${b.y}`;
     return `M${a.x},${a.y} C${CX+rm*Math.cos(a.ang)},${CY+rm*Math.sin(a.ang)} ${CX+rm*Math.cos(b.ang)},${CY+rm*Math.sin(b.ang)} ${b.x},${b.y}`};
   edges.forEach(e=>{const a=byId[e.s],b=byId[e.t];
-    e.el=el('path',{class:'edge',d:pathD(a,b),stroke:e.ls==='O'?'var(--muted)':LC[e.ls],'stroke-width':wid(e.people.length),'stroke-opacity':.42},gE);
+    e.el=el('path',{class:'edge',d:pathD(a,b),stroke:e.ls==='O'?'var(--muted)':LC[e.ls],'stroke-width':wid(e.people.length),'stroke-opacity':.32},gE);
     e.el.addEventListener('mousemove',ev=>showTip(ev,`${esc(a.layer==='O'?'イベント':(SHORT[a.id]||a.id))} → ${esc(SHORT[b.id]||b.id)}<br><b>${e.people.length} 人</b>`));
     e.el.addEventListener('mouseleave',hideTip)});
   const gc=el('g',{class:'center'},gN);
-  el('rect',{x:CX-80,y:CY-40,width:160,height:80,fill:'var(--ink)'},gc);
+  el('circle',{cx:CX,cy:CY,r:74,fill:'var(--ink)'},gc);el('circle',{cx:CX,cy:CY,r:84,fill:'none',stroke:'var(--ink)','stroke-width':1,opacity:.35},gc);
   const t1=el('text',{x:CX,y:CY-5,'text-anchor':'middle'},gc); t1.textContent='チャレンジ';
   const t2=el('text',{x:CX,y:CY+20,'text-anchor':'middle'},gc); t2.textContent='ショップ 12/5';
   nodes.forEach(n=>{
     const g=el('g',{class:'node'+(n.n?'':' none')},gN); n.g=g;
-    const fill=n.n?LC[n.layer]:'var(--bg)', stroke=n.st==='new'?'var(--accent)':(n.n?'none':'var(--muted)'), sw=n.st==='new'?3:2, da=n.st==='miss'?'4 3':'';
-    if(n.layer==='C') el('rect',{x:n.x-n.size,y:n.y-n.size,width:n.size*2,height:n.size*2,fill,stroke,'stroke-width':sw,'stroke-dasharray':da},g);
-    else el('circle',{cx:n.x,cy:n.y,r:n.size,fill,stroke,'stroke-width':sw,'stroke-dasharray':da},g);
+    const fill=n.n?LC[n.layer]:'var(--bg)', stroke=n.st==='new'?'var(--ink)':(n.n?'var(--bg)':'var(--muted)'), sw=n.st==='new'?3:(n.n?2:1.5), da=n.st==='miss'?'4 3':'';
+    el('circle',{cx:n.x,cy:n.y,r:n.size,fill,stroke,'stroke-width':sw,'stroke-dasharray':da},g);
     if(n.n){const t=el('text',{class:'num'+(n.size<12?' out':''),x:n.x,y:n.size<12?n.y-n.size-3:n.y+4.5,'text-anchor':'middle'},g);t.textContent=n.n;n.numEl=t}
-    n.ring=el(n.layer==='C'?'rect':'circle',n.layer==='C'?{class:'selring',x:n.x-n.size-6,y:n.y-n.size-6,width:n.size*2+12,height:n.size*2+12}:{class:'selring',cx:n.x,cy:n.y,r:n.size+6},g);
+    n.ring=el('circle',{class:'selring',cx:n.x,cy:n.y,r:n.size+7},g);
     const cos=Math.cos(n.ang),sin=Math.sin(n.ang), off=n.size+8, lx=n.x+cos*off, ly=n.y+sin*off;
     const anchor=Math.abs(cos)<.28?'middle':(cos>0?'start':'end');
     const lines=split(SHORT[n.id]||n.id), lh=18;
@@ -648,7 +651,7 @@ const tMatch=p=>!tf||(tf==='talk'?p.A.includes('トークイベントを聴い�
 const matchF=p=>tMatch(p)&&(elf==='all'||(elf==='none'?(p.sv&&!p.R.length):p.L.includes(elf)))&&(!vf||p.V.includes(vf));
 const ST_NOTE={
   plan:'設計案（P11）で想定していたノードを表示し、結果は薄くしている。白抜きは想定していたが出なかったノード（出店者 2 者、関心「自分と重なる」、愛着の「この街の店に行ってみたい」「学び・相談の場がほしい」）。',
-  res:'実際の回答に出たノードと線を表示し、想定は薄くしている。紫の枠は想定していなかったが出たノード。'};
+  res:'実際の回答に出たノードと線を表示し、想定は薄くしている。黒い枠は想定していなかったが出たノード。'};
 function render(){
   const [sL,...sr]=selK?selK.split('|'):[null], sId=sr.join('|');
   const ps=P.filter(matchF).filter(p=>!selK||p[sL].includes(sId)), ids=new Set(ps.map(p=>p.id));
@@ -748,16 +751,19 @@ build(); renderCounts(); renderHow(); select(null);
       const t=el('text',{x:20,y:y,class:'gh'});t.textContent=r.g;
       const t2=el('text',{x:20,y:y+19,class:'gr'});t2.textContent=ps.length?`会場・街に到達 ${k}/${ps.length} 人（${Math.round(k/ps.length*100)}%）`:'';
       y+=44;prev=r.g}r.y=y;y+=RH});
-  const H=y+10; svg.setAttribute('viewBox',`0 0 1130 ${H}`);
+  const H=y+10; svg.setAttribute('viewBox',`0 0 1150 ${H}`);
   const ty=[.16,.40,.60,.86].map(f=>TOP+f*(H-TOP-40));
   const tn=TG.map(([t,sub],i)=>({t,sub,y:ty[i],n:S.filter(p=>has(p,t)).length}));
   tn.forEach(n=>n.r=8+Math.sqrt(n.n)*2.6);
-  const wid=n=>Math.min(24,1.2+n*.75);
+  const wid=n=>Math.min(18,1+n*.6);
+  const defs=el('defs',{});
+  TG.forEach(([t])=>{const g=el('linearGradient',{id:'gr-'+(t==='none'?'n':t),gradientUnits:'userSpaceOnUse',x1:330,y1:0,x2:720,y2:0},defs);
+    el('stop',{offset:'0',style:'stop-color:var(--lc);stop-opacity:.55'},g);el('stop',{offset:'1',style:`stop-color:${LAYER_COL[t]}`},g)});
   const gE=el('g',{}),gP=el('g',{}),gN=el('g',{});
   // 会場・街の括り
   const b0=tn[1].y-tn[1].r-14,b1=tn[2].y+tn[2].r+14;
-  el('path',{d:`M${X1+250},${b0} h10 V${b1} h-10`,fill:'none',stroke:'var(--accent)','stroke-width':2});
-  const bt=el('text',{x:X1+268,y:(b0+b1)/2+5,class:'br'});bt.textContent='会場・街';
+  el('path',{d:`M${X1+320},${b0} h10 V${b1} h-10`,fill:'none',stroke:'var(--accent)','stroke-width':2});
+  const bt=el('text',{x:X1+338,y:(b0+b1)/2+5,class:'br'});bt.textContent='会場・街';
   const E=[];
   rows.forEach(r=>{
     r.s=r.ps.length?4+Math.sqrt(r.ps.length)*2.6:7; r.plan=PLAN[r.id]||null;
@@ -765,7 +771,7 @@ build(); renderCounts(); renderHow(); select(null);
       const k=r.ps.filter(p=>has(p,n.t)).length, pl=!!(r.plan&&r.plan.includes(n.t));
       const d=`M${X0+r.s},${r.y} C${(X0+X1)/2},${r.y} ${(X0+X1)/2},${n.y} ${X1-n.r},${n.y}`;
       const e={r,n,k,pl};
-      if(k){e.el=el('path',{d,class:'ce',stroke:LAYER_COL[n.t],'stroke-width':wid(k)},gE);
+      if(k){e.el=el('path',{d,class:'ce',stroke:`url(#gr-${n.t==='none'?'n':n.t})`,'stroke-width':wid(k)},gE);
         e.el.addEventListener('mousemove',ev=>showTip(ev,`${esc(SHORT[r.id]||r.id)} → ${n.t==='none'?'愛着の意向なし':n.t}<br><b>${k} / ${r.ps.length} 人</b>${n.t!=='none'&&r.plan?`<br>設計案の想定：${pl?'あり':'なし'}`:''}`));
         e.el.addEventListener('mouseleave',hideTip)}
       if(pl) e.pel=el('path',{d,class:'pe'},gP);
@@ -775,7 +781,7 @@ build(); renderCounts(); renderHow(); select(null);
   rows.forEach(r=>{
     const g=el('g',{class:'cn',tabindex:0,role:'button','aria-label':`${r.id} ${r.ps.length} 人`},gN); r.g=g;
     const zero=!r.ps.length, unexp=!r.plan;
-    el('rect',{x:X0-r.s,y:r.y-r.s,width:r.s*2,height:r.s*2,fill:zero?'var(--bg)':(r.g==='どちらもなし'?'var(--muted)':'var(--lc)'),stroke:zero?'var(--muted)':'none','stroke-dasharray':zero?'4 3':''},g);
+    el('circle',{cx:X0,cy:r.y,r:r.s,fill:zero?'none':(r.g==='どちらもなし'?'var(--muted)':'var(--lc)'),stroke:zero?'var(--muted)':'none','stroke-dasharray':zero?'3 3':''},g);
     const t=el('text',{x:X0-r.s-10,y:r.y+5,'text-anchor':'end',class:'cl'},g);
     t.textContent=SHORT[r.id]||r.id;
     const c=el('text',{x:X0-r.s-10,y:r.y+5,'text-anchor':'end',class:'cc'},g);
@@ -789,9 +795,11 @@ build(); renderCounts(); renderHow(); select(null);
   });
   tn.forEach(n=>{
     const g=el('g',{},gN);
+    el('circle',{cx:X1,cy:n.y,r:n.r+9,fill:'none',stroke:LAYER_COL[n.t],'stroke-width':1,opacity:.6},g);
     el('circle',{cx:X1,cy:n.y,r:n.r,fill:LAYER_COL[n.t]},g);
-    const a=el('text',{x:X1+n.r+12,y:n.y-3,class:'tl'},g); a.textContent=n.t==='none'?'意向なし':n.t;
-    const b=el('text',{x:X1+n.r+12,y:n.y+17,class:'ts'},g); b.textContent=`${n.n} 人｜${n.sub}`;
+    const nm=el('text',{x:X1,y:n.y+6,'text-anchor':'middle',class:'tn t-'+(n.t==='none'?'n':n.t)},g); nm.textContent=n.n;
+    const a=el('text',{x:X1+n.r+20,y:n.y-3,class:'tl'},g); a.textContent=n.t==='none'?'意向なし':n.t;
+    const b=el('text',{x:X1+n.r+20,y:n.y+17,class:'ts'},g); b.textContent=`${n.n} 人｜${n.sub}`;
     if(n.t==='none') b.textContent=`${n.n} 人`;
   });
   let pick=null, mode='res';
@@ -799,7 +807,7 @@ build(); renderCounts(); renderHow(); select(null);
     const plan=mode==='plan';
     E.forEach(e=>{
       const mine=!pick||e.r===pick;
-      if(e.el){e.el.style.opacity=plan?.08:(mine?.6:.06)}
+      if(e.el){e.el.style.opacity=plan?.08:(mine?.75:.05)}
       if(e.pel){e.pel.style.display=plan?'':'none';e.pel.style.opacity=mine?1:.12}
     });
     rows.forEach(r=>r.g.classList.toggle('dim',(pick&&r!==pick)||(plan&&!r.plan)||(!plan&&!r.ps.length)));
